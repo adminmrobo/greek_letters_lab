@@ -1,0 +1,88 @@
+<header class="hero" id="cover"><div class="wrap">
+<div class="eyebrow">AHNBOAT LAB · 주판봇의 그리스 문자 특강 · 마지막 장</div>
+<h1>실전 연습장<small>배운 기호로 숫자를 직접 움직여 보는 네 장면</small></h1>
+<p class="lead">특강에서 배운 기호가 실제 일터에서 어떻게 움직이는지 직접 조작해 봐요. 장면마다 <b class="g-env">초록</b>은 바꿀 수 없는 환경 조건, <b class="g-dec">파랑</b>은 내가 정하는 값이에요. 장면마다 미션 세 개가 있고, 조작하면 자동으로 판정돼요.</p>
+<div class="btns"><span class="bt" id="total" aria-live="polite">미션 0 / 12 통과</span><a class="bt" href="../index.html">목차로</a><a class="bt" href="../parts/part07.html">7부 수료 특강</a></div>
+</div></header>
+<main id="practice"><div class="wrap">
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="mk">① 마케팅팀 · α β ε</button>
+  <button type="button" role="tab" data-tab="qc">② 품질관리실 · κ</button>
+  <button type="button" role="tab" data-tab="lab">③ 실험실 · λ ω</button>
+  <button type="button" role="tab" data-tab="st">④ 통계실 · μ σ</button>
+</div>
+
+<section class="pscene" id="mk" role="tabpanel">
+  <div class="box sit"><h4>상황</h4><p>11달 동안의 광고비(x)와 매출(y) 자료가 있어요. 직선 y = α + βx를 자료에 맞춰 보고, 빗나간 몫 ε(= 실제 − 예측)를 확인해요. 9월은 명절이 있던 달이에요.</p></div>
+  <div class="ctrl">
+    <div class="grp env"><h5>환경 조건</h5><label class="chk"><input type="checkbox" id="mk-h" checked> 명절 달(9월)을 계산에 포함</label></div>
+    <div class="grp dec"><h5>내 결정</h5>
+      <label>절편 α = <b id="mk-av"></b><input type="range" id="mk-a" min="0" max="40" step="0.5" value="10"></label>
+      <label>기울기 β = <b id="mk-bv"></b><input type="range" id="mk-b" min="0" max="6" step="0.1" value="2"></label></div>
+  </div>
+  <div class="kpis"></div>
+  <div class="graphs"><figure id="mk-g1" class="gr"></figure><figure id="mk-g2" class="gr"></figure></div>
+  <p class="gcap">왼쪽: 점은 실제 자료, 진한 선은 내 직선, 점선은 참고선. 오른쪽: 달마다 빗나간 몫 ε(위는 +, 아래는 −).</p>
+  <div class="talk"></div>
+  <ol class="missions"></ol>
+  <p class="back">배운 곳 다시 보기: <a href="../parts/part01.html#beta">1부 β(기울기)</a> · <a href="../parts/part02.html#epsilon">2부 ε(오차항)</a> · <a href="../parts/part07.html#ai-output">7부 AI 결과 읽기</a></p>
+</section>
+
+<section class="pscene" id="qc" role="tabpanel" hidden>
+  <div class="box sit"><h4>상황</h4><p>두 검사원이 제품 100개를 각각 합격·불합격으로 판정했어요. 일치율 p_o만 보지 말고, 우연히 맞을 몫 p_e를 뺀 카파 κ로 기준이 얼마나 맞는지 봐요.</p></div>
+  <div class="ctrl">
+    <div class="grp env"><h5>환경 조건</h5>
+      <label>검사원 A의 합격 비율 = <b id="qc-pav"></b><input type="range" id="qc-pa" min="0.1" max="0.95" step="0.05" value="0.5"></label>
+      <label>검사원 B의 합격 비율 = <b id="qc-pbv"></b><input type="range" id="qc-pb" min="0.1" max="0.95" step="0.05" value="0.5"></label></div>
+    <div class="grp dec"><h5>내 결정</h5>
+      <label>두 사람의 판정이 같은 제품 수 = <b id="qc-agv"></b> / 100<input type="range" id="qc-ag" min="0" max="100" step="1" value="70"></label></div>
+  </div>
+  <div class="kpis"></div>
+  <div class="graphs"><figure id="qc-g1" class="gr"></figure><figure id="qc-g2" class="gr"></figure></div>
+  <p class="gcap">왼쪽: 실제 일치율과 우연 일치율. 오른쪽: 지금 조건에서 일치율에 따라 κ가 어떻게 바뀌는지(점이 지금 위치).</p>
+  <div class="talk"></div>
+  <ol class="missions"></ol>
+  <p class="tip">여기서는 단순하게 합격 비율과 일치 건수를 따로 정했어요. 실제 자료에서는 두 값이 서로 묶여 있어서 모든 조합이 가능하지는 않아요.</p>
+  <p class="back">배운 곳 다시 보기: <a href="../parts/part03.html#kappa">3부 κ(카파)</a></p>
+</section>
+
+<section class="pscene" id="lab" role="tabpanel" hidden>
+  <div class="box sit"><h4>상황</h4><p>소리굽쇠와 스피커로 소리의 파장을 재는 실험이에요. 진동수 f를 바꾸면 파장 λ = v ÷ f와 각속도 ω = 2πf가 어떻게 바뀌는지 봐요.</p></div>
+  <div class="ctrl">
+    <div class="grp env"><h5>환경 조건</h5><label>소리가 지나가는 곳<select id="lab-m"><option value="340">공기 (약 340 m/s)</option><option value="1480">물 (약 1480 m/s)</option></select></label></div>
+    <div class="grp dec"><h5>내 결정</h5><label>진동수 f = <b id="lab-fv"></b> Hz<input type="range" id="lab-f" min="50" max="2000" step="10" value="500"></label></div>
+  </div>
+  <div class="kpis"></div>
+  <div class="graphs"><figure id="lab-g1" class="gr"></figure><figure id="lab-g2" class="gr"></figure></div>
+  <p class="gcap">왼쪽: 0~4 m 구간의 소리 파동 모양. 오른쪽: 진동수와 파장의 관계(공기는 진한 선, 물은 점선, 점이 지금 위치).</p>
+  <div class="talk"></div>
+  <ol class="missions"></ol>
+  <p class="back">배운 곳 다시 보기: <a href="../parts/part03.html#lambda">3부 λ(파장)</a> · <a href="../parts/part06.html#omega">6부 ω(각속도)</a> · <a href="../parts/part07.html#engineering">7부 ω = 2πf</a></p>
+</section>
+
+<section class="pscene" id="st" role="tabpanel" hidden>
+  <div class="box sit"><h4>상황</h4><p>다섯 명의 점수를 정리하는 통계실이에요. 값을 움직이며 평균 μ, 분산 σ², 표준편차 σ가 어떻게 바뀌는지 봐요.</p></div>
+  <div class="ctrl">
+    <div class="grp env"><h5>환경 조건</h5><label class="chk"><input type="checkbox" id="st-n1"> 표본으로 보고 N − 1로 나누기</label></div>
+    <div class="grp dec"><h5>내 결정</h5>
+      <label>x1 = <b id="st-v0"></b><input type="range" class="st-x" min="0" max="12" step="1" value="2"></label>
+      <label>x2 = <b id="st-v1"></b><input type="range" class="st-x" min="0" max="12" step="1" value="4"></label>
+      <label>x3 = <b id="st-v2"></b><input type="range" class="st-x" min="0" max="12" step="1" value="6"></label>
+      <label>x4 = <b id="st-v3"></b><input type="range" class="st-x" min="0" max="12" step="1" value="4"></label>
+      <label>x5 = <b id="st-v4"></b><input type="range" class="st-x" min="0" max="12" step="1" value="4"></label>
+      <button type="button" class="bt" id="st-plus">모두 +2</button></div>
+  </div>
+  <div class="kpis"></div>
+  <div class="graphs"><figure id="st-g1" class="gr"></figure><figure id="st-g2" class="gr"></figure></div>
+  <p class="gcap">왼쪽: 다섯 값의 위치, 세로선은 평균 μ, 음영은 μ ± σ. 오른쪽: 각 값이 평균에서 떨어진 거리의 제곱 (x − μ)².</p>
+  <div class="talk"></div>
+  <ol class="missions"></ol>
+  <p class="back">배운 곳 다시 보기: <a href="../parts/part05.html#sigma">5부 σ와 Σ</a> · <a href="../parts/part07.html#variance">7부 σ² 수식 읽기</a> · <a href="../parts/part04.html#nu">4부 자유도 ν</a></p>
+</section>
+
+<section class="wrapup">
+  <h3>네 장면이 함께 묻는 것</h3>
+  <p>마케팅팀의 β, 품질관리실의 κ, 실험실의 λ, 통계실의 σ는 모두 '숫자 하나로 요약한 값'이에요. 요약값은 편하지만, 무엇을 빼고 요약했는지(튀는 달, 우연히 맞은 몫, 소리가 지나가는 곳, 퍼짐)를 함께 보지 않으면 잘못 읽기 쉬워요. 숫자를 보면 '이 기호는 무엇을 요약했고, 무엇을 빠뜨렸나'를 한 번 더 물어보세요.</p>
+  <p class="tip">모든 숫자는 교육용 예시값이에요. 실제 업무 판단이나 경영·투자 권고가 아니며, 모형은 현실을 단순하게 본 것이에요. 기록은 이 화면에서만 유지되고 저장되지 않아요.</p>
+</section>
+</div></main>

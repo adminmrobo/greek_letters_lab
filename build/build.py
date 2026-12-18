@@ -118,6 +118,7 @@ def nav(pre, current):
             links.append(f'<a href="{pre}parts/part{n:02d}.html"{cls}>{n}부</a>')
         else:
             links.append(f'<a class="soon" aria-disabled="true" title="준비 중">{n}부</a>')
+    links.append(f'<a href="{pre}practice/index.html"{" class=on" if current == "practice" else ""}>연습장</a>')
     return (f'<nav class="top" aria-label="목차"><div class="wrap"><a class="brand" href="{pre}index.html">주판봇의 <b>그리스 문자</b> <span>특강</span></a>'
             f'<div class="links">{"".join(links)}</div></div></nav>\n')
 
@@ -481,6 +482,24 @@ def index_page():
     return "".join(o)
 
 
+def practice_page():
+    pre = "../"
+    title = "실전 연습장 | " + SERIES
+    desc = "배운 그리스 문자로 숫자를 직접 움직여 보는 네 장면: 마케팅팀(α β ε), 품질관리실(κ), 실험실(λ ω), 통계실(μ σ). 미션 12개 자동 판정."
+    body = open(os.path.join(B, "practice_body.html"), encoding="utf-8").read()
+    pjs = open(os.path.join(B, "practice.js"), encoding="utf-8").read()
+    o = [head(pre, title, desc, SITE + "practice/index.html"), nav(pre, "practice"), body]
+    o.append(kg_blocks("practice/index.html", title, "99", [], [
+        ("lab:method/summary-hides", "Method", "요약값이 빠뜨린 것 묻기", "Ask what a summary leaves out", "#practice", "β·κ·λ·σ 같은 요약값은 튀는 값, 우연, 조건, 퍼짐 중 무엇을 빼고 요약했는지 함께 본다."),
+        ("lab:term/cohens-kappa", "Term", "코헨의 카파", "Cohen's kappa", "#qc", "우연을 뺀 일치도."),
+        ("lab:term/wavelength", "Term", "파장", "Wavelength", "#lab", "빠르기 ÷ 진동수."),
+        ("lab:term/standard-deviation", "Term", "표준편차", "Standard deviation", "#st", "평균에서 평균적으로 떨어진 정도."),
+    ], [("lab:method/summary-hides", "lab:relatedTo", "lab:term/standard-deviation")]))
+    o.append(footer())
+    o.append(f"<script>\n{JS}\n</script>\n<script>\n{pjs}\n</script>\n<script src=\"../kg/kgx.js\"></script>\n</body>\n</html>\n")
+    return "".join(o)
+
+
 def main():
     for f in sorted(glob.glob(os.path.join(B, "parts", "p*.py"))):
         mod = load(f, os.path.basename(f)[:-3])
@@ -488,6 +507,9 @@ def main():
         open(out, "w", encoding="utf-8").write(part_page(mod))
         print("wrote", os.path.relpath(out, ROOT))
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(index_page())
+    os.makedirs(os.path.join(ROOT, "practice"), exist_ok=True)
+    open(os.path.join(ROOT, "practice", "index.html"), "w", encoding="utf-8").write(practice_page())
+    print("wrote practice/index.html")
     print("wrote index.html")
 
 

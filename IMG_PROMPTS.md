@@ -118,6 +118,19 @@ Mood: one symbol, many meanings — a bright "sorting it out" moment.
 
 받으면 `build/build.py`의 `COVERS`에 3부 항목(그림 이름과 가운데 타일 위치)을 더합니다.
 
+## C5~C8 · 4~7부 표지 (16:9)
+
+같은 흰 특강실, 같은 캐릭터, 빈 타일만(글자는 페이지가 얹음), 왼쪽 위는 제목 자리로 밝게.
+
+```text
+C5 (4부 ν ξ ο π): Moa holds a large magnifying glass over a row of four blank tiles, two of which look like twins; Jupanbot pushes a small cart of round blank discs; Sia holds a pair of dice; Haru measures a round plate with a tape measure around its edge. Mood: spotting look-alikes.
+C6 (5부 ρ σ τ υ): Haru pushes a door at the handle side with one finger while Jupanbot strains at the hinge side; Sia arranges blank score cards in two rows, one tidy and one scattered; Moa compares two metal blocks of the same size on a balance scale that tips to one side. Mood: weighing and spreading out.
+C7 (6부 φ χ ψ ω): Moa proudly holds her toy trident like a pointer; Haru checks a tire with a small gauge (blank dial); Sia flips a coin above a tally board of blank marks; Jupanbot spins a small fan, with a spiral of shells arranged on the desk. Mood: the final four, cheerful and confident.
+C8 (7부 수료 특강): A small graduation scene in the lecture room — the three students holding rolled blank certificates tied with ribbons, Jupanbot wearing a tiny mortarboard on its screen head, the Professor clapping, the fruit-fly researcher tossing confetti; a long blank banner across the whiteboard. Mood: warm celebration.
+```
+
+받으면 `assets/img/cover_part04.webp` ~ `cover_part07.webp`로 저장하고, `build/build.py`의 `COVERS`에 타일 위치를 더합니다.
+
 ---
 
 ## S1 · 0부 막간 장면 1~2 — 「모아와 삼지창」 (3:2)
@@ -166,6 +179,7 @@ New expression: comically defeated — droopy eyebrows, blank tired eyes, a smal
 - [x] C2 `cover_part01.webp`
 - [ ] C3 `cover_part02.webp`
 - [ ] C4 `cover_part03.webp`
+- [ ] C5~C8 `cover_part04.webp` ~ `cover_part07.webp`
 - [x] S1 `scene_part00_trident_1.webp`
 - [x] S2 `scene_part00_trident_2.webp`
 - [x] E1 `moa_shy.webp` → 막간 장면 1의 "얼굴이 빨개진다" 대사에 연결

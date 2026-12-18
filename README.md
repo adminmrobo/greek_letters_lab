@@ -19,6 +19,8 @@
 | [6부](parts/part06.html) | φ χ ψ ω | 황금비·도면 지름 φ, 카이제곱 χ², 파동함수 ψ와 단위 psi, 옴 Ω·각속도 ω | 공개 |
 | [7부](parts/part07.html) | 수료 특강 | σ² = Σ(x − μ)² / N, AI 결과 화면, ω = 2πf, 생산함수 읽기 + 수료 시험 10문제 | 공개 |
 
+| [실전 연습장](practice/index.html) | 마지막 장 | 마케팅팀(α β ε)·품질관리실(κ)·실험실(λ ω)·통계실(μ σ) 네 장면, 미션 12개 자동 판정 | 공개 |
+
 ## 등장인물
 
 | 인물 | 역할 |
@@ -36,6 +38,7 @@
 greek_letters_lab/
 ├── index.html          # 특강 목차 + 24자 전체 표
 ├── parts/              # part00.html ~ part07.html (빌드 결과)
+├── practice/           # 마지막 장 · 실전 연습장 (빌드 결과)
 ├── assets/chars/       # 캐릭터 그림 (연구실 캐릭터 팩)
 ├── assets/img/         # 표지·공유 미리보기 그림
 ├── kg/kgx.js           # 지식 색인·온톨로지 꾸러미 모듈
@@ -43,6 +46,7 @@ greek_letters_lab/
     ├── build.py        # 페이지 조립기: python3 build/build.py
     ├── letters.py      # 24자 기본 자료(이름·영어 이름·소리·대표 뜻·다루는 부)
     ├── parts/pNN.py    # 부마다 문구·대화·퀴즈·시험 자료
+    ├── practice_body.html · practice.js   # 실전 연습장
     ├── base.css · extra.css · page.js
 ```
 
