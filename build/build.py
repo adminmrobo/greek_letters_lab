@@ -27,8 +27,8 @@ CSS = open(os.path.join(B, "base.css"), encoding="utf-8").read() + open(os.path.
 JS = open(os.path.join(B, "page.js"), encoding="utf-8").read()
 PXFIX = ('<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->')
 
-NAMES = {"doc": "박사", "asst": "조수 하루", "fly": "초파리 연구원", "robo": "주판봇", "sia": "인턴 시아", "moa": "인턴 모아"}
-DEF = {"doc": "front", "asst": "smile", "fly": "clip", "robo": "smile", "sia": "smile", "moa": "smile"}
+NAMES = {"doc": "박사", "asst": "조수 하루", "fly": "초파리 연구원", "robo": "주판봇", "sia": "인턴 시아", "moa": "인턴 모아", "x1": "X1 선배", "x2": "X2 선배", "x3": "X3 선배"}
+DEF = {"doc": "front", "asst": "smile", "fly": "clip", "robo": "smile", "sia": "smile", "moa": "smile", "x1": "hint", "x2": "hint", "x3": "hint"}
 CHAR_DIR = os.path.join(ROOT, "assets", "chars")
 PUBLISHED = {0, 1}   # 공개된 부
 
@@ -303,6 +303,17 @@ def part_page(mod):
     total = len(P["steps"])
     for i, s in enumerate(P["steps"], 1):
         o.append(step_html(pre, s, i, total, P, mod.__dict__))
+    # 막간 이야기
+    it = P.get("interlude")
+    if it:
+        sc = "".join(f'<h4 class="h4">{e(h)}</h4>' + talk(pre, lines) for h, lines in it["scenes"])
+        rows = "".join(f'<tr><td class="gg big">{e(g)}</td><td>{e(nick)}</td><td><b>{e(ko)}</b></td><td><code>{e(en)}</code></td><td>{e(tip)}</td></tr>' for g, nick, ko, en, tip in it["table"])
+        q = it["quiz"]
+        opts = "".join(f'<button type="button" data-ok="{1 if i == q["a"] else 0}">{e(op)}</button>' for i, op in enumerate(q["opts"]))
+        o.append(f'<article class="card level interlude" id="{it["id"]}"><div class="ch"><div><h3>{e(it["title"])}</h3><span class="cmd">{e(it["sub"])}</span></div><span class="cnum">막간</span></div><div class="cbody">'
+                 f'{sc}<h4 class="h4">주판봇의 연결표 — 모아 별명 → 진짜 이름</h4><div class="tblwrap"><table class="mini nick"><tr><th>글자</th><th>모아 별명</th><th>진짜 이름</th><th>영어</th><th>구별 포인트</th></tr>{rows}</table></div>'
+                 f'<h4 class="h4">그 뒤</h4>{talk(pre, it["after"])}'
+                 f'<div class="quiz"><div class="q"><p>확인 퀴즈 · {e(q["q"])}</p><div class="opts">{opts}</div><div class="why">{e(q["ex"])}</div></div></div></div></article>')
     # AI 판단 코너
     a = P["ai"]
     chk = "".join(f"<li>{e(c)}</li>" for c in a["check"])
