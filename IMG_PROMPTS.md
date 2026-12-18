@@ -11,6 +11,7 @@
 | C0 | `assets/img/cover_index.webp` | 1600×900, 220 KB 이하 | 목차 표지 · 공유 미리보기(`og.jpg`로 잘라 씀) |
 | C1 | `assets/img/cover_part00.webp` | 1600×900, 220 KB 이하 | 0부 표지 |
 | C2 | `assets/img/cover_part01.webp` | 1600×900, 220 KB 이하 | 1부 표지 |
+| C3 | `assets/img/cover_part02.webp` | 1600×900, 220 KB 이하 | 2부 표지 |
 | S1 | `assets/img/scene_part00_trident_1.webp` | 1200×800, 180 KB 이하 | 0부 막간 장면 1~2 |
 | S2 | `assets/img/scene_part00_trident_2.webp` | 1200×800, 180 KB 이하 | 0부 막간 장면 3 |
 | E1 | `assets/chars/moa_shy.webp` (+192) | 캐릭터 팩 크기 | 막간: 놀림받고 부끄러운 모아 |
@@ -86,6 +87,21 @@ Wide 16:9, top-left area light for the title.
 Mood: hands-on, curious, the first real lesson.
 ```
 
+## C3 · 2부 표지 — 「ε ζ η θ」 (16:9)
+
+```text
+SCENE: The same white lecture room, set up as four small hands-on stations along a long lecture desk, each station with one blank rounded tile standing behind it (the page will place Greek letters on the tiles).
+Station 1 (Sia): a light grid board with a straight line and a few small colored beads sitting slightly above and below the line; Sia drops one stray bead into a small cloth pouch with a calm smile.
+Station 2 (Moa): a toy car on a springy little suspension stand, bouncing gently over a small bump with soft motion lines; Moa watches it confidently, a tiny toy trident tucked in her cardigan pocket as an easter egg.
+Station 3 (Haru): a small desktop motor spinning a fan, with faint heat shimmer rising from the motor; Haru holds a handheld meter with a blank screen.
+Station 4: a coin flipping in the air above a small tray holding a few coins, Jupanbot tossing it with one hand and holding its abacus in the other, screen face focused.
+In the background the Professor leans in with a thoughtful finger on his chin, and the fruit-fly researcher writes on its clipboard.
+Wide 16:9, top-left area light for the title.
+Mood: curious lab experiments about "things that never match exactly".
+```
+
+받으면 `build/build.py`의 `COVERS`에 2부 항목(그림 이름과 네 타일 위치)을 더합니다.
+
 ---
 
 ## S1 · 0부 막간 장면 1~2 — 「모아와 삼지창」 (3:2)
@@ -132,6 +148,7 @@ New expression: comically defeated — droopy eyebrows, blank tired eyes, a smal
 - [x] C0 `cover_index.webp` — 그림체 확인 뒤 나머지 진행
 - [x] C1 `cover_part00.webp`
 - [x] C2 `cover_part01.webp`
+- [ ] C3 `cover_part02.webp`
 - [x] S1 `scene_part00_trident_1.webp`
 - [x] S2 `scene_part00_trident_2.webp`
 - [x] E1 `moa_shy.webp` → 막간 장면 1의 "얼굴이 빨개진다" 대사에 연결

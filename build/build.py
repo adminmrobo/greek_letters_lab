@@ -30,7 +30,7 @@ PXFIX = ('<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!importan
 NAMES = {"doc": "박사", "asst": "조수 하루", "fly": "초파리 연구원", "robo": "주판봇", "sia": "인턴 시아", "moa": "인턴 모아", "x1": "X1 선배", "x2": "X2 선배", "x3": "X3 선배"}
 DEF = {"doc": "front", "asst": "smile", "fly": "clip", "robo": "smile", "sia": "smile", "moa": "smile", "x1": "hint", "x2": "hint", "x3": "hint"}
 CHAR_DIR = os.path.join(ROOT, "assets", "chars")
-PUBLISHED = {0, 1}   # 공개된 부
+PUBLISHED = {0, 1, 2}   # 공개된 부
 
 
 def e(s):
@@ -132,6 +132,12 @@ def cover_img(pre, key):
             f'<div class="ov" aria-hidden="true">{gl}</div></figure>')
 
 
+def _hat(s):
+    import re
+    s = re.sub(r'(data-[a-z]+="[^"]*)', lambda m: m.group(1).replace("\u0302", ""), s)  # 속성 값에서는 모자만 지움
+    return re.sub(r'([A-Za-zα-ωΑ-Ω])\u0302', r'<span class="hat">\1</span>', s)
+
+
 def footer():
     return """<footer>
   <div class="wrap">
@@ -195,7 +201,7 @@ def table24(pre, interactive=True):
                     f'data-say="{e(x["say"])}" data-rep="{e(x["rep"])}" data-part="{x["part"]}" data-latin="{e(x["latin"])}">'
                     f'<span class="no">{x["no"]}</span><span class="g"><span class="u">{e(x["up"])}</span><span class="l">{e(x["lo"])}</span></span>'
                     f'<span class="k">{e(x["ko"])}</span><span class="pt">{part}</span></button>')
-    return (f'<div class="viewer gl-table" data-pre="{pre}"><div class="gl-grid">{"".join(rows)}</div>'
+    return (f'<div class="viewer gl-table" data-pre="{pre}" data-pub="{",".join(str(x) for x in sorted(PUBLISHED))}"><div class="gl-grid">{"".join(rows)}</div>'
             f'<div class="caption gl-info" aria-live="polite">글자를 눌러 보세요. 이름, 영어 이름, 영어권 소리, 대표 뜻이 여기에 나와요.</div></div>')
 
 
@@ -363,6 +369,8 @@ def part_page(mod):
     nlink = f'<a href="part{nxt["n"]:02d}.html">{nxt["n"]}부 · {e(nxt["title"])}</a>' if nxt["n"] in PUBLISHED else f'{nxt["n"]}부 · {e(nxt["title"])} (준비 중)'
     o.append(f'<section id="outro"><div class="wrap"><h2>정리 — 오늘 배운 것</h2>{talk(pre, P["outro"])}'
              f'<div class="workline">다음: {nlink} — {e(nxt["sub"])}</div></div></section>')
+    # θ̂ 같은 결합 모자 기호는 글꼴마다 어긋나므로 CSS로 그린다 (본문에만, head·JSON 제외)
+    o = [o[0]] + [_hat(x) for x in o[1:]]
     k = P["kg"]
     o.append(kg_blocks(page, P["title"], f"{n:02d}", k["about"], k["nodes"], k["edges"]))
     o.append(footer())

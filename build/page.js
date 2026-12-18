@@ -47,7 +47,7 @@ $$(".gl-table").forEach(function(tb){
     c.addEventListener("click",function(){
       $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
       var d=c.dataset,p=+d.part;
-      var link=(p===0||p===1)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'부에서 자세히</a>':' ('+p+'부에서 다룰 예정)';
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'부에서 자세히</a>':' ('+p+'부에서 다룰 예정)';
       var lat=d.latin?' · 대문자는 영문 '+d.latin+'와 같은 모양':'';
       info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · 영어 <code>'+d.en+'</code> · 영어권 소리 “'+d.say+'”<br>대표 뜻: '+d.rep+lat+'.'+link;
       speak(d.ko);

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2부 · ε ζ η θ — 엡실론·제타·에타·세타 | 주판봇의 그리스 문자 특강</title>
+<meta name="description" content="그리스 문자 ε ζ η θ를 처음 보는 분을 위한 특강. 오차항, 감쇠비와 제타 함수, 효율, 모수와 추정값을 작은 숫자 예시와 수식 읽기로 익힙니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2부 · ε ζ η θ — 엡실론·제타·에타·세타 | 주판봇의 그리스 문자 특강">
+<meta property="og:description" content="그리스 문자 ε ζ η θ를 처음 보는 분을 위한 특강. 오차항, 감쇠비와 제타 함수, 효율, 모수와 추정값을 작은 숫자 예시와 수식 읽기로 익힙니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/parts/part02.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="2부 · ε ζ η θ — 엡실론·제타·에타·세타 | 주판봇의 그리스 문자 특강">
+<meta name="dc.title" content="2부 · ε ζ η θ — 엡실론·제타·에타·세타 | 주판봇의 그리스 문자 특강">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="안상선">
+<meta name="dcterms.isPartOf" content="주판봇의 그리스 문자 특강">
+
+</head>
+<body>
+<nav class="top" aria-label="목차"><div class="wrap"><a class="brand" href="../index.html">주판봇의 <b>그리스 문자</b> <span>특강</span></a><div class="links"><a href="../index.html">목차</a><a href="../parts/part00.html">0부</a><a href="../parts/part01.html">1부</a><a href="../parts/part02.html" class="on">2부</a><a class="soon" aria-disabled="true" title="준비 중">3부</a><a class="soon" aria-disabled="true" title="준비 중">4부</a><a class="soon" aria-disabled="true" title="준비 중">5부</a><a class="soon" aria-disabled="true" title="준비 중">6부</a><a class="soon" aria-disabled="true" title="준비 중">7부</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover gl" aria-hidden="true"><div class="lineup"><div class="glyphs"><i style="--x:8%;--y:14%;--s:1.1">α</i><i style="--x:26%;--y:36%;--s:0.85">β</i><i style="--x:70%;--y:12%;--s:1.0">Γ</i><i style="--x:88%;--y:36%;--s:0.8">δ</i><i style="--x:48%;--y:8%;--s:0.7">Δ</i></div><img src="../assets/chars/192/asst_smile.webp" alt=""><img src="../assets/chars/192/sia_smile.webp" alt=""><img src="../assets/chars/192/moa_smile.webp" alt=""><img src="../assets/chars/192/robo_happy.webp" alt=""><img src="../assets/chars/192/fly_clip.webp" alt="" class=sm><img src="../assets/chars/192/doc_front.webp" alt=""></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · 주판봇의 그리스 문자 특강</div><h1>2부 · ε ζ η θ<small>엡실론·제타·에타·세타 — 오차, 흔들림, 효율, 참값</small></h1><p class="lead">다섯째부터 여덟째 글자를 배워요. 이번 네 글자는 모두 &#x27;딱 맞지 않는 세상&#x27;과 관련이 있어요. 예측이 빗나간 만큼(ε), 흔들림이 줄어드는 정도(ζ), 에너지가 새는 만큼(η), 그리고 우리가 끝내 정확히 모르는 참값(θ)입니다.</p><div class="btns"><a class="bt primary" href="#epsilon">▶ 단계 1부터</a><a class="bt" href="../index.html">목차로</a><a class="bt" href="#exam">✎ 쪽지시험</a></div></div><div class="log" aria-label="연구실 대화"><div class="lab">[LOG] 특강실 · 오후 2시</div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅! 2부 시작. ε ζ η θ. 이번엔 서두르지 않기로 약속했어.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="인턴 모아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 모아</div><p>ζ는 이제 안 헷갈려요! 한 번 꺾이는 작은 지렁이, 제타!</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_smile.webp" alt="인턴 시아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 시아</div><p>1부에서 미뤄 둔 θ가 궁금해요. α랑 무슨 관계인지요.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_smile.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>저는 η(효율)요. 실험실 장비 설명서에 자주 나와요.</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_front.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>오늘은 '딱 맞지 않는 값'을 다루는 날이에요. 확인 질문이 많을 거예요.</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="first3"><div class="box"><h3>무엇을</h3><p>그리스 문자 다섯째~여덟째 글자 ε ζ η θ의 이름, 모양, 자주 쓰는 뜻을 익혀요.</p></div><div class="box"><h3>왜 중요한가</h3><p>예측과 실제의 차이(ε), 장비의 효율(η), 데이터로 짐작하는 참값(θ)은 보고서와 AI 결과를 판단할 때 꼭 필요한 기호예요.</p></div><div class="box"><h3>업무에서는</h3><p>&quot;오차 ε가 크다&quot;, &quot;효율 η = 0.8&quot;, &quot;추정값 <span class="hat">θ</span> = 0.6&quot;을 보고, 숫자가 그럴듯한지 바로 따져 볼 수 있게 돼요.</p></div></div>
+<p>수식이나 코드를 몰라도 괜찮아요. 글자마다 <b>상황 → 말로 푼 원리 → 모양 → 뜻 → 작은 숫자 예시</b> 순서로 가요. 막히는 곳에서는 멈춰도 괜찮습니다. 처음엔 다들 기호 앞에서 오래 머물러요.</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">30초 복습 — 1부에서 쓸 것 두 가지</h3><div class="tblwrap"><table class="mini"><tr><td><b>y = α + βx</b></td><td>직선 하나로 관계를 요약한 식. α는 절편, β는 기울기예요. ε 단계에서 다시 써요.</td></tr><tr><td><b>Δ = 나중 − 처음</b></td><td>변화량이에요. ε 단계의 &#x27;늘어난 길이&#x27;도 같은 뺄셈이에요.</td></tr><tr><td><b>α = 0.05</b></td><td>&#x27;효과가 없을 때 잘못 말할 위험&#x27;의 한도예요. θ 단계에서 어디에 쓰는지 이어서 봐요.</td></tr></table></div><p style="margin:8px 0 0;font-size:15px">1부를 아직 안 보셨다면 <a href="part01.html">1부 α β γ δ</a>를 먼저 봐도 좋아요.</p></div>
+<details><summary>이 페이지에 나오는 영어 이름 풀이</summary><div class="in"><dl class="abbr"><dt>epsilon · zeta · eta · theta</dt><dd>엡실론 · 제타 · 에타 · 세타의 영어 이름</dd><dt>error term</dt><dd>오차항. 직선 예측과 실제 값의 차이</dd><dt>damping ratio</dt><dd>감쇠비. 흔들림이 얼마나 빨리 잦아드는지 나타내는 값</dd><dt>efficiency</dt><dd>효율. 넣은 것 중 쓸모 있게 나온 비율</dd><dt>parameter · estimate</dt><dd>모수(참값) · 추정값(데이터로 짐작한 값). 추정값은 θ 위에 모자(^)를 씌워 <span class="hat">θ</span>로 써요</dd></dl></div></details></div></section><section id="cast"><div class="wrap"><h2>등장인물</h2><p class="sub">강사 하나, 수강생 셋, 참관인 둘이에요.</p><div class="cast"><div class="c"><img src="../assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>주판봇</b><span>오늘의 강사. 이번엔 서두르지 않겠다고 약속했어요.</span></div></div><div class="c"><img src="../assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>조수 하루</b><span>공학·물리 쪽 뜻을 묻는 역할. 수식 상자의 질문도 하루가 맡아요.</span></div></div><div class="c"><img src="../assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>인턴 시아</b><span>통계·경제 쪽 뜻을 묻는 역할. 정리를 잘해요.</span></div></div><div class="c"><img src="../assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>인턴 모아</b><span>헷갈리는 모양을 짚는 역할. 막간 이야기 뒤로 꼬불꼬불한 글자에 자신이 붙었어요.</span></div></div><div class="c"><img src="../assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>박사</b><span>뒤에서 듣는 참관인. 설명이 빠르면 멈추고, 결과를 확인하는 질문을 던져요.</span></div></div><div class="c"><img src="../assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>초파리 연구원</b><span>의심 담당. &quot;그거 정말이야?&quot;를 입에 달고 살아요.</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>큰 그림 — 지금 어디쯤일까요</h2><p class="mapline">앞: <b>1부</b> → 지금: <b>2부 · ε ζ η θ</b> → 다음: <b>3부 · ι κ λ μ</b></p><ol class="route-list"><li class="rp"><a href="part00.html">0부 · 오리엔테이션</a><small>왜 문자 하나로 쓰는지, 24자 전체 표</small></li><li class="rp"><a href="part01.html">1부 · α β γ δ</a><small>대문자와 소문자가 둘 다 쓰이는 경우</small></li><li class="rp on"><a href="part02.html">2부 · ε ζ η θ</a><small>오차항, 효율, 모수</small></li><li class="rp"><span>3부 · ι κ λ μ</span> <em>준비 중</em><small>λ 하나가 여러 뜻으로 갈리는 예</small></li><li class="rp"><span>4부 · ν ξ ο π</span> <em>준비 중</em><small>영문자와 닮아서 헷갈리는 문자</small></li><li class="rp"><span>5부 · ρ σ τ υ</span> <em>준비 중</em><small>σ와 Σ, 표준편차와 합계 기호</small></li><li class="rp"><span>6부 · φ χ ψ ω</span> <em>준비 중</em><small>χ² 분포, ω와 Ω</small></li><li class="rp"><span>7부 · 수료 특강</span> <em>준비 중</em><small>σ² = Σ(x − μ)² / N 을 소리 내어 읽기 + 수료 시험</small></li></ol></div></section><main id="parts"><div class="wrap"><article class="card level" id="epsilon">
+<div class="ch"><span class="bigg">Ε <i>ε</i></span><div><h3>엡실론 <small>epsilon</small></h3><span class="cmd">일상: 예측과 실제 매출</span></div><span class="cnum">단계 1/4</span></div><div class="cbody">
+<p class="sayline">읽는 법: <b>엡실론</b> · 영어 <code>epsilon</code> · 영어권 소리 “엡실런”</p>
+<div class="rhythm"><div class="box sit"><h4>① 상황</h4><p>1부의 직선으로 이번 달 매출을 50으로 예측했는데, 실제로는 53이 나왔어요. 빗나간 3은 어디에 적을까요?</p></div><div class="box pri"><h4>② 말로 푼 원리</h4><p>현실의 자료는 직선 위에 딱 올라가지 않아요. 날씨, 경쟁 가게, 우연이 섞이기 때문이에요. 그래서 식에 &#x27;직선으로 설명하지 못한 나머지&#x27;를 따로 적는 자리를 두고, 그 자리에 ε를 씁니다.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ε</b><figcaption>대문자</figcaption></figure><figure><b>ε</b><figcaption>소문자</figcaption></figure></div><div><h4>③ 모양 — 모아가 짚어요</h4><p>대문자 Ε는 영문 E와 똑같이 생겨서 기호로는 거의 쓰지 않아요.</p><p>소문자 ε는 숫자 3을 좌우로 뒤집은 모양이에요. 위아래 두 개의 둥근 배가 왼쪽으로 열려 있어요.</p><p class="cf">헷갈리는 짝</p><ul><li><b class="gg">∈</b> &#x27;원소이다(속한다)&#x27; 기호 — 가운데 가로줄이 있어요</li><li><b class="gg">e</b> 영문 소문자 e — 위쪽이 닫혀 있어요</li></ul></div></div>
+<h4 class="h4">④ 분야별 뜻 — 같은 기호, 다른 뜻</h4><div class="tblwrap"><table class="mini mean"><tr><th>질문한 사람</th><th>분야</th><th>뜻</th><th>예</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">시아</td><td>통계</td><td>오차항(직선으로 설명하지 못한 나머지)</td><td class="ex">y = α + βx + ε</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">하루</td><td>공학·재료</td><td>수직 변형률(늘어난 길이 ÷ 원래 길이), 유전율</td><td class="ex">0.1 mm ÷ 100 mm = 0.001</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">시아</td><td>경제</td><td>탄력성(가격이 1% 변할 때 수요가 몇 % 변하나)</td><td class="ex">ε = −2</td></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">모아</td><td>수학</td><td>아주 작은 양</td><td class="ex">ε > 0 을 아무리 작게 잡아도</td></tr></table></div>
+<div class="two">
+<div class="why"><h4>왜 이 기호를 쓰나</h4><ol><li>직선 예측과 실제 값이 매번 조금씩 달라요.</li><li>식이 y = α + βx뿐이면, 실제 값이 직선과 다를 때 식이 틀린 것처럼 보여요.</li><li>빗나간 몫을 ε로 따로 적어서 &#x27;예측 + 나머지 = 실제&#x27;로 식을 완성해요.</li></ol><p class="easy">쉽게 말하면 ε는 &#x27;예측이 못 맞힌 나머지&#x27;를 담는 주머니예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>ε는 실수(잘못)라는 뜻이에요? 그럼 없애야 하는 거 아니에요?</p></div></div><p><b>학교 수학으로 보면:</b> 일차함수와 뺄셈 (1부의 y = α + βx에 하나를 더 붙임)</p><table><tr><th>기호·조각</th><th>읽기</th><th>뜻</th></tr><tr><td class="gg">y</td><td>와이</td><td>실제 값(매출)</td></tr><tr><td class="gg">α + βx</td><td>알파 더하기 베타 엑스</td><td>직선이 예측한 값</td></tr><tr><td class="gg">ε</td><td>엡실론</td><td>실제 − 예측 = 빗나간 몫</td></tr></table><p><b>숫자로 한 번 해 보기</b></p><div class="calc">α = 20, β = 3 (1부의 예시값)<br>x = 10 → 예측 20 + 3 × 10 = 50, 실제 53 → ε = 53 − 50 = 3<br>x = 12 → 예측 20 + 3 × 12 = 56, 실제 54 → ε = 54 − 56 = −2</div><p>ε는 양수일 때도, 음수일 때도 있어요. 잘 맞는 직선이라면 ε들이 0 근처에서 위아래로 고르게 흩어져요.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>ε는 &#x27;잘못&#x27;이 아니라 &#x27;설명하지 못한 나머지&#x27;군요. 없애는 게 아니라 크기를 살펴보는 거고요!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">수식 한 줄 소리 내어 읽기 <span>— 기호를 하나씩 눌러 보거나 ▶를 누르세요</span></div><div class="rtoks"><button type="button" class="rt" data-r="와이"><span class="sym">y</span><span class="rd">와이</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">는</span></button><button type="button" class="rt" data-r="알파"><span class="sym">α</span><span class="rd">알파</span></button><button type="button" class="rt" data-r="더하기"><span class="sym">+</span><span class="rd">더하기</span></button><button type="button" class="rt" data-r="베타 엑스"><span class="sym">βx</span><span class="rd">베타 엑스</span></button><button type="button" class="rt" data-r="더하기"><span class="sym">+</span><span class="rd">더하기</span></button><button type="button" class="rt" data-r="엡실론"><span class="sym">ε</span><span class="rd">엡실론</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 차례로 읽기</button><button type="button" class="bt rb-say" data-full="와이 는 알파 더하기 베타 엑스 더하기 엡실론">🔊 소리로 듣기</button><span class="rb-full" hidden>“와이 는 알파 더하기 베타 엑스 더하기 엡실론”</span></div></div>
+<h4 class="h4">단계 대화</h4><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>주판봇, 자료 중에 ε가 큰 달이 두 번 있네요. 어떻게 할까요?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅! ε가 큰 자료는 지우면 직선이 딱 맞아. 바로 지우자!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="초파리 연구원" width="96" height="96" loading="lazy"><div class="bub"><div class="name">초파리 연구원</div><p>그거 정말이야? 맞지 않는 자료를 지우면 직선이 좋아 보이기만 하지, 현실이 바뀌진 않아.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="인턴 시아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 시아</div><p>확인했어요. 두 달은 명절이 있던 달이에요. 지우지 말고 '명절'이라는 이유를 따로 적어 두는 게 맞아요.</p></div></div></div>
+<div class="workline">해석: &quot;ε가 크다&quot;는 &#x27;직선만으로는 설명이 안 되는 일이 있었다&#x27;는 신호예요. 지우기 전에 그 달에 무슨 일이 있었는지부터 확인해요.</div>
+<p class="tip">여기서는 ε를 &#x27;실제 − 예측&#x27;으로 단순하게 봤어요. 통계 수업에서는 이 계산값을 &#x27;잔차&#x27;라고 따로 부르기도 해요.</p>
+<div class="quiz"><div class="q"><p>확인 퀴즈 · y = 10 + 2x 로 예측해요. x = 5 일 때 실제 y가 18이면 ε는?</p><div class="opts"><button type="button" data-ok="1">−2</button><button type="button" data-ok="0">2</button><button type="button" data-ok="0">20</button></div><div class="why">예측 = 10 + 2 × 5 = 20, ε = 실제 − 예측 = 18 − 20 = −2. 예측보다 실제가 작았어요.</div></div></div>
+</div></article><article class="card level" id="zeta">
+<div class="ch"><span class="bigg">Ζ <i>ζ</i></span><div><h3>제타 <small>zeta</small></h3><span class="cmd">일상: 자동차 서스펜션 · 문 닫힘 장치</span></div><span class="cnum">단계 2/4</span></div><div class="cbody">
+<p class="sayline">읽는 법: <b>제타</b> · 영어 <code>zeta</code> · 영어권 소리 “제이터 · 지터”</p>
+<div class="rhythm"><div class="box sit"><h4>① 상황</h4><p>과속방지턱을 넘은 뒤 차가 한 번 출렁이고 멈추는 차가 있고, 여러 번 흔들리는 차가 있어요. 그 차이를 숫자 하나로 말할 수 있을까요?</p></div><div class="box pri"><h4>② 말로 푼 원리</h4><p>흔들리는 물건은 시간이 지나면 잦아들어요. 얼마나 빨리 잦아드는지를 숫자 하나로 정해 두면 설계할 때 비교가 쉬워져요. 공학에서는 그 숫자를 ζ로 적어요.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ζ</b><figcaption>대문자</figcaption></figure><figure><b>ζ</b><figcaption>소문자</figcaption></figure></div><div><h4>③ 모양 — 모아가 짚어요</h4><p>대문자 Ζ는 영문 Z와 똑같이 생겨서 기호로는 거의 쓰지 않아요.</p><p>소문자 ζ는 영문 z를 흘려 쓴 꼴이에요. 위에 짧은 가로획, 아래로 한 번 꺾여 꼬리가 말려요.</p><p class="cf">헷갈리는 짝</p><ul><li><b class="gg">ξ</b> 크사이 — 두 번 꺾여 더 꼬불꼬불해요 (막간의 &#x27;큰 지렁이&#x27;)</li><li><b class="gg">z</b> 영문 z — 통계의 z점수는 영문 z예요</li></ul></div></div>
+<h4 class="h4">④ 분야별 뜻 — 같은 기호, 다른 뜻</h4><div class="tblwrap"><table class="mini mean"><tr><th>질문한 사람</th><th>분야</th><th>뜻</th><th>예</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">하루</td><td>공학·제어</td><td>감쇠비(흔들림이 잦아드는 정도)</td><td class="ex">ζ = 0.7이면 한 번 살짝 넘치고 멈춤</td></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">모아</td><td>수학</td><td>제타 함수 ζ(s) — 1, 1/2ˢ, 1/3ˢ … 을 끝없이 더한 값</td><td class="ex">ζ(2) = π²/6</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">시아</td><td>통계</td><td>기호로는 드물어요. z점수의 z는 영문 소문자 z예요</td><td class="ex">z = 1.96</td></tr></table></div>
+<div class="two">
+<div class="why"><h4>왜 이 기호를 쓰나</h4><ol><li>흔들림이 &#x27;빨리 멈춘다&#x27;, &#x27;오래 간다&#x27;는 말은 사람마다 기준이 달라요.</li><li>말로만 비교하면 부품을 바꿨을 때 좋아졌는지 판단할 수 없어요.</li><li>흔들림이 잦아드는 정도를 숫자 ζ 하나로 정해 비교해요. ζ = 1이 출렁임 없이 가장 빨리 멈추는 경계예요.</li></ol><p class="easy">쉽게 말하면 ζ는 &#x27;얼마나 차분하게 멈추나&#x27;를 나타내는 눈금이에요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>ζ(2) = π²/6이요? 끝없이 더하는데 어떻게 값이 정해져요?</p></div></div><p><b>학교 수학으로 보면:</b> 수열의 합, 급수 (고등학교 수학 — 무한히 더해도 일정한 값에 다가감)</p><table><tr><th>기호·조각</th><th>읽기</th><th>뜻</th></tr><tr><td class="gg">ζ(2)</td><td>제타 이</td><td>1/1² + 1/2² + 1/3² + … 을 끝없이 더한 값</td></tr><tr><td class="gg">1/n²</td><td>엔 제곱 분의 일</td><td>더하는 조각. n이 커질수록 작아짐</td></tr><tr><td class="gg">π²/6</td><td>파이 제곱 나누기 육</td><td>약 1.645</td></tr></table><p><b>숫자로 한 번 해 보기</b></p><div class="calc">1 = 1<br>1 + 1/4 = 1.25<br>1.25 + 1/9 ≈ 1.361<br>1.361 + 1/16 ≈ 1.424<br>1.424 + 1/25 ≈ 1.464<br>… 계속 더하면 1.645 (= π²/6)에 점점 다가감</div><p>더하는 조각이 빠르게 작아져서, 끝없이 더해도 어떤 값을 넘지 않아요. 그 값이 ζ(2)예요.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>끝없이 더해도 값이 커지기만 하는 게 아니군요. 조각이 작아지면 한 값에 다가가요!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">수식 한 줄 소리 내어 읽기 <span>— 기호를 하나씩 눌러 보거나 ▶를 누르세요</span></div><div class="rtoks"><button type="button" class="rt" data-r="제타 이"><span class="sym">ζ(2)</span><span class="rd">제타 이</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">는</span></button><button type="button" class="rt" data-r="파이 제곱"><span class="sym">π²</span><span class="rd">파이 제곱</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">/</span><span class="rd">나누기</span></button><button type="button" class="rt" data-r="육"><span class="sym">6</span><span class="rd">육</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 차례로 읽기</button><button type="button" class="bt rb-say" data-full="제타 이 는 파이 제곱 나누기 육">🔊 소리로 듣기</button><span class="rb-full" hidden>“제타 이 는 파이 제곱 나누기 육”</span></div></div>
+<h4 class="h4">단계 대화</h4><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>자동차라면 ζ를 아주 크게, 예를 들어 5로 만들면 제일 좋을까요?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅! 클수록 차분하니까 5가 최고야!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="초파리 연구원" width="96" height="96" loading="lazy"><div class="bub"><div class="name">초파리 연구원</div><p>너무 차분하면 턱을 넘은 뒤에 차체가 느릿느릿 돌아와. 그것도 불편해.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>확인했어요. ζ가 1보다 아주 크면 출렁임은 없지만 제자리로 오는 데 오래 걸려요. 승용차 설계에서는 보통 1보다 조금 작은 값을 찾는다고 해요.</p></div></div></div>
+<div class="workline">해석: &quot;ζ = 0.7&quot;은 &#x27;조금 넘쳤다가 금방 멈추는 정도&#x27;예요. 1보다 작을수록 더 출렁이고, 1보다 클수록 출렁임 없이 천천히 돌아와요.</div>
+<p class="tip">여기서는 ζ의 계산식은 다루지 않고 눈금으로만 봤어요. 실제 값은 장치의 무게, 스프링, 완충기로 정해져요.</p>
+<div class="quiz"><div class="q"><p>확인 퀴즈 · 막간 이야기의 &#x27;작은 지렁이&#x27;로, 한 번만 꺾이는 글자는?</p><div class="opts"><button type="button" data-ok="1">ζ (제타)</button><button type="button" data-ok="0">ξ (크사이)</button><button type="button" data-ok="0">ψ (프사이)</button></div><div class="why">ζ는 한 번 꺾이고, ξ는 두 번 꺾여요. ψ는 삼지창 모양이에요.</div></div></div>
+</div></article><article class="card level" id="eta">
+<div class="ch"><span class="bigg">Η <i>η</i></span><div><h3>에타 <small>eta</small></h3><span class="cmd">일상: 모터·태양광 패널 설명서</span></div><span class="cnum">단계 3/4</span></div><div class="cbody">
+<p class="sayline">읽는 법: <b>에타</b> · 영어 <code>eta</code> · 영어권 소리 “에이터 · 이터”</p>
+<div class="rhythm"><div class="box sit"><h4>① 상황</h4><p>모터 설명서에 &quot;효율 η = 80%&quot;라고 적혀 있어요. 1000 W를 넣으면 일을 하는 데 얼마가 쓰일까요?</p></div><div class="box pri"><h4>② 말로 푼 원리</h4><p>에너지를 넣으면 일부는 꼭 열이나 소리로 새어 나가요. 그래서 &#x27;넣은 것 중 쓸모 있게 나온 비율&#x27;을 따로 적어 두고, 그 비율에 η를 씁니다.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Η</b><figcaption>대문자</figcaption></figure><figure><b>η</b><figcaption>소문자</figcaption></figure></div><div><h4>③ 모양 — 모아가 짚어요</h4><p>대문자 Η는 영문 H와 똑같이 생겨서 기호로는 거의 쓰지 않아요.</p><p>소문자 η는 영문 n과 닮았지만, 오른쪽 다리가 줄 아래로 길게 내려와요.</p><p class="cf">헷갈리는 짝</p><ul><li><b class="gg">n</b> 영문 n — 오른쪽 다리가 줄 위에서 끝나요</li><li><b class="gg">μ</b> 뮤 — 왼쪽 다리가 내려와요 (3부에서 다뤄요)</li></ul></div></div>
+<h4 class="h4">④ 분야별 뜻 — 같은 기호, 다른 뜻</h4><div class="tblwrap"><table class="mini mean"><tr><th>질문한 사람</th><th>분야</th><th>뜻</th><th>예</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">하루</td><td>공학·에너지</td><td>효율(출력 ÷ 입력)</td><td class="ex">η = 0.8</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">하루</td><td>물리</td><td>점성(끈적한 정도)</td><td class="ex">꿀은 η가 큼</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">시아</td><td>통계</td><td>에타제곱 η² — 전체 차이 중 집단 차이로 설명되는 비율</td><td class="ex">η² = 0.25</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">시아</td><td>경제</td><td>탄력성(ε로 쓰는 책도 있음)</td><td class="ex">η = −2</td></tr></table></div>
+<div class="two">
+<div class="why"><h4>왜 이 기호를 쓰나</h4><ol><li>같은 1000 W를 넣어도 장비마다 실제로 하는 일이 달라요.</li><li>입력이나 출력 하나만 보면 장비끼리 공정하게 비교할 수 없어요.</li><li>출력 ÷ 입력이라는 비율 η로 비교하면, 크기가 다른 장비도 한 눈금에서 볼 수 있어요.</li></ol><p class="easy">쉽게 말하면 η는 &#x27;넣은 것 중 남김없이 쓴 몫&#x27;이에요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>η = 80%면 나머지 20%는 어디로 가요? 그리고 η가 100%를 넘을 수도 있어요?</p></div></div><p><b>학교 수학으로 보면:</b> 비율과 백분율 (초등·중학교)</p><table><tr><th>기호·조각</th><th>읽기</th><th>뜻</th></tr><tr><td class="gg">η</td><td>에타</td><td>효율</td></tr><tr><td class="gg">출력</td><td></td><td>쓸모 있게 나온 에너지</td></tr><tr><td class="gg">입력</td><td></td><td>넣은 에너지</td></tr></table><p><b>숫자로 한 번 해 보기</b></p><div class="calc">모터: 입력 1000 W, 출력 800 W → η = 800 ÷ 1000 = 0.8 = 80%<br>잃은 몫: 1000 − 800 = 200 W (주로 열)<br>태양광 패널: 햇빛 1000 W를 받아 전기 200 W → η = 0.2 = 20%</div><p>출력은 입력보다 클 수 없어요. 그래서 효율 η는 0과 1(0%~100%) 사이예요. 1을 넘는 값이 나오면 측정이나 계산을 먼저 의심해요.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>잃은 20%는 주로 열이군요. 그리고 η가 1을 넘으면 &#x27;대박&#x27;이 아니라 &#x27;확인할 것&#x27;이고요!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">수식 한 줄 소리 내어 읽기 <span>— 기호를 하나씩 눌러 보거나 ▶를 누르세요</span></div><div class="rtoks"><button type="button" class="rt" data-r="에타"><span class="sym">η</span><span class="rd">에타</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">는</span></button><button type="button" class="rt" data-r="팔백"><span class="sym">800</span><span class="rd">팔백</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">÷</span><span class="rd">나누기</span></button><button type="button" class="rt" data-r="천"><span class="sym">1000</span><span class="rd">천</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">는</span></button><button type="button" class="rt" data-r="영점팔"><span class="sym">0.8</span><span class="rd">영점팔</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 차례로 읽기</button><button type="button" class="bt rb-say" data-full="에타 는 팔백 나누기 천 는 영점팔">🔊 소리로 듣기</button><span class="rb-full" hidden>“에타 는 팔백 나누기 천 는 영점팔”</span></div></div>
+<h4 class="h4">단계 대화</h4><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>새 모터를 측정했더니 η = 1.2가 나왔대요. 어떻게 볼까요?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_coin.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅! 넣은 것보다 더 나오는 모터! 대박이야, 특허 내자!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="초파리 연구원" width="96" height="96" loading="lazy"><div class="bub"><div class="name">초파리 연구원</div><p>그거 정말이야? 넣은 것보다 많이 나오는 기계는 없어. 측정부터 다시 봐.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>확인해 보니 입력은 1초, 출력은 1.2초 동안 잰 값이었어요. 같은 시간으로 맞추니 η = 0.83이에요.</p></div></div></div>
+<div class="workline">해석: &quot;η = 0.8&quot;은 &#x27;넣은 에너지의 80%가 일을 하고, 20%는 주로 열로 새어 나갔다&#x27;는 뜻이에요. 1을 넘으면 먼저 측정 조건을 확인해요.</div>
+<div class="quiz"><div class="q"><p>확인 퀴즈 · 입력 500 W, 출력 400 W인 장비의 효율 η는?</p><div class="opts"><button type="button" data-ok="1">0.8 (80%)</button><button type="button" data-ok="0">1.25 (125%)</button><button type="button" data-ok="0">0.2 (20%)</button></div><div class="why">η = 출력 ÷ 입력 = 400 ÷ 500 = 0.8. 1.25는 나누는 순서를 거꾸로 한 값이에요.</div></div></div>
+</div></article><article class="card level" id="theta">
+<div class="ch"><span class="bigg">Θ <i>θ</i></span><div><h3>세타 <small>theta</small></h3><span class="cmd">일상: 동전 던지기 · 불량률 조사</span></div><span class="cnum">단계 4/4</span></div><div class="cbody">
+<p class="sayline">읽는 법: <b>세타</b> · 영어 <code>theta</code> · 영어권 소리 “세이터 · 시터”</p>
+<div class="rhythm"><div class="box sit"><h4>① 상황</h4><p>이 동전의 앞면이 나올 진짜 확률은 얼마일까요? 10번 던져 앞면이 6번 나왔다면 &#x27;진짜 확률은 0.6&#x27;이라고 말해도 될까요?</p></div><div class="box pri"><h4>② 말로 푼 원리</h4><p>우리가 정말 알고 싶은 값(진짜 확률, 진짜 불량률)은 끝까지 정확히 알 수 없을 때가 많아요. 그래서 &#x27;알고 싶은 참값&#x27;에 θ라는 이름을 붙이고, 데이터로 짐작한 값에는 모자를 씌워 <span class="hat">θ</span>(세타 햇)로 구별해요.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Θ</b><figcaption>대문자</figcaption></figure><figure><b>θ</b><figcaption>소문자</figcaption></figure></div><div><h4>③ 모양 — 모아가 짚어요</h4><p>대문자 Θ는 동그라미 안에 가로줄이 있는 모양이에요. 영문에 없는 모양이라 대문자로도 써요.</p><p>소문자 θ는 세로로 긴 타원 가운데에 가로줄이 있어요. 모자를 씌운 <span class="hat">θ</span>는 &#x27;세타 햇&#x27;이라고 읽어요.</p><p class="cf">헷갈리는 짝</p><ul><li><b class="gg">0</b> 숫자 0 — 가운데 줄이 없어요</li><li><b class="gg">∅</b> 공집합 — 비스듬한 빗금이에요</li><li><b class="gg">ϑ</b> 흘려 쓴 세타 — 같은 글자의 다른 모양</li></ul></div></div>
+<h4 class="h4">④ 분야별 뜻 — 같은 기호, 다른 뜻</h4><div class="tblwrap"><table class="mini mean"><tr><th>질문한 사람</th><th>분야</th><th>뜻</th><th>예</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">하루</td><td>공학·물리</td><td>각도</td><td class="ex">θ = 30°</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">시아</td><td>통계</td><td>모수(알고 싶은 참값), 추정값은 <span class="hat">θ</span></td><td class="ex"><span class="hat">θ</span> = 0.6</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">시아</td><td>경제</td><td>모형 속 아직 모르는 계수들을 한꺼번에 부르는 이름</td><td class="ex">θ = (α, β)</td></tr></table></div>
+<div class="two">
+<div class="why"><h4>왜 이 기호를 쓰나</h4><ol><li>진짜 앞면 확률을 알려면 동전을 끝없이 던져야 해요.</li><li>참값과 짐작한 값을 같은 이름으로 부르면, 짐작을 사실처럼 말하게 돼요.</li><li>참값은 θ, 데이터로 짐작한 값은 <span class="hat">θ</span>로 이름을 나눠요. 가설검정은 &#x27;θ가 어떤 값이다&#x27;라는 주장을 <span class="hat">θ</span>로 확인하는 일이고, 1부의 α는 그때 쓰는 위험 한도예요.</li></ol><p class="easy">쉽게 말하면 θ는 &#x27;정답&#x27;, <span class="hat">θ</span>는 &#x27;지금까지 모은 자료로 낸 답안&#x27;이에요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>θ랑 <span class="hat">θ</span>가 다르다면, <span class="hat">θ</span>는 얼마나 믿어도 돼요?</p></div></div><p><b>학교 수학으로 보면:</b> 확률과 통계 — 상대도수 (던진 횟수 중 나온 비율)</p><table><tr><th>기호·조각</th><th>읽기</th><th>뜻</th></tr><tr><td class="gg">θ</td><td>세타</td><td>진짜 앞면 확률(모름)</td></tr><tr><td class="gg"><span class="hat">θ</span></td><td>세타 햇</td><td>자료로 짐작한 값</td></tr><tr><td class="gg">6 / 10</td><td>십 분의 육</td><td>10번 중 앞면 6번</td></tr></table><p><b>숫자로 한 번 해 보기</b></p><div class="calc">10번 던져 앞면 6번 → <span class="hat">θ</span> = 6 ÷ 10 = 0.6<br>100번 던져 앞면 52번 → <span class="hat">θ</span> = 52 ÷ 100 = 0.52<br>1000번 던져 앞면 503번 → <span class="hat">θ</span> = 503 ÷ 1000 = 0.503</div><p>숫자는 연습용 예시값이에요. 던진 횟수가 많아질수록 <span class="hat">θ</span>는 보통 참값 θ 근처로 모여요. 10번만 던진 0.6은 아직 많이 흔들릴 수 있어요.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p><span class="hat">θ</span>는 자료가 많을수록 믿을 만해지는 답안이군요. 그래서 모자로 &#x27;아직 짐작&#x27;이라고 표시하는 거고요!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">수식 한 줄 소리 내어 읽기 <span>— 기호를 하나씩 눌러 보거나 ▶를 누르세요</span></div><div class="rtoks"><button type="button" class="rt" data-r="세타 햇"><span class="sym"><span class="hat">θ</span></span><span class="rd">세타 햇</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">는</span></button><button type="button" class="rt" data-r="육"><span class="sym">6</span><span class="rd">육</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">÷</span><span class="rd">나누기</span></button><button type="button" class="rt" data-r="십"><span class="sym">10</span><span class="rd">십</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">는</span></button><button type="button" class="rt" data-r="영점육"><span class="sym">0.6</span><span class="rd">영점육</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 차례로 읽기</button><button type="button" class="bt rb-say" data-full="세타 햇 는 육 나누기 십 는 영점육">🔊 소리로 듣기</button><span class="rb-full" hidden>“세타 햇 는 육 나누기 십 는 영점육”</span></div></div>
+<h4 class="h4">단계 대화</h4><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>경사로 각도도 θ, 동전 확률도 θ예요. 한 문서에 둘 다 나오면요?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅! 둘 다 세타니까 같은 θ로 쓰면 돼!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_arms.webp" alt="초파리 연구원" width="96" height="96" loading="lazy"><div class="bub"><div class="name">초파리 연구원</div><p>그럼 '각도가 0.6'인지 '확률이 0.6'인지 아무도 모르잖아.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="인턴 모아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 모아</div><p>정리했어요. 한 문서 안에서는 θ를 한 가지 뜻으로만 쓰고, 다른 뜻에는 다른 기호(예: φ)를 쓰거나 아래 첨자로 구별해요.</p></div></div></div>
+<div class="workline">해석: &quot;<span class="hat">θ</span> = 0.6&quot;은 &#x27;지금까지의 자료로 짐작하면 0.6&#x27;이라는 뜻이에요. 참값 θ가 0.6이라는 확정이 아니며, 자료가 몇 개였는지를 꼭 함께 봐요.</div>
+<p class="tip">여기서는 &#x27;비율로 짐작하기&#x27; 한 가지만 봤어요. <span class="hat">θ</span>를 얼마나 믿을지(신뢰구간)는 통계 수업에서 다뤄요.</p>
+<div class="quiz"><div class="q"><p>확인 퀴즈 · 20번 던져 앞면이 9번 나왔어요. 바르게 말한 것은?</p><div class="opts"><button type="button" data-ok="1"><span class="hat">θ</span> = 0.45이고, 참값 θ는 아직 정확히 모른다</button><button type="button" data-ok="0">θ = 0.45로 확정이다</button><button type="button" data-ok="0"><span class="hat">θ</span> = 9이다</button></div><div class="why"><span class="hat">θ</span> = 9 ÷ 20 = 0.45예요. 짐작한 값일 뿐이고 참값 θ는 아직 몰라요.</div></div></div>
+</div></article><section class="ai-sec" id="ai"><div class="ai"><h3>🔍 AI 판단 코너 — 이 답, 그대로 믿어도 될까요?</h3><p class="aiq">질문: &quot;새 공정의 불량품을 10개 검사했더니 1개가 불량이었어. 이 공정의 불량률은?&quot;</p><p class="aia">AI의 답: &quot;이 공정의 불량률 θ는 정확히 10%입니다.&quot;</p><div class="talk"><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅! 10개 중 1개니까 10%. 계산 완벽!</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>계산은 맞아요. 그런데 '정확히'라는 말이 맞을까요? 10개만 봤잖아요.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="인턴 시아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 시아</div><p>10%는 <span class="hat">θ</span>(짐작한 값)예요. 10개만 봤으니 참값 θ는 1%일 수도, 20%일 수도 있어요. '<span class="hat">θ</span> = 0.1, 검사 10개 기준'이라고 말해야 해요.</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="초파리 연구원" width="96" height="96" loading="lazy"><div class="bub"><div class="name">초파리 연구원</div><p>계산이 맞아도 말이 틀리면 결론이 틀려. θ인지 <span class="hat">θ</span>인지부터 봐.</p></div></div></div><p><b>확인 질문 세 가지</b></p><ol><li>이 숫자는 참값(θ)인가, 자료로 짐작한 값(<span class="hat">θ</span>)인가?</li><li>자료는 몇 개였나? (10개는 적음)</li><li>&#x27;정확히&#x27;, &#x27;확실히&#x27; 같은 말이 붙어 있지 않나?</li></ol></div></section><section class="exam" id="exam" data-pass="4"><div class="eh"><img src="../assets/chars/192/robo_calc.webp" alt="주판봇" class="exam-who"><div><h3>주판봇의 2부 쪽지시험</h3><p>삐빅! 다섯 문제. 이번엔 나도 천천히 채점할게.</p></div></div>
+<div class="q" data-a="0"><p>1. &#x27;ε ζ η θ&#x27;를 순서대로 바르게 읽은 것은?</p><div class="opts"><label><input type="radio" name="q0" value="0">엡실론 · 제타 · 에타 · 세타</label><label><input type="radio" name="q0" value="1">이 · 지 · 엔 · 오</label><label><input type="radio" name="q0" value="2">엡실론 · 크사이 · 에타 · 세타</label></div><div class="ex">다섯째부터 여덟째 글자는 엡실론, 제타, 에타, 세타예요. ζ와 ξ(크사이)는 꺾이는 횟수로 구별해요.</div></div><div class="q" data-a="0"><p>2. y = 20 + 3x 에서 x = 5, 실제 y = 38이면 ε는?</p><div class="opts"><label><input type="radio" name="q1" value="0">3</label><label><input type="radio" name="q1" value="1">−3</label><label><input type="radio" name="q1" value="2">35</label></div><div class="ex">예측 = 20 + 3 × 5 = 35, ε = 38 − 35 = 3.</div></div><div class="q" data-a="0"><p>3. 입력 2000 W, 출력 1500 W인 장비의 효율 η는?</p><div class="opts"><label><input type="radio" name="q2" value="0">0.75</label><label><input type="radio" name="q2" value="1">1.33</label><label><input type="radio" name="q2" value="2">0.25</label></div><div class="ex">η = 1500 ÷ 2000 = 0.75. 1.33은 나누는 순서를 거꾸로 한 값이에요.</div></div><div class="q" data-a="0"><p>4. 자동차 흔들림에서 ζ가 1보다 아주 크면?</p><div class="opts"><label><input type="radio" name="q3" value="0">출렁임은 없지만 제자리로 천천히 돌아온다</label><label><input type="radio" name="q3" value="1">여러 번 크게 출렁인다</label><label><input type="radio" name="q3" value="2">흔들림과 상관없다</label></div><div class="ex">ζ가 1보다 작으면 출렁이고, 1보다 아주 크면 출렁임 없이 느리게 돌아와요.</div></div><div class="q" data-a="0"><p>5. 동전 50번 중 앞면 30번. 바르게 쓴 것은?</p><div class="opts"><label><input type="radio" name="q4" value="0"><span class="hat">θ</span> = 0.6</label><label><input type="radio" name="q4" value="1">θ = 0.6 (확정)</label><label><input type="radio" name="q4" value="2"><span class="hat">θ</span> = 30</label></div><div class="ex"><span class="hat">θ</span> = 30 ÷ 50 = 0.6. 자료로 짐작한 값이라 모자(^)를 씌워요.</div></div><div class="btns"><button type="button" class="bt primary ex-grade">채점하기</button><button type="button" class="bt ex-reset">다시 풀기</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅! 합격. 오늘은 나도 한 번만 서둘렀어. 기록 경신!</p></div></div></div><div class="verdict v-fail" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_sigh.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅… 괜찮아. ε와 <span class="hat">θ</span>는 처음엔 다들 헷갈려. 해설 보고 다시!</p></div></div></div>
+<p class="tip">점수는 이 화면에서만 보이고 저장되지 않아요. 몇 번이든 다시 풀 수 있어요.</p></section></div></main><section id="outro"><div class="wrap"><h2>정리 — 오늘 배운 것</h2><div class="talk"><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="인턴 모아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 모아</div><p>ζ는 한 번 꺾이는 제타! 막간 이야기 덕분에 오늘은 한 번도 안 헷갈렸어요.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="인턴 시아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 시아</div><p>정리: ε는 설명 못 한 나머지, η는 효율(0~1), θ는 참값이고 <span class="hat">θ</span>는 짐작한 값.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_proud.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>η가 1을 넘으면 '대박'이 아니라 '측정 확인'. 오늘 제일 오래 기억할 것 같아요.</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_magic.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>오늘의 두 문장이에요. '딱 맞지 않는 값에도 이름이 있다', '짐작한 값에는 모자를 씌운다'.</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅… 다음 3부는 ι κ λ μ. λ 하나가 세 가지 뜻으로 갈리는 걸 보여 줄게!</p></div></div></div><div class="workline">다음: 3부 · ι κ λ μ (준비 중) — λ 하나가 여러 뜻으로 갈리는 예</div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 기호, 용어, 방법을 한곳에 모았어요. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아갑니다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받아요. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 씁니다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "parts/part02.html", "nodes": [{"id": "lab:symbol/epsilon", "type": "Concept", "label": {"ko": "ε 엡실론", "en": "Epsilon"}, "page": "parts/part02.html", "anchor": "#epsilon", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 다섯째 글자. 통계의 오차항, 재료의 수직 변형률, 경제의 탄력성 등으로 쓴다."}}, {"id": "lab:symbol/zeta", "type": "Concept", "label": {"ko": "ζ 제타", "en": "Zeta"}, "page": "parts/part02.html", "anchor": "#zeta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 여섯째 글자. 공학의 감쇠비, 수학의 제타 함수로 쓴다."}}, {"id": "lab:symbol/eta", "type": "Concept", "label": {"ko": "η 에타", "en": "Eta"}, "page": "parts/part02.html", "anchor": "#eta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 일곱째 글자. 효율, 점성, 통계의 에타제곱 등으로 쓴다."}}, {"id": "lab:symbol/theta", "type": "Concept", "label": {"ko": "θ 세타", "en": "Theta"}, "page": "parts/part02.html", "anchor": "#theta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 여덟째 글자. 각도, 통계의 모수(참값)로 쓰고 추정값은 θ̂로 쓴다."}}, {"id": "lab:term/error-term", "type": "Term", "label": {"ko": "오차항", "en": "Error term"}, "page": "parts/part02.html", "anchor": "#epsilon", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "직선 예측으로 설명하지 못한 나머지. 실제 − 예측."}}, {"id": "lab:term/damping-ratio", "type": "Term", "label": {"ko": "감쇠비", "en": "Damping ratio"}, "page": "parts/part02.html", "anchor": "#zeta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "흔들림이 잦아드는 정도. 1보다 작으면 출렁이고, 1보다 크면 천천히 돌아온다."}}, {"id": "lab:term/efficiency", "type": "Term", "label": {"ko": "효율", "en": "Efficiency"}, "page": "parts/part02.html", "anchor": "#eta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "출력 ÷ 입력. 0과 1 사이이며 1을 넘으면 측정을 의심한다."}}, {"id": "lab:term/parameter-estimate", "type": "Term", "label": {"ko": "모수와 추정값", "en": "Parameter and estimate"}, "page": "parts/part02.html", "anchor": "#theta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "알고 싶은 참값 θ와 자료로 짐작한 값 θ̂를 구별한다."}}, {"id": "lab:method/estimate-not-truth", "type": "Method", "label": {"ko": "짐작한 값을 참값처럼 말하지 않기", "en": "Don't state an estimate as the truth"}, "page": "parts/part02.html", "anchor": "#ai", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "AI나 보고서의 숫자가 θ인지 θ̂인지, 자료가 몇 개였는지 확인한다."}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation"}, "page": "parts/part02.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:term/error-term", "p": "lab:broader", "o": "lab:symbol/epsilon", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/damping-ratio", "p": "lab:broader", "o": "lab:symbol/zeta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/efficiency", "p": "lab:broader", "o": "lab:symbol/eta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/parameter-estimate", "p": "lab:broader", "o": "lab:symbol/theta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/estimate-not-truth", "p": "lab:relatedTo", "o": "lab:term/parameter-estimate", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:symbol/epsilon", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#epsilon", "confidence": "medium"}, {"s": "lab:symbol/zeta", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#zeta", "confidence": "medium"}, {"s": "lab:symbol/eta", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#eta", "confidence": "medium"}, {"s": "lab:symbol/theta", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#theta", "confidence": "medium"}, {"s": "lab:method/estimate-not-truth", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#ai", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "2부 · ε ζ η θ — 엡실론·제타·에타·세타", "number": "02", "series": "주판봇의 그리스 문자 특강", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:symbol/epsilon", "lab:symbol/zeta", "lab:symbol/eta", "lab:symbol/theta", "lab:term/error-term"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2부 · ε ζ η θ — 엡실론·제타·에타·세타. 주판봇의 그리스 문자 특강."}</script>
+<footer>
+  <div class="wrap">
+    <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표</p>
+    <p>출발점은 @eeanimation의 인포그래픽 「Greek Letters in STEM」이며, 설명·예시·연습 문제는 새로 만들었습니다. 그림 속 뜻은 분야의 관례이고, 같은 기호라도 문서마다 다를 수 있어요.</p>
+    <p>캐릭터 이름·설정·그림 © 안상선. 광고비·매출·부품 숫자는 연습용 예시값입니다. 주판봇의 대사는 캐릭터 연출이며 투자·경영 권고가 아닙니다.</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="이 브라우저는 소리 읽기를 지원하지 않아요";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'부에서 자세히</a>':' ('+p+'부에서 다룰 예정)';
+      var lat=d.latin?' · 대문자는 영문 '+d.latin+'와 같은 모양':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · 영어 <code>'+d.en+'</code> · 영어권 소리 “'+d.say+'”<br>대표 뜻: '+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"문제 중 "+ok+"개 정답"+(blank?" (안 푼 문제 "+blank+"개)":"")+(ok>=need?" — 합격!":" — 해설을 보고 다시 도전해요");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="../kg/kgx.js"></script>
+</body>
+</html>
