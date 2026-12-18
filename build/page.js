@@ -2,6 +2,10 @@
 "use strict";
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
 /* 확인 퀴즈 */
 $$(".quiz .q").forEach(function(q){
   $$(".opts button",q).forEach(function(b){

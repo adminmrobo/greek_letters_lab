@@ -256,6 +256,10 @@ def step_html(pre, s, idx, total, P, extras):
     out.append('<div class="rhythm">'
                f'<div class="box sit"><h4>① 상황</h4><p>{e(s["sit"])}</p></div>'
                f'<div class="box pri"><h4>② 말로 푼 원리</h4><p>{e(s["principle"])}</p></div></div>')
+    if s.get("mini"):
+        t, rows = s["mini"]
+        trs = "".join(f"<tr><td><b>{e(a)}</b></td><td>{e(b)}</td></tr>" for a, b in rows)
+        out.append(f'<div class="box review30"><h4>⏱ {e(t)}</h4><div class="tblwrap"><table class="mini">{trs}</table></div></div>')
     if s.get("shape"):
         sh = s["shape"]
         conf = "".join(f'<li><b class="gg">{e(c)}</b> {e(t)}</li>' for c, t in sh["confuse"])
@@ -265,7 +269,7 @@ def step_html(pre, s, idx, total, P, extras):
     if s.get("meanings"):
         rows = "".join(f'<tr><td><img src="{spr(pre, w, DEF[w])}" alt="" class="mini-who">{e(NAMES[w].split()[-1])}</td><td>{e(f)}</td><td>{m}</td><td class="ex">{ex}</td></tr>'
                        for w, f, m, ex in s["meanings"])
-        out.append(f'<h4 class="h4">④ 분야별 뜻 — 같은 기호, 다른 뜻</h4><div class="tblwrap"><table class="mini mean"><tr><th>질문한 사람</th><th>분야</th><th>뜻</th><th>예</th></tr>{rows}</table></div>')
+        out.append(f'<details class="fold" open><summary class="h4">④ 분야별 뜻 — 같은 기호, 다른 뜻 <span class="fh">({len(s["meanings"])}가지 · 눌러서 펼치기)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>질문한 사람</th><th>분야</th><th>뜻</th><th>예</th></tr>{rows}</table></div></details>')
     w = s.get("widget")
     if w == "table24":
         out.append(table24(pre))
@@ -273,6 +277,9 @@ def step_html(pre, s, idx, total, P, extras):
         out.append(latin14())
     elif w == "samename":
         out.append(samename(extras["SAMENAME"]))
+    if s.get("bridge"):
+        bt, bb = s["bridge"]
+        out.append(f'<div class="bridge"><b>🔀 {e(bt)}</b> {e(bb)}</div>')
     if s.get("why") or s.get("math"):
         out.append('<div class="two">')
         if s.get("why"):
@@ -291,7 +298,7 @@ def step_html(pre, s, idx, total, P, extras):
         out.append('</div>')
     if s.get("read"):
         out.append(readstrip(s["read"]))
-    out.append('<h4 class="h4">단계 대화</h4>' + talk(pre, s["talk"]))
+    out.append('<details class="fold" open><summary class="h4">단계 대화 <span class="fh">— 주판봇이 서두르고, 다 같이 확인하는 장면 (눌러서 펼치기)</span></summary>' + talk(pre, s["talk"]) + '</details>')
     out.append(f'<div class="workline">{e(s["work"])}</div>')
     if s.get("simple"):
         out.append(f'<p class="tip">{e(s["simple"])}</p>')
