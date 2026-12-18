@@ -1,0 +1,399 @@
+"""주판봇의 그리스 문자 특강 — 페이지 조립기.
+
+사용:  python3 build/build.py
+  build/parts/pNN.py 의 PART 자료로 parts/partNN.html 을, 목차 index.html 을 만든다.
+  문구는 parts 파일에만 적고, 이 파일은 모양만 맡는다.
+"""
+import html, importlib.util, json, os, glob, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+B = os.path.join(ROOT, "build")
+SITE = "https://adminmrobo.github.io/greek_letters_lab/"
+SERIES = "주판봇의 그리스 문자 특강"
+SKILL = "ai-lab-explainer-plain 1.6"
+TODAY = "2026-12-18"
+VERSION = "1.0"
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+L = load(os.path.join(B, "letters.py"), "letters")
+CSS = open(os.path.join(B, "base.css"), encoding="utf-8").read() + open(os.path.join(B, "extra.css"), encoding="utf-8").read()
+JS = open(os.path.join(B, "page.js"), encoding="utf-8").read()
+PXFIX = ('<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->')
+
+NAMES = {"doc": "박사", "asst": "조수 하루", "fly": "초파리 연구원", "robo": "주판봇", "sia": "인턴 시아", "moa": "인턴 모아"}
+DEF = {"doc": "front", "asst": "smile", "fly": "clip", "robo": "smile", "sia": "smile", "moa": "smile"}
+CHAR_DIR = os.path.join(ROOT, "assets", "chars")
+PUBLISHED = {0, 1}   # 공개된 부
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def spr(pre, who, mood, big=False):
+    name = f"{who}_{mood}.webp"
+    if not os.path.exists(os.path.join(CHAR_DIR, "192/" if big else "", name)):
+        raise SystemExit(f"캐릭터 그림 없음: {name}")
+    return f"{pre}assets/chars/{'192/' if big else ''}{name}"
+
+
+def say(pre, who, mood, text, small=False):
+    # text 는 parts 파일에서 온 믿을 수 있는 문구 (sup 등 태그 허용)
+    return (f'<div class="say" data-who="{who}"><img class="who" src="{spr(pre, who, mood)}" alt="{e(NAMES[who])}" '
+            f'width="96" height="96" loading="lazy"><div class="bub"><div class="name">{e(NAMES[who])}</div><p>{text}</p></div></div>')
+
+
+def talk(pre, lines):
+    return '<div class="talk">' + "".join(say(pre, *x) for x in lines) + "</div>"
+
+
+def head(pre, title, desc, url, extra=""):
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="ahnboat:skill" content="{SKILL}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}assets/img/og.png">
+<meta property="og:url" content="{url}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+{CSS}
+</style>
+{PXFIX}
+<meta name="citation_title" content="{e(title)}">
+<meta name="dc.title" content="{e(title)}">
+<meta name="dc.date" content="{TODAY}">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="안상선">
+<meta name="dcterms.isPartOf" content="{SERIES}">
+{extra}
+</head>
+<body>
+"""
+
+
+def nav(pre, current):
+    links = [f'<a href="{pre}index.html"{" class=on" if current == "index" else ""}>목차</a>']
+    for p in L.PARTS:
+        n = p["n"]
+        if n in PUBLISHED:
+            cls = ' class="on"' if current == n else ""
+            links.append(f'<a href="{pre}parts/part{n:02d}.html"{cls}>{n}부</a>')
+        else:
+            links.append(f'<a class="soon" aria-disabled="true" title="준비 중">{n}부</a>')
+    return (f'<nav class="top" aria-label="목차"><div class="wrap"><a class="brand" href="{pre}index.html">주판봇의 <b>그리스 문자</b> <span>특강</span></a>'
+            f'<div class="links">{"".join(links)}</div></div></nav>\n')
+
+
+def cover(pre, letters, lineup):
+    floats = "".join(f'<i style="--x:{x}%;--y:{y}%;--s:{s}">{e(g)}</i>' for g, x, y, s in letters)
+    imgs = "".join(f'<img src="{spr(pre, w, m, True)}" alt=""{" class=sm" if w == "fly" else ""}>' for w, m in lineup)
+    return (f'<figure class="cover gl" aria-hidden="true"><div class="lineup"><div class="glyphs">{floats}</div>'
+            f'{imgs}</div></figure>')
+
+
+def footer():
+    return """<footer>
+  <div class="wrap">
+    <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표</p>
+    <p>출발점은 @eeanimation의 인포그래픽 「Greek Letters in STEM」이며, 설명·예시·연습 문제는 새로 만들었습니다. 그림 속 뜻은 분야의 관례이고, 같은 기호라도 문서마다 다를 수 있어요.</p>
+    <p>캐릭터 이름·설정·그림 © 안상선. 광고비·매출·부품 숫자는 연습용 예시값입니다. 주판봇의 대사는 캐릭터 연출이며 투자·경영 권고가 아닙니다.</p>
+  </div>
+</footer>
+"""
+
+
+# ---------- 지식 색인 ----------
+def kg_blocks(page, title, number, about, nodes, edges):
+    N = []
+    for nid, typ, ko, en, anchor, definition in nodes:
+        N.append({"id": nid, "type": typ, "label": {"ko": ko, "en": en}, "page": page, "anchor": anchor, "level": 2,
+                  "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"],
+                  "match": [], "definition": {"ko": definition}})
+    tops = [("lab:topic/mathematical-notation", "수학 기호", "Mathematical notation")]
+    for tid, ko, en in tops:
+        N.append({"id": tid, "type": "Topic", "label": {"ko": ko, "en": en}, "page": page, "anchor": "#kg", "level": 1,
+                  "status": "known", "confidence": "medium"})
+    E = [{"s": s, "p": p, "o": o, "anchor": "#kg", "confidence": "medium"} for s, p, o in edges]
+    have = {x["s"] for x in E if x["p"] == "lab:broader"}
+    for n in nodes:
+        if n[0] not in have:
+            E.append({"s": n[0], "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": n[4], "confidence": "medium"})
+    raw = {"version": "1.0", "page": page, "nodes": N, "edges": E}
+    meta = {"title": title, "number": number, "series": SERIES, "date": TODAY, "version": VERSION,
+            "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}],
+            "about": [n[0] for n in nodes[:5]], "basedOn": [], "educationalLevel": "입문", "license": "",
+            "url": SITE + page, "registry": "KG_00_registry 0.3", "seeAlso": "",
+            "suggestedCitation": f"안상선 (2026). {title}. {SERIES}."}
+    refs = [{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings",
+             "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)",
+             "lab": {"verified": {"title": True, "author": True}}}]
+    dump = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 기호, 용어, 방법을 한곳에 모았어요. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아갑니다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받아요. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 씁니다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{dump(raw)}</script>
+<script type="application/json" id="refs-csl">{dump(refs)}</script>
+<script type="application/json" id="page-meta">{dump(meta)}</script>
+"""
+
+
+# ---------- 위젯 ----------
+def table24(pre, interactive=True):
+    rows = []
+    for x in L.LETTERS:
+        part = f'{x["part"]}부'
+        rows.append(f'<button type="button" class="gl-cell{" lat" if x["latin"] else ""}" data-no="{x["no"]}" '
+                    f'data-up="{e(x["up"])}" data-lo="{e(x["lo"])}" data-ko="{e(x["ko"])}" data-en="{e(x["en"])}" '
+                    f'data-say="{e(x["say"])}" data-rep="{e(x["rep"])}" data-part="{x["part"]}" data-latin="{e(x["latin"])}">'
+                    f'<span class="no">{x["no"]}</span><span class="g"><span class="u">{e(x["up"])}</span><span class="l">{e(x["lo"])}</span></span>'
+                    f'<span class="k">{e(x["ko"])}</span><span class="pt">{part}</span></button>')
+    return (f'<div class="viewer gl-table" data-pre="{pre}"><div class="gl-grid">{"".join(rows)}</div>'
+            f'<div class="caption gl-info" aria-live="polite">글자를 눌러 보세요. 이름, 영어 이름, 영어권 소리, 대표 뜻이 여기에 나와요.</div></div>')
+
+
+def latin14():
+    cells = []
+    for x in L.LETTERS:
+        cells.append(f'<span class="lt{" same" if x["latin"] else ""}"><b>{e(x["up"])}</b><small>{e(x["latin"]) if x["latin"] else "—"}</small></span>')
+    return ('<div class="viewer"><div class="flow"><button type="button" class="on" data-lt="all">24자 모두</button>'
+            '<button type="button" data-lt="same">영문자와 같은 14자</button><button type="button" data-lt="diff">모양이 다른 10자</button></div>'
+            f'<div class="lt-grid" data-mode="all">{"".join(cells)}</div>'
+            '<div class="caption">아래 작은 글자는 모양이 같은 영문 대문자예요. 같은 모양이면 문맥으로만 구별돼요.</div></div>')
+
+
+def samename(rows):
+    trs = "".join(f'<tr><td class="gg">{e(a)} · {e(b)}</td><td>{e(k)}</td><td><code>{e(en)}</code></td><td>{e(tip)}</td></tr>' for a, b, k, en, tip in rows)
+    return f'<div class="tblwrap"><table class="mini"><tr><th>글자</th><th>한글 이름</th><th>영어 이름</th><th>구별하는 법</th></tr>{trs}</table></div>'
+
+
+def readstrip(tokens):
+    toks = "".join(f'<button type="button" class="rt" data-r="{e(r)}"><span class="sym">{e(t)}</span><span class="rd">{e(r)}</span></button>' for t, r in tokens)
+    full = " ".join(r for _, r in tokens)
+    return (f'<div class="readbox"><div class="rb-h">수식 한 줄 소리 내어 읽기 <span>— 기호를 하나씩 눌러 보거나 ▶를 누르세요</span></div>'
+            f'<div class="rtoks">{toks}</div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 차례로 읽기</button>'
+            f'<button type="button" class="bt rb-say" data-full="{e(full)}">🔊 소리로 듣기</button><span class="rb-full" hidden>“{e(full)}”</span></div></div>')
+
+
+# ---------- 부 페이지 ----------
+def step_html(pre, s, idx, total, P, extras):
+    sid = s["id"]
+    out = [f'<article class="card level" id="{sid}">']
+    if s.get("up"):
+        h = f'<span class="bigg">{e(s["up"])} <i>{e(s["lo"])}</i></span><div><h3>{e(s["ko"])} <small>{e(s["en"])}</small></h3><span class="cmd">{e(s["tag"])}</span></div>'
+    else:
+        h = f'<div><h3>{e(s["heading"])}</h3><span class="cmd">{e(s["tag"])}</span></div>'
+    out.append(f'<div class="ch">{h}<span class="cnum">단계 {idx}/{total}</span></div><div class="cbody">')
+    if s.get("say"):
+        out.append(f'<p class="sayline">읽는 법: <b>{e(s["ko"])}</b> · 영어 <code>{e(s["en"])}</code> · 영어권 소리 “{e(s["say"])}”</p>')
+    out.append('<div class="rhythm">'
+               f'<div class="box sit"><h4>① 상황</h4><p>{e(s["sit"])}</p></div>'
+               f'<div class="box pri"><h4>② 말로 푼 원리</h4><p>{e(s["principle"])}</p></div></div>')
+    if s.get("shape"):
+        sh = s["shape"]
+        conf = "".join(f'<li><b class="gg">{e(c)}</b> {e(t)}</li>' for c, t in sh["confuse"])
+        out.append('<div class="shapebox"><div class="glyph-pair">'
+                   f'<figure><b>{e(s["up"])}</b><figcaption>대문자</figcaption></figure><figure><b>{e(s["lo"])}</b><figcaption>소문자</figcaption></figure></div>'
+                   f'<div><h4>③ 모양 — 모아가 짚어요</h4><p>{e(sh["up"])}</p><p>{e(sh["lo"])}</p><p class="cf">헷갈리는 짝</p><ul>{conf}</ul></div></div>')
+    if s.get("meanings"):
+        rows = "".join(f'<tr><td><img src="{spr(pre, w, DEF[w])}" alt="" class="mini-who">{e(NAMES[w].split()[-1])}</td><td>{e(f)}</td><td>{m}</td><td class="ex">{ex}</td></tr>'
+                       for w, f, m, ex in s["meanings"])
+        out.append(f'<h4 class="h4">④ 분야별 뜻 — 같은 기호, 다른 뜻</h4><div class="tblwrap"><table class="mini mean"><tr><th>질문한 사람</th><th>분야</th><th>뜻</th><th>예</th></tr>{rows}</table></div>')
+    w = s.get("widget")
+    if w == "table24":
+        out.append(table24(pre))
+    elif w == "latin14":
+        out.append(latin14())
+    elif w == "samename":
+        out.append(samename(extras["SAMENAME"]))
+    if s.get("why") or s.get("math"):
+        out.append('<div class="two">')
+        if s.get("why"):
+            y = s["why"]
+            out.append(f'<div class="why"><h4>왜 이 기호를 쓰나</h4><ol><li>{e(y["problem"])}</li><li>{e(y["limit"])}</li><li>{e(y["fix"])}</li></ol><p class="easy">{e(y["easy"])}</p></div>')
+        if s.get("math"):
+            m = s["math"]
+            prt = "".join(f'<tr><td class="gg">{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in m["parts"])
+            calc = "<br>".join(e(c) for c in m["calc"])
+            out.append('<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>'
+                       + say(pre, "asst", "shock", e(m["q"]))
+                       + f'<p><b>학교 수학으로 보면:</b> {e(m["school"])}</p>'
+                       + f'<table><tr><th>기호·조각</th><th>읽기</th><th>뜻</th></tr>{prt}</table>'
+                       + f'<p><b>숫자로 한 번 해 보기</b></p><div class="calc">{calc}</div><p>{e(m["calc_note"])}</p>'
+                       + say(pre, "asst", "spark", e(m["comment"])) + '</div>')
+        out.append('</div>')
+    if s.get("read"):
+        out.append(readstrip(s["read"]))
+    out.append('<h4 class="h4">단계 대화</h4>' + talk(pre, s["talk"]))
+    out.append(f'<div class="workline">{e(s["work"])}</div>')
+    if s.get("simple"):
+        out.append(f'<p class="tip">{e(s["simple"])}</p>')
+    q = s["quiz"]
+    opts = "".join(f'<button type="button" data-ok="{1 if i == q["a"] else 0}">{e(o)}</button>' for i, o in enumerate(q["opts"]))
+    out.append(f'<div class="quiz"><div class="q"><p>확인 퀴즈 · {e(q["q"])}</p><div class="opts">{opts}</div><div class="why">{e(q["ex"])}</div></div></div>')
+    out.append('</div></article>')
+    return "\n".join(out)
+
+
+def part_page(mod):
+    P = mod.PART
+    pre = "../"
+    n = P["n"]
+    page = f"parts/{P['file']}"
+    url = SITE + page
+    o = [head(pre, P["title"] + " | " + SERIES, P["desc"], url), nav(pre, n)]
+    if n == 0:
+        gl = [("α", 6, 12, 1.0), ("Σ", 22, 34, .8), ("Ω", 78, 10, 1.1), ("π", 90, 40, .7), ("λ", 62, 30, .7), ("Δ", 40, 8, .7), ("ψ", 12, 50, .6)]
+    else:
+        gl = [("α", 8, 14, 1.1), ("β", 26, 36, .85), ("Γ", 70, 12, 1.0), ("δ", 88, 36, .8), ("Δ", 48, 8, .7)]
+    lineup = [("asst", "smile"), ("sia", "smile"), ("moa", "smile"), ("robo", "happy"), ("fly", "clip"), ("doc", "front")]
+    o.append(f'<header class="hero" id="cover"><div class="wrap">{cover(pre, gl, lineup)}<div class="hero-grid"><div>'
+             f'<div class="eyebrow">{e(P["eyebrow"])}</div><h1>{e(P["h1"])}<small>{e(P["small"])}</small></h1><p class="lead">{e(P["lead"])}</p>'
+             f'<div class="btns"><a class="bt primary" href="#{P["steps"][0]["id"]}">▶ 단계 1부터</a><a class="bt" href="../index.html">목차로</a>'
+             f'<a class="bt" href="#exam">✎ 쪽지시험</a></div></div>'
+             f'<div class="log" aria-label="연구실 대화"><div class="lab">[LOG] 특강실 · 오후 2시</div>{"".join(say(pre, *x) for x in P["hero_talk"])}</div></div></div></header>')
+    f3 = P["first3"]
+    rv = P["review"]
+    rows = "".join(f"<tr><td><b>{e(a)}</b></td><td>{e(b)}</td></tr>" for a, b in rv["rows"])
+    ab = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in P["abbr"])
+    o.append(f'''<section id="first"><div class="wrap"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="first3"><div class="box"><h3>무엇을</h3><p>{e(f3[0])}</p></div><div class="box"><h3>왜 중요한가</h3><p>{e(f3[1])}</p></div><div class="box"><h3>업무에서는</h3><p>{e(f3[2])}</p></div></div>
+<p>수식이나 코드를 몰라도 괜찮아요. 글자마다 <b>상황 → 말로 푼 원리 → 모양 → 뜻 → 작은 숫자 예시</b> 순서로 가요. 막히는 곳에서는 멈춰도 괜찮습니다. 처음엔 다들 기호 앞에서 오래 머물러요.</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">{e(rv["title"])}</h3><div class="tblwrap"><table class="mini">{rows}</table></div><p style="margin:8px 0 0;font-size:15px">{rv["note"]}</p></div>
+<details><summary>이 페이지에 나오는 영어 이름 풀이</summary><div class="in"><dl class="abbr">{ab}</dl></div></details></div></section>''')
+    cast = "".join(f'<div class="c"><img src="{spr(pre, w, m, True)}" alt="" width="72" height="72"><div><b>{e(nm)}</b><span>{e(d)}</span></div></div>' for w, m, nm, d in P["cast"])
+    o.append(f'<section id="cast"><div class="wrap"><h2>등장인물</h2><p class="sub">강사 하나, 수강생 셋, 참관인 둘이에요.</p><div class="cast">{cast}</div></div></section>')
+    # 큰 그림
+    rt = []
+    for p in L.PARTS:
+        on = " on" if p["n"] == n else ""
+        if p["n"] in PUBLISHED:
+            link = f'<a href="part{p["n"]:02d}.html">{p["n"]}부 · {e(p["title"])}</a>'
+        else:
+            link = f'<span>{p["n"]}부 · {e(p["title"])}</span> <em>준비 중</em>'
+        rt.append(f'<li class="rp{on}">{link}<small>{e(p["sub"])}</small></li>')
+    prev_ = "처음 시작" if n == 0 else f"{n-1}부"
+    next_ = L.PARTS[n + 1]["title"] if n + 1 < len(L.PARTS) else "끝"
+    o.append(f'<section id="map"><div class="wrap"><h2>큰 그림 — 지금 어디쯤일까요</h2>'
+             f'<p class="mapline">앞: <b>{e(prev_)}</b> → 지금: <b>{n}부 · {e(P["h1"].split("·",1)[-1].strip())}</b> → 다음: <b>{n+1}부 · {e(next_)}</b></p>'
+             f'<ol class="route-list">{"".join(rt)}</ol></div></section>')
+    o.append('<main id="parts"><div class="wrap">')
+    total = len(P["steps"])
+    for i, s in enumerate(P["steps"], 1):
+        o.append(step_html(pre, s, i, total, P, mod.__dict__))
+    # AI 판단 코너
+    a = P["ai"]
+    chk = "".join(f"<li>{e(c)}</li>" for c in a["check"])
+    o.append(f'<section class="ai-sec" id="ai"><div class="ai"><h3>🔍 {e(a["title"])}</h3><p class="aiq">{e(a["prompt"])}</p><p class="aia">{e(a["answer"])}</p>'
+             f'{talk(pre, a["talk"])}<p><b>확인 질문 세 가지</b></p><ol>{chk}</ol></div></section>')
+    # 시험
+    x = P["exam"]
+    qs = []
+    for qi, q in enumerate(x["qs"]):
+        opts = "".join(f'<label><input type="radio" name="q{qi}" value="{oi}">{e(op)}</label>' for oi, op in enumerate(q["o"]))
+        qs.append(f'<div class="q" data-a="{q["a"]}"><p>{qi+1}. {e(q["q"])}</p><div class="opts">{opts}</div><div class="ex">{e(q["ex"])}</div></div>')
+    o.append(f'''<section class="exam" id="exam" data-pass="{x["pass_n"]}"><div class="eh"><img src="{spr(pre, *x["examiner"], big=True)}" alt="주판봇" class="exam-who"><div><h3>{e(x["title"])}</h3><p>{e(x["intro"])}</p></div></div>
+{"".join(qs)}<div class="btns"><button type="button" class="bt primary ex-grade">채점하기</button><button type="button" class="bt ex-reset">다시 풀기</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden>{say(pre, *x["pass_talk"])}</div><div class="verdict v-fail" hidden>{say(pre, *x["fail_talk"])}</div>
+<p class="tip">점수는 이 화면에서만 보이고 저장되지 않아요. 몇 번이든 다시 풀 수 있어요.</p></section>''')
+    o.append('</div></main>')
+    nxt = L.PARTS[n + 1]
+    nlink = f'<a href="part{nxt["n"]:02d}.html">{nxt["n"]}부 · {e(nxt["title"])}</a>' if nxt["n"] in PUBLISHED else f'{nxt["n"]}부 · {e(nxt["title"])} (준비 중)'
+    o.append(f'<section id="outro"><div class="wrap"><h2>정리 — 오늘 배운 것</h2>{talk(pre, P["outro"])}'
+             f'<div class="workline">다음: {nlink} — {e(nxt["sub"])}</div></div></section>')
+    k = P["kg"]
+    o.append(kg_blocks(page, P["title"], f"{n:02d}", k["about"], k["nodes"], k["edges"]))
+    o.append(footer())
+    o.append(f"<script>\n{JS}\n</script>\n<script src=\"../kg/kgx.js\"></script>\n</body>\n</html>\n")
+    return "".join(o)
+
+
+def index_page():
+    pre = ""
+    title = SERIES + " — α부터 ω까지 읽어 보기"
+    desc = "시아·모아·하루가 주판봇에게 그리스 문자 24자를 배우는 특강. 읽는 법, 대·소문자 모양, 공학·통계·경제에서의 뜻을 작은 숫자 예시로 익혀요."
+    o = [head(pre, title, desc, SITE), nav(pre, "index")]
+    gl = [("α", 6, 12, 1.1), ("β", 20, 40, .8), ("Σ", 36, 10, .9), ("λ", 60, 34, .8), ("Ω", 78, 8, 1.1), ("π", 92, 42, .7), ("Δ", 50, 50, .6)]
+    lineup = [("asst", "smile"), ("sia", "smile"), ("moa", "cheer"), ("robo", "happy"), ("fly", "clip"), ("doc", "front")]
+    hero = [
+        ("robo", "happy", "삐빅! 주판봇의 그리스 문자 특강. α부터 ω까지 24자를 같이 읽어 보자!"),
+        ("sia", "smile", "통계 결과표의 기호를 막힘없이 읽고 싶어요."),
+        ("moa", "cheer", "저는 헷갈리는 모양을 전부 찾아낼 거예요!"),
+        ("asst", "smile", "공학 책의 기호를 소리 내어 읽는 게 목표예요."),
+        ("doc", "front", "결과를 확인하는 습관도 같이 챙겨 갈게요."),
+    ]
+    o.append(f'<header class="hero" id="cover"><div class="wrap">{cover(pre, gl, lineup)}<div class="hero-grid"><div>'
+             f'<div class="eyebrow">AHNBOAT LAB · 기호 읽기 특강</div><h1>주판봇의 그리스 문자 특강<small>α부터 ω까지 읽어 보기 — 8부 · 24자 · 쪽지시험 8회</small></h1>'
+             f'<p class="lead">공학·통계·경제 문서에 나오는 그리스 문자를 처음부터 차근차근 읽어 봐요. 글자마다 읽는 법, 대·소문자 모양, 분야별 뜻을 작은 숫자 예시와 함께 봅니다.</p>'
+             f'<div class="btns"><a class="bt primary" href="parts/part00.html">▶ 0부부터 시작</a><a class="bt" href="parts/part01.html">1부 · α β γ δ</a><a class="bt" href="#all24">24자 표 보기</a></div>'
+             f'<div class="kpis"><div class="kpi g"><b>8</b><span>부</span></div><div class="kpi m"><b>24</b><span>글자</span></div>'
+             f'<div class="kpi a"><b>8</b><span>쪽지시험</span></div><div class="kpi r"><b>{len(PUBLISHED)}</b><span>공개된 부</span></div></div></div>'
+             f'<div class="log" aria-label="연구실 대화"><div class="lab">[LOG] 특강실 · 첫날</div>{"".join(say(pre, *x) for x in hero)}</div></div></div></header>')
+    o.append('''<section id="first"><div class="wrap"><h2>처음 오신 분께 — 이 특강을 3줄로</h2>
+<div class="first3"><div class="box"><h3>무엇을</h3><p>그리스 문자 24자의 이름, 모양, 자주 쓰는 뜻을 네 글자씩 익혀요.</p></div>
+<div class="box"><h3>왜 중요한가</h3><p>보고서·논문·AI 결과 화면의 기호를 읽지 못하면 그 줄을 건너뛰게 돼요. 읽을 수 있으면 물어볼 수도 있어요.</p></div>
+<div class="box"><h3>업무에서는</h3><p>"α = 0.05", "ρ = 0.8", "σ = 4.2"를 보고 무엇을 뜻하는지, 무엇을 확인해야 하는지 바로 말할 수 있게 돼요.</p></div></div>
+<p>외우는 특강이 아니에요. 각 부는 <b>상황 → 말로 푼 원리 → 모양 → 분야별 뜻 → 작은 숫자 예시 → 수식 한 줄 소리 내어 읽기 → 쪽지시험</b> 순서로 갑니다.</p></div></section>''')
+    cast = [("robo", "smile", "주판봇", "강사. 빠르고 자신만만하지만 가끔 서둘러요."),
+            ("asst", "smile", "조수 하루", "공학·물리 쪽 뜻을 묻는 수강생."),
+            ("sia", "smile", "인턴 시아", "통계·경제 쪽 뜻을 묻는 수강생."),
+            ("moa", "smile", "인턴 모아", "헷갈리는 모양을 짚는 수강생."),
+            ("doc", "front", "박사", "참관인. 설명이 빠르면 멈추고 확인 질문을 던져요."),
+            ("fly", "clip", "초파리 연구원", "의심 담당. \"그거 정말이야?\"")]
+    cs = "".join(f'<div class="c"><img src="{spr(pre, w, m, True)}" alt="" width="72" height="72"><div><b>{e(nm)}</b><span>{e(d)}</span></div></div>' for w, m, nm, d in cast)
+    o.append(f'<section id="cast"><div class="wrap"><h2>등장인물</h2><p class="sub">강사 하나, 수강생 셋, 참관인 둘이에요.</p><div class="cast">{cs}</div></div></section>')
+    cards = []
+    for p in L.PARTS:
+        pub = p["n"] in PUBLISHED
+        tag = '<span class="pk k0">공개</span>' if pub else '<span class="pk k2">준비 중</span>'
+        inner = f'{tag}<b class="pn">{p["n"]}부</b><span class="pt-t">{e(p["title"])}</span><span class="pt-l">{e(p["letters"])}</span><small>{e(p["sub"])}</small>'
+        cards.append(f'<a class="pcard" href="parts/part{p["n"]:02d}.html">{inner}</a>' if pub else f'<div class="pcard off">{inner}</div>')
+    o.append(f'<section id="map"><div class="wrap"><h2>특강 목차 — 8부</h2><p>앞 부에서 익힌 글자가 다음 부의 수식에 다시 나와요. 마지막 7부에서는 배운 글자로 수식 한 줄을 처음부터 끝까지 소리 내어 읽습니다.</p><div class="pgrid">{"".join(cards)}</div></div></section>')
+    o.append(f'<section id="all24"><div class="wrap"><h2>24자 한눈에</h2><p>글자를 누르면 이름과 대표 뜻이 나와요. 회색 바탕은 대문자가 영문 대문자와 같은 모양인 글자예요.</p>{table24(pre)}</div></section>')
+    o.append('<section id="outro"><div class="wrap"><h2>특강을 마치면</h2>' + talk(pre, [
+        ("doc", "magic", "기호를 읽을 수 있으면 건너뛰지 않게 되고, 뜻은 분야부터 확인하게 돼요. 이 두 가지가 이 특강의 목표예요."),
+        ("robo", "blush", "삐빅… 나는 서두르지 않기가 목표야. 0부에서 만나!")]) + '</div></section>')
+    o.append(kg_blocks("index.html", title, "00", [], [
+        ("lab:concept/greek-alphabet", "Concept", "그리스 문자", "Greek alphabet", "#all24", "α부터 ω까지 24자. 공학·통계·경제 수식에서 기호로 널리 쓴다."),
+        ("lab:concept/mathematical-symbol", "Concept", "수식 기호", "Mathematical symbol", "#first", "자주 쓰는 개념에 붙이는 짧은 이름표. 뜻은 대부분 분야의 관례로 정해진다."),
+    ], [("lab:concept/greek-alphabet", "lab:partOf", "lab:concept/mathematical-symbol")]))
+    o.append(footer())
+    o.append(f"<script>\n{JS}\n</script>\n<script src=\"kg/kgx.js\"></script>\n</body>\n</html>\n")
+    return "".join(o)
+
+
+def main():
+    for f in sorted(glob.glob(os.path.join(B, "parts", "p*.py"))):
+        mod = load(f, os.path.basename(f)[:-3])
+        out = os.path.join(ROOT, "parts", mod.PART["file"])
+        open(out, "w", encoding="utf-8").write(part_page(mod))
+        print("wrote", os.path.relpath(out, ROOT))
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(index_page())
+    print("wrote index.html")
+
+
+if __name__ == "__main__":
+    main()

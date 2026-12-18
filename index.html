@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주판봇의 그리스 문자 특강 — α부터 ω까지 읽어 보기</title>
+<meta name="description" content="시아·모아·하루가 주판봇에게 그리스 문자 24자를 배우는 특강. 읽는 법, 대·소문자 모양, 공학·통계·경제에서의 뜻을 작은 숫자 예시로 익혀요.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주판봇의 그리스 문자 특강 — α부터 ω까지 읽어 보기">
+<meta property="og:description" content="시아·모아·하루가 주판봇에게 그리스 문자 24자를 배우는 특강. 읽는 법, 대·소문자 모양, 공학·통계·경제에서의 뜻을 작은 숫자 예시로 익혀요.">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.png">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="주판봇의 그리스 문자 특강 — α부터 ω까지 읽어 보기">
+<meta name="dc.title" content="주판봇의 그리스 문자 특강 — α부터 ω까지 읽어 보기">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="안상선">
+<meta name="dcterms.isPartOf" content="주판봇의 그리스 문자 특강">
+
+</head>
+<body>
+<nav class="top" aria-label="목차"><div class="wrap"><a class="brand" href="index.html">주판봇의 <b>그리스 문자</b> <span>특강</span></a><div class="links"><a href="index.html" class=on>목차</a><a href="parts/part00.html">0부</a><a href="parts/part01.html">1부</a><a class="soon" aria-disabled="true" title="준비 중">2부</a><a class="soon" aria-disabled="true" title="준비 중">3부</a><a class="soon" aria-disabled="true" title="준비 중">4부</a><a class="soon" aria-disabled="true" title="준비 중">5부</a><a class="soon" aria-disabled="true" title="준비 중">6부</a><a class="soon" aria-disabled="true" title="준비 중">7부</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover gl" aria-hidden="true"><div class="lineup"><div class="glyphs"><i style="--x:6%;--y:12%;--s:1.1">α</i><i style="--x:20%;--y:40%;--s:0.8">β</i><i style="--x:36%;--y:10%;--s:0.9">Σ</i><i style="--x:60%;--y:34%;--s:0.8">λ</i><i style="--x:78%;--y:8%;--s:1.1">Ω</i><i style="--x:92%;--y:42%;--s:0.7">π</i><i style="--x:50%;--y:50%;--s:0.6">Δ</i></div><img src="assets/chars/192/asst_smile.webp" alt=""><img src="assets/chars/192/sia_smile.webp" alt=""><img src="assets/chars/192/moa_cheer.webp" alt=""><img src="assets/chars/192/robo_happy.webp" alt=""><img src="assets/chars/192/fly_clip.webp" alt="" class=sm><img src="assets/chars/192/doc_front.webp" alt=""></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · 기호 읽기 특강</div><h1>주판봇의 그리스 문자 특강<small>α부터 ω까지 읽어 보기 — 8부 · 24자 · 쪽지시험 8회</small></h1><p class="lead">공학·통계·경제 문서에 나오는 그리스 문자를 처음부터 차근차근 읽어 봐요. 글자마다 읽는 법, 대·소문자 모양, 분야별 뜻을 작은 숫자 예시와 함께 봅니다.</p><div class="btns"><a class="bt primary" href="parts/part00.html">▶ 0부부터 시작</a><a class="bt" href="parts/part01.html">1부 · α β γ δ</a><a class="bt" href="#all24">24자 표 보기</a></div><div class="kpis"><div class="kpi g"><b>8</b><span>부</span></div><div class="kpi m"><b>24</b><span>글자</span></div><div class="kpi a"><b>8</b><span>쪽지시험</span></div><div class="kpi r"><b>2</b><span>공개된 부</span></div></div></div><div class="log" aria-label="연구실 대화"><div class="lab">[LOG] 특강실 · 첫날</div><div class="say" data-who="robo"><img class="who" src="assets/chars/robo_happy.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅! 주판봇의 그리스 문자 특강. α부터 ω까지 24자를 같이 읽어 보자!</p></div></div><div class="say" data-who="sia"><img class="who" src="assets/chars/sia_smile.webp" alt="인턴 시아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 시아</div><p>통계 결과표의 기호를 막힘없이 읽고 싶어요.</p></div></div><div class="say" data-who="moa"><img class="who" src="assets/chars/moa_cheer.webp" alt="인턴 모아" width="96" height="96" loading="lazy"><div class="bub"><div class="name">인턴 모아</div><p>저는 헷갈리는 모양을 전부 찾아낼 거예요!</p></div></div><div class="say" data-who="asst"><img class="who" src="assets/chars/asst_smile.webp" alt="조수 하루" width="96" height="96" loading="lazy"><div class="bub"><div class="name">조수 하루</div><p>공학 책의 기호를 소리 내어 읽는 게 목표예요.</p></div></div><div class="say" data-who="doc"><img class="who" src="assets/chars/doc_front.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>결과를 확인하는 습관도 같이 챙겨 갈게요.</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>처음 오신 분께 — 이 특강을 3줄로</h2>
+<div class="first3"><div class="box"><h3>무엇을</h3><p>그리스 문자 24자의 이름, 모양, 자주 쓰는 뜻을 네 글자씩 익혀요.</p></div>
+<div class="box"><h3>왜 중요한가</h3><p>보고서·논문·AI 결과 화면의 기호를 읽지 못하면 그 줄을 건너뛰게 돼요. 읽을 수 있으면 물어볼 수도 있어요.</p></div>
+<div class="box"><h3>업무에서는</h3><p>"α = 0.05", "ρ = 0.8", "σ = 4.2"를 보고 무엇을 뜻하는지, 무엇을 확인해야 하는지 바로 말할 수 있게 돼요.</p></div></div>
+<p>외우는 특강이 아니에요. 각 부는 <b>상황 → 말로 푼 원리 → 모양 → 분야별 뜻 → 작은 숫자 예시 → 수식 한 줄 소리 내어 읽기 → 쪽지시험</b> 순서로 갑니다.</p></div></section><section id="cast"><div class="wrap"><h2>등장인물</h2><p class="sub">강사 하나, 수강생 셋, 참관인 둘이에요.</p><div class="cast"><div class="c"><img src="assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>주판봇</b><span>강사. 빠르고 자신만만하지만 가끔 서둘러요.</span></div></div><div class="c"><img src="assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>조수 하루</b><span>공학·물리 쪽 뜻을 묻는 수강생.</span></div></div><div class="c"><img src="assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>인턴 시아</b><span>통계·경제 쪽 뜻을 묻는 수강생.</span></div></div><div class="c"><img src="assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>인턴 모아</b><span>헷갈리는 모양을 짚는 수강생.</span></div></div><div class="c"><img src="assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>박사</b><span>참관인. 설명이 빠르면 멈추고 확인 질문을 던져요.</span></div></div><div class="c"><img src="assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>초파리 연구원</b><span>의심 담당. &quot;그거 정말이야?&quot;</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>특강 목차 — 8부</h2><p>앞 부에서 익힌 글자가 다음 부의 수식에 다시 나와요. 마지막 7부에서는 배운 글자로 수식 한 줄을 처음부터 끝까지 소리 내어 읽습니다.</p><div class="pgrid"><a class="pcard" href="parts/part00.html"><span class="pk k0">공개</span><b class="pn">0부</b><span class="pt-t">오리엔테이션</span><span class="pt-l">24자 한눈에</span><small>왜 문자 하나로 쓰는지, 24자 전체 표</small></a><a class="pcard" href="parts/part01.html"><span class="pk k0">공개</span><b class="pn">1부</b><span class="pt-t">α β γ δ</span><span class="pt-l">알파·베타·감마·델타</span><small>대문자와 소문자가 둘 다 쓰이는 경우</small></a><div class="pcard off"><span class="pk k2">준비 중</span><b class="pn">2부</b><span class="pt-t">ε ζ η θ</span><span class="pt-l">엡실론·제타·에타·세타</span><small>오차항, 효율, 모수</small></div><div class="pcard off"><span class="pk k2">준비 중</span><b class="pn">3부</b><span class="pt-t">ι κ λ μ</span><span class="pt-l">요타·카파·람다·뮤</span><small>λ 하나가 여러 뜻으로 갈리는 예</small></div><div class="pcard off"><span class="pk k2">준비 중</span><b class="pn">4부</b><span class="pt-t">ν ξ ο π</span><span class="pt-l">뉴·크사이·오미크론·파이</span><small>영문자와 닮아서 헷갈리는 문자</small></div><div class="pcard off"><span class="pk k2">준비 중</span><b class="pn">5부</b><span class="pt-t">ρ σ τ υ</span><span class="pt-l">로·시그마·타우·입실론</span><small>σ와 Σ, 표준편차와 합계 기호</small></div><div class="pcard off"><span class="pk k2">준비 중</span><b class="pn">6부</b><span class="pt-t">φ χ ψ ω</span><span class="pt-l">파이·카이·프사이·오메가</span><small>χ² 분포, ω와 Ω</small></div><div class="pcard off"><span class="pk k2">준비 중</span><b class="pn">7부</b><span class="pt-t">수료 특강</span><span class="pt-l">수식 한 줄 읽기</span><small>σ² = Σ(x − μ)² / N 을 소리 내어 읽기 + 수료 시험</small></div></div></div></section><section id="all24"><div class="wrap"><h2>24자 한눈에</h2><p>글자를 누르면 이름과 대표 뜻이 나와요. 회색 바탕은 대문자가 영문 대문자와 같은 모양인 글자예요.</p><div class="viewer gl-table" data-pre=""><div class="gl-grid"><button type="button" class="gl-cell lat" data-no="1" data-up="Α" data-lo="α" data-ko="알파" data-en="alpha" data-say="앨퍼" data-rep="유의수준 · 각도" data-part="1" data-latin="A"><span class="no">1</span><span class="g"><span class="u">Α</span><span class="l">α</span></span><span class="k">알파</span><span class="pt">1부</span></button><button type="button" class="gl-cell lat" data-no="2" data-up="Β" data-lo="β" data-ko="베타" data-en="beta" data-say="베이터·비터" data-rep="회귀계수 · 전류 이득" data-part="1" data-latin="B"><span class="no">2</span><span class="g"><span class="u">Β</span><span class="l">β</span></span><span class="k">베타</span><span class="pt">1부</span></button><button type="button" class="gl-cell" data-no="3" data-up="Γ" data-lo="γ" data-ko="감마" data-en="gamma" data-say="개머" data-rep="전단 변형률 · 감마 함수" data-part="1" data-latin=""><span class="no">3</span><span class="g"><span class="u">Γ</span><span class="l">γ</span></span><span class="k">감마</span><span class="pt">1부</span></button><button type="button" class="gl-cell" data-no="4" data-up="Δ" data-lo="δ" data-ko="델타" data-en="delta" data-say="델터" data-rep="변화량" data-part="1" data-latin=""><span class="no">4</span><span class="g"><span class="u">Δ</span><span class="l">δ</span></span><span class="k">델타</span><span class="pt">1부</span></button><button type="button" class="gl-cell lat" data-no="5" data-up="Ε" data-lo="ε" data-ko="엡실론" data-en="epsilon" data-say="엡실런" data-rep="오차항 · 유전율" data-part="2" data-latin="E"><span class="no">5</span><span class="g"><span class="u">Ε</span><span class="l">ε</span></span><span class="k">엡실론</span><span class="pt">2부</span></button><button type="button" class="gl-cell lat" data-no="6" data-up="Ζ" data-lo="ζ" data-ko="제타" data-en="zeta" data-say="제이터·지터" data-rep="감쇠비 · 제타 함수" data-part="2" data-latin="Z"><span class="no">6</span><span class="g"><span class="u">Ζ</span><span class="l">ζ</span></span><span class="k">제타</span><span class="pt">2부</span></button><button type="button" class="gl-cell lat" data-no="7" data-up="Η" data-lo="η" data-ko="에타" data-en="eta" data-say="에이터·이터" data-rep="효율" data-part="2" data-latin="H"><span class="no">7</span><span class="g"><span class="u">Η</span><span class="l">η</span></span><span class="k">에타</span><span class="pt">2부</span></button><button type="button" class="gl-cell" data-no="8" data-up="Θ" data-lo="θ" data-ko="세타" data-en="theta" data-say="세이터·시터" data-rep="각도 · 추정할 모수" data-part="2" data-latin=""><span class="no">8</span><span class="g"><span class="u">Θ</span><span class="l">θ</span></span><span class="k">세타</span><span class="pt">2부</span></button><button type="button" class="gl-cell lat" data-no="9" data-up="Ι" data-lo="ι" data-ko="요타" data-en="iota" data-say="아이오터" data-rep="기호로는 드묾 (&#x27;아주 조금&#x27;)" data-part="3" data-latin="I"><span class="no">9</span><span class="g"><span class="u">Ι</span><span class="l">ι</span></span><span class="k">요타</span><span class="pt">3부</span></button><button type="button" class="gl-cell lat" data-no="10" data-up="Κ" data-lo="κ" data-ko="카파" data-en="kappa" data-say="캐퍼" data-rep="열전도율 · 일치도 계수" data-part="3" data-latin="K"><span class="no">10</span><span class="g"><span class="u">Κ</span><span class="l">κ</span></span><span class="k">카파</span><span class="pt">3부</span></button><button type="button" class="gl-cell" data-no="11" data-up="Λ" data-lo="λ" data-ko="람다" data-en="lambda" data-say="램더" data-rep="파장 · 고윳값 · 평균 발생 수" data-part="3" data-latin=""><span class="no">11</span><span class="g"><span class="u">Λ</span><span class="l">λ</span></span><span class="k">람다</span><span class="pt">3부</span></button><button type="button" class="gl-cell lat" data-no="12" data-up="Μ" data-lo="μ" data-ko="뮤" data-en="mu" data-say="뮤" data-rep="평균 · 마이크로(백만분의 1)" data-part="3" data-latin="M"><span class="no">12</span><span class="g"><span class="u">Μ</span><span class="l">μ</span></span><span class="k">뮤</span><span class="pt">3부</span></button><button type="button" class="gl-cell lat" data-no="13" data-up="Ν" data-lo="ν" data-ko="뉴" data-en="nu" data-say="뉴" data-rep="진동수 · 자유도" data-part="4" data-latin="N"><span class="no">13</span><span class="g"><span class="u">Ν</span><span class="l">ν</span></span><span class="k">뉴</span><span class="pt">4부</span></button><button type="button" class="gl-cell" data-no="14" data-up="Ξ" data-lo="ξ" data-ko="크사이" data-en="xi" data-say="자이·크사이" data-rep="확률변수 · 좌표" data-part="4" data-latin=""><span class="no">14</span><span class="g"><span class="u">Ξ</span><span class="l">ξ</span></span><span class="k">크사이</span><span class="pt">4부</span></button><button type="button" class="gl-cell lat" data-no="15" data-up="Ο" data-lo="ο" data-ko="오미크론" data-en="omicron" data-say="오미크런" data-rep="기호로는 거의 안 씀" data-part="4" data-latin="O"><span class="no">15</span><span class="g"><span class="u">Ο</span><span class="l">ο</span></span><span class="k">오미크론</span><span class="pt">4부</span></button><button type="button" class="gl-cell" data-no="16" data-up="Π" data-lo="π" data-ko="파이" data-en="pi" data-say="파이" data-rep="원주율 · 곱 기호(Π)" data-part="4" data-latin=""><span class="no">16</span><span class="g"><span class="u">Π</span><span class="l">π</span></span><span class="k">파이</span><span class="pt">4부</span></button><button type="button" class="gl-cell lat" data-no="17" data-up="Ρ" data-lo="ρ" data-ko="로" data-en="rho" data-say="로우" data-rep="밀도 · 상관계수" data-part="5" data-latin="P"><span class="no">17</span><span class="g"><span class="u">Ρ</span><span class="l">ρ</span></span><span class="k">로</span><span class="pt">5부</span></button><button type="button" class="gl-cell" data-no="18" data-up="Σ" data-lo="σ" data-ko="시그마" data-en="sigma" data-say="시그머" data-rep="합계(Σ) · 표준편차(σ)" data-part="5" data-latin=""><span class="no">18</span><span class="g"><span class="u">Σ</span><span class="l">σ</span></span><span class="k">시그마</span><span class="pt">5부</span></button><button type="button" class="gl-cell lat" data-no="19" data-up="Τ" data-lo="τ" data-ko="타우" data-en="tau" data-say="타우" data-rep="시간 상수 · 토크" data-part="5" data-latin="T"><span class="no">19</span><span class="g"><span class="u">Τ</span><span class="l">τ</span></span><span class="k">타우</span><span class="pt">5부</span></button><button type="button" class="gl-cell lat" data-no="20" data-up="Υ" data-lo="υ" data-ko="입실론" data-en="upsilon" data-say="업실런" data-rep="기호로는 드묾" data-part="5" data-latin="Y"><span class="no">20</span><span class="g"><span class="u">Υ</span><span class="l">υ</span></span><span class="k">입실론</span><span class="pt">5부</span></button><button type="button" class="gl-cell" data-no="21" data-up="Φ" data-lo="φ" data-ko="파이(피)" data-en="phi" data-say="파이·피" data-rep="위상각 · 정규분포 누적 확률(Φ)" data-part="6" data-latin=""><span class="no">21</span><span class="g"><span class="u">Φ</span><span class="l">φ</span></span><span class="k">파이(피)</span><span class="pt">6부</span></button><button type="button" class="gl-cell lat" data-no="22" data-up="Χ" data-lo="χ" data-ko="카이" data-en="chi" data-say="카이" data-rep="카이제곱 분포" data-part="6" data-latin="X"><span class="no">22</span><span class="g"><span class="u">Χ</span><span class="l">χ</span></span><span class="k">카이</span><span class="pt">6부</span></button><button type="button" class="gl-cell" data-no="23" data-up="Ψ" data-lo="ψ" data-ko="프사이" data-en="psi" data-say="사이·프사이" data-rep="파동함수" data-part="6" data-latin=""><span class="no">23</span><span class="g"><span class="u">Ψ</span><span class="l">ψ</span></span><span class="k">프사이</span><span class="pt">6부</span></button><button type="button" class="gl-cell" data-no="24" data-up="Ω" data-lo="ω" data-ko="오메가" data-en="omega" data-say="오메가" data-rep="각속도(ω) · 옴·표본공간(Ω)" data-part="6" data-latin=""><span class="no">24</span><span class="g"><span class="u">Ω</span><span class="l">ω</span></span><span class="k">오메가</span><span class="pt">6부</span></button></div><div class="caption gl-info" aria-live="polite">글자를 눌러 보세요. 이름, 영어 이름, 영어권 소리, 대표 뜻이 여기에 나와요.</div></div></div></section><section id="outro"><div class="wrap"><h2>특강을 마치면</h2><div class="talk"><div class="say" data-who="doc"><img class="who" src="assets/chars/doc_magic.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><div class="name">박사</div><p>기호를 읽을 수 있으면 건너뛰지 않게 되고, 뜻은 분야부터 확인하게 돼요. 이 두 가지가 이 특강의 목표예요.</p></div></div><div class="say" data-who="robo"><img class="who" src="assets/chars/robo_blush.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><div class="name">주판봇</div><p>삐빅… 나는 서두르지 않기가 목표야. 0부에서 만나!</p></div></div></div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 기호, 용어, 방법을 한곳에 모았어요. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아갑니다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받아요. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 씁니다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index.html", "nodes": [{"id": "lab:concept/greek-alphabet", "type": "Concept", "label": {"ko": "그리스 문자", "en": "Greek alphabet"}, "page": "index.html", "anchor": "#all24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "α부터 ω까지 24자. 공학·통계·경제 수식에서 기호로 널리 쓴다."}}, {"id": "lab:concept/mathematical-symbol", "type": "Concept", "label": {"ko": "수식 기호", "en": "Mathematical symbol"}, "page": "index.html", "anchor": "#first", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "자주 쓰는 개념에 붙이는 짧은 이름표. 뜻은 대부분 분야의 관례로 정해진다."}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation"}, "page": "index.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:concept/greek-alphabet", "p": "lab:partOf", "o": "lab:concept/mathematical-symbol", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/greek-alphabet", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#all24", "confidence": "medium"}, {"s": "lab:concept/mathematical-symbol", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#first", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "주판봇의 그리스 문자 특강 — α부터 ω까지 읽어 보기", "number": "00", "series": "주판봇의 그리스 문자 특강", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/greek-alphabet", "lab:concept/mathematical-symbol"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 주판봇의 그리스 문자 특강 — α부터 ω까지 읽어 보기. 주판봇의 그리스 문자 특강."}</script>
+<footer>
+  <div class="wrap">
+    <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표</p>
+    <p>출발점은 @eeanimation의 인포그래픽 「Greek Letters in STEM」이며, 설명·예시·연습 문제는 새로 만들었습니다. 그림 속 뜻은 분야의 관례이고, 같은 기호라도 문서마다 다를 수 있어요.</p>
+    <p>캐릭터 이름·설정·그림 © 안상선. 광고비·매출·부품 숫자는 연습용 예시값입니다. 주판봇의 대사는 캐릭터 연출이며 투자·경영 권고가 아닙니다.</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="이 브라우저는 소리 읽기를 지원하지 않아요";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var link=(p===0||p===1)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'부에서 자세히</a>':' ('+p+'부에서 다룰 예정)';
+      var lat=d.latin?' · 대문자는 영문 '+d.latin+'와 같은 모양':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · 영어 <code>'+d.en+'</code> · 영어권 소리 “'+d.say+'”<br>대표 뜻: '+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"문제 중 "+ok+"개 정답"+(blank?" (안 푼 문제 "+blank+"개)":"")+(ok>=need?" — 합격!":" — 해설을 보고 다시 도전해요");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>
