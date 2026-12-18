@@ -30,7 +30,15 @@ PXFIX = ('<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!importan
 NAMES = {"doc": "박사", "asst": "조수 하루", "fly": "초파리 연구원", "robo": "주판봇", "sia": "인턴 시아", "moa": "인턴 모아", "x1": "X1 선배", "x2": "X2 선배", "x3": "X3 선배"}
 DEF = {"doc": "front", "asst": "smile", "fly": "clip", "robo": "smile", "sia": "smile", "moa": "smile", "x1": "hint", "x2": "hint", "x3": "hint"}
 CHAR_DIR = os.path.join(ROOT, "assets", "chars")
-PUBLISHED = {0, 1, 2, 3}   # 공개된 부
+PUBLISHED = {0, 1, 2, 3, 4, 5, 6, 7}
+DEFAULT_CAST = [
+    ("robo", "smile", "주판봇", "오늘의 강사. 설명은 빠르고 자신만만하지만, 가끔 너무 서둘러요."),
+    ("asst", "smile", "조수 하루", "공학·물리 쪽 뜻을 묻는 역할. 수식 상자의 질문도 하루가 맡아요."),
+    ("sia", "smile", "인턴 시아", "통계·경제 쪽 뜻을 묻는 역할. 정리를 잘해요."),
+    ("moa", "smile", "인턴 모아", "헷갈리는 모양을 짚는 역할. 막간 이야기 뒤로 닮은 글자 찾기에 자신이 붙었어요."),
+    ("doc", "front", "박사", "뒤에서 듣는 참관인. 설명이 빠르면 멈추고, 결과를 확인하는 질문을 던져요."),
+    ("fly", "clip", "초파리 연구원", "의심 담당. \"그거 정말이야?\"를 입에 달고 살아요."),
+]   # 공개된 부
 
 
 _PAT = [1, 2, 0, 2, 1, 0, 0, 2, 1, 1, 0, 2]   # 정답 자리를 고르게 돌리는 순서
@@ -269,7 +277,7 @@ def step_html(pre, s, idx, total, P, extras):
     if s.get("meanings"):
         rows = "".join(f'<tr><td><img src="{spr(pre, w, DEF[w])}" alt="" class="mini-who">{e(NAMES[w].split()[-1])}</td><td>{e(f)}</td><td>{m}</td><td class="ex">{ex}</td></tr>'
                        for w, f, m, ex in s["meanings"])
-        out.append(f'<details class="fold" open><summary class="h4">④ 분야별 뜻 — 같은 기호, 다른 뜻 <span class="fh">({len(s["meanings"])}가지 · 눌러서 펼치기)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>질문한 사람</th><th>분야</th><th>뜻</th><th>예</th></tr>{rows}</table></div></details>')
+        out.append(f'<details class="fold" open><summary class="h4">{e(s.get("mtitle", "④ 분야별 뜻 — 같은 기호, 다른 뜻"))} <span class="fh">({len(s["meanings"])}가지 · 눌러서 펼치기)</span></summary><div class="tblwrap"><table class="mini mean"><tr>{"".join(f"<th>{e(h)}</th>" for h in s.get("mhead", ("질문한 사람", "분야", "뜻", "예")))}</tr>{rows}</table></div></details>')
     w = s.get("widget")
     if w == "table24":
         out.append(table24(pre))
@@ -282,6 +290,9 @@ def step_html(pre, s, idx, total, P, extras):
             btns = "".join(f'<button type="button" data-ok="{1 if ci == ans else 0}">{e(c)}</button>' for ci, c in enumerate(so["choices"]))
             items.append(f'<li class="so-it"><p>{k+1}. {e(txt)}</p><div class="so-b">{btns}</div><div class="so-why">{e(why)}</div></li>')
         out.append(f'<div class="sorter"><h4>🧩 {e(so["title"])}</h4><ol>{"".join(items)}</ol><div class="so-score" aria-live="polite"></div></div>')
+    elif w == "lookalike":
+        cells = "".join(f'<figure class="lk"><b>{e(g)}</b><figcaption><strong>{e(nm)}</strong><br>{e(tip)}</figcaption></figure>' for g, nm, tip in s["lookalike"])
+        out.append(f'<h4 class="h4">⑤ 닮은꼴 한 줄 비교 — 크게 놓고 보기</h4><div class="lk-row">{cells}</div>')
     elif w == "samename":
         out.append(samename(extras["SAMENAME"]))
     if s.get("bridge"):
@@ -344,7 +355,7 @@ def part_page(mod):
 <p>수식이나 코드를 몰라도 괜찮아요. 글자마다 <b>상황 → 말로 푼 원리 → 모양 → 뜻 → 작은 숫자 예시</b> 순서로 가요. 막히는 곳에서는 멈춰도 괜찮습니다. 처음엔 다들 기호 앞에서 오래 머물러요.</p>
 <div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">{e(rv["title"])}</h3><div class="tblwrap"><table class="mini">{rows}</table></div><p style="margin:8px 0 0;font-size:15px">{rv["note"]}</p></div>
 <details><summary>이 페이지에 나오는 영어 이름 풀이</summary><div class="in"><dl class="abbr">{ab}</dl></div></details></div></section>''')
-    cast = "".join(f'<div class="c"><img src="{spr(pre, w, m, True)}" alt="" width="72" height="72"><div><b>{e(nm)}</b><span>{e(d)}</span></div></div>' for w, m, nm, d in P["cast"])
+    cast = "".join(f'<div class="c"><img src="{spr(pre, w, m, True)}" alt="" width="72" height="72"><div><b>{e(nm)}</b><span>{e(d)}</span></div></div>' for w, m, nm, d in P.get("cast", DEFAULT_CAST))
     o.append(f'<section id="cast"><div class="wrap"><h2>등장인물</h2><p class="sub">강사 하나, 수강생 셋, 참관인 둘이에요.</p><div class="cast">{cast}</div></div></section>')
     # 큰 그림
     rt = []
@@ -358,8 +369,8 @@ def part_page(mod):
     prev_ = "처음 시작" if n == 0 else f"{n-1}부"
     next_ = L.PARTS[n + 1]["title"] if n + 1 < len(L.PARTS) else "끝"
     o.append(f'<section id="map"><div class="wrap"><h2>큰 그림 — 지금 어디쯤일까요</h2>'
-             f'<p class="mapline">앞: <b>{e(prev_)}</b> → 지금: <b>{n}부 · {e(P["h1"].split("·",1)[-1].strip())}</b> → 다음: <b>{n+1}부 · {e(next_)}</b></p>'
-             f'<ol class="route-list">{"".join(rt)}</ol></div></section>')
+             f'<p class="mapline">앞: <b>{e(prev_)}</b> → 지금: <b>{n}부 · {e(P["h1"].split("·",1)[-1].strip())}</b> → 다음: <b>{(str(n+1) + "부 · " + e(next_)) if n + 1 < len(L.PARTS) else "실전 연습장"}</b></p>'
+             f'<ol class="route-list">{"".join(rt)}<li class="rp"><a href="../practice/index.html">마지막 장 · 실전 연습장</a><small>배운 기호로 숫자를 직접 움직여 보는 네 장면</small></li></ol></div></section>')
     o.append('<main id="parts"><div class="wrap">')
     total = len(P["steps"])
     for i, s in enumerate(P["steps"], 1):
@@ -397,10 +408,15 @@ def part_page(mod):
 <div class="verdict v-pass" hidden>{say(pre, *x["pass_talk"])}</div><div class="verdict v-fail" hidden>{say(pre, *x["fail_talk"])}</div>
 <p class="tip">점수는 이 화면에서만 보이고 저장되지 않아요. 몇 번이든 다시 풀 수 있어요.</p></section>''')
     o.append('</div></main>')
-    nxt = L.PARTS[n + 1]
-    nlink = f'<a href="part{nxt["n"]:02d}.html">{nxt["n"]}부 · {e(nxt["title"])}</a>' if nxt["n"] in PUBLISHED else f'{nxt["n"]}부 · {e(nxt["title"])} (준비 중)'
+    if n + 1 < len(L.PARTS):
+        nxt = L.PARTS[n + 1]
+        nlink = f'<a href="part{nxt["n"]:02d}.html">{nxt["n"]}부 · {e(nxt["title"])}</a>' if nxt["n"] in PUBLISHED else f'{nxt["n"]}부 · {e(nxt["title"])} (준비 중)'
+        nsub = nxt["sub"]
+    else:
+        nlink, nsub = '<a href="../practice/index.html">마지막 장 · 실전 연습장</a>', "배운 기호로 숫자를 직접 움직여 보는 네 장면"
+    prv = f'<a href="part{n-1:02d}.html">← {n-1}부</a> · ' if n > 0 else ""
     o.append(f'<section id="outro"><div class="wrap"><h2>정리 — 오늘 배운 것</h2>{talk(pre, P["outro"])}'
-             f'<div class="workline">다음: {nlink} — {e(nxt["sub"])}</div></div></section>')
+             f'<div class="workline">{prv}다음: {nlink} — {e(nsub)}</div></div></section>')
     # θ̂ 같은 결합 모자 기호는 글꼴마다 어긋나므로 CSS로 그린다 (본문에만, head·JSON 제외)
     o = [o[0]] + [_hat(x) for x in o[1:]]
     k = P["kg"]
@@ -450,7 +466,8 @@ def index_page():
         tag = '<span class="pk k0">공개</span>' if pub else '<span class="pk k2">준비 중</span>'
         inner = f'{tag}<b class="pn">{p["n"]}부</b><span class="pt-t">{e(p["title"])}</span><span class="pt-l">{e(p["letters"])}</span><small>{e(p["sub"])}</small>'
         cards.append(f'<a class="pcard" href="parts/part{p["n"]:02d}.html">{inner}</a>' if pub else f'<div class="pcard off">{inner}</div>')
-    o.append(f'<section id="map"><div class="wrap"><h2>특강 목차 — 8부</h2><p>앞 부에서 익힌 글자가 다음 부의 수식에 다시 나와요. 마지막 7부에서는 배운 글자로 수식 한 줄을 처음부터 끝까지 소리 내어 읽습니다.</p><div class="pgrid">{"".join(cards)}</div></div></section>')
+    cards.append('<a class="pcard" href="practice/index.html"><span class="pk k0">공개</span><b class="pn">마지막 장</b><span class="pt-t">실전 연습장</span><span class="pt-l">네 장면 시뮬레이터</span><small>마케팅팀·품질관리실·실험실·통계실에서 숫자를 직접 움직이며 미션 풀기</small></a>')
+    o.append(f'<section id="map"><div class="wrap"><h2>특강 목차 — 8부 + 실전 연습장</h2><p>앞 부에서 익힌 글자가 다음 부의 수식에 다시 나와요. 마지막 7부에서는 배운 글자로 수식 한 줄을 처음부터 끝까지 소리 내어 읽습니다.</p><div class="pgrid">{"".join(cards)}</div></div></section>')
     o.append(f'<section id="all24"><div class="wrap"><h2>24자 한눈에</h2><p>글자를 누르면 이름과 대표 뜻이 나와요. 회색 바탕은 대문자가 영문 대문자와 같은 모양인 글자예요.</p>{table24(pre)}</div></section>')
     o.append('<section id="outro"><div class="wrap"><h2>특강을 마치면</h2>' + talk(pre, [
         ("doc", "magic", "기호를 읽을 수 있으면 건너뛰지 않게 되고, 뜻은 분야부터 확인하게 돼요. 이 두 가지가 이 특강의 목표예요."),
