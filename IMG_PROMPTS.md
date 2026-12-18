@@ -177,9 +177,9 @@ New expression: comically defeated — droopy eyebrows, blank tired eyes, a smal
 - [x] C0 `cover_index.webp` — 그림체 확인 뒤 나머지 진행
 - [x] C1 `cover_part00.webp`
 - [x] C2 `cover_part01.webp`
-- [ ] C3 `cover_part02.webp`
-- [ ] C4 `cover_part03.webp`
-- [ ] C5~C8 `cover_part04.webp` ~ `cover_part07.webp`
+- [x] C3 `cover_part02.webp`
+- [x] C4 `cover_part03.webp`
+- [x] C5~C8 `cover_part04.webp` ~ `cover_part07.webp`
 - [x] S1 `scene_part00_trident_1.webp`
 - [x] S2 `scene_part00_trident_2.webp`
 - [x] E1 `moa_shy.webp` → 막간 장면 1의 "얼굴이 빨개진다" 대사에 연결
