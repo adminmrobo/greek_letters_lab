@@ -103,3 +103,9 @@ article.card.level{scroll-margin-top:70px}
 .exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
 .interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
 .mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}

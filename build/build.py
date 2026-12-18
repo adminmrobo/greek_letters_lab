@@ -66,7 +66,7 @@ def head(pre, title, desc, url, extra=""):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}assets/img/og.png">
+<meta property="og:image" content="{SITE}assets/img/og.jpg">
 <meta property="og:url" content="{url}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
@@ -105,6 +105,31 @@ def cover(pre, letters, lineup):
     imgs = "".join(f'<img src="{spr(pre, w, m, True)}" alt=""{" class=sm" if w == "fly" else ""}>' for w, m in lineup)
     return (f'<figure class="cover gl" aria-hidden="true"><div class="lineup"><div class="glyphs">{floats}</div>'
             f'{imgs}</div></figure>')
+
+
+# 표지 그림 위에 얹는 그리스 문자: (글자, 가로 %, 세로 %, 크기(cqw))
+LAT = [x["up"] for x in L.LETTERS if x["latin"]]
+DIF = [x["up"] for x in L.LETTERS if not x["latin"]]
+_cx = [24.6, 29.9, 35.1, 40.3, 45.4, 50.4, 55.3, 60.0]
+_cy = [32.2, 43.1, 53.7]
+GRID = [(c, r) for r in range(3) for c in range(8)]
+COVERS = {
+    "index": dict(img="cover_index.webp", alt="밝은 특강실에서 주판봇이 주판을 들고 강의하고, 하루·시아·모아가 책상에서 듣고, 뒤에서 박사와 초파리 연구원이 지켜보는 픽셀아트. 공중에 빈 카드가 떠 있다.",
+                  glyphs=[("α", 9.5, 16.7, 3.0), ("β", 32.0, 20.0, 2.4), ("γ", 38.3, 16.3, 2.4), ("Δ", 43.8, 7.6, 2.4), ("λ", 49.8, 17.0, 2.8),
+                          ("μ", 50.6, 5.8, 2.2), ("Σ", 61.4, 11.1, 3.4), ("π", 69.8, 18.9, 2.2), ("σ", 71.6, 7.4, 2.2), ("φ", 75.8, 14.2, 2.4),
+                          ("ψ", 81.9, 17.2, 2.4), ("Ω", 95.0, 15.0, 2.6)]),
+    0: dict(img="cover_part00.webp", alt="주판봇이 빈 타일 24개(회색 14개, 파랑 10개)가 있는 큰 표 옆에 서 있고, 박사가 지휘봉으로 가리키며, 하루·시아·모아가 표를 바라보는 픽셀아트.",
+            glyphs=[(g, _cx[c], _cy[r] - (1.6 if (r == 2 and c >= 6) else 0), 2.6) for g, (c, r) in zip(LAT + DIF, GRID)]),
+    1: dict(img="cover_part01.webp", alt="책상 위의 커다란 돌 타일 네 개 앞에서 하루는 기울어진 블록, 시아는 직선 그래프 카드, 모아는 빛을 나누는 프리즘을 들고 있고, 주판봇이 첫 타일을 두드리는 픽셀아트.",
+            glyphs=[("α", 32.4, 78.0, 9), ("β", 49.2, 78.0, 9), ("γ", 66.6, 78.0, 9), ("δ", 84.0, 78.0, 9)]),
+}
+
+
+def cover_img(pre, key):
+    c = COVERS[key]
+    gl = "".join(f'<i style="left:{x}%;top:{y}%;--fs:{fs}">{e(g)}</i>' for g, x, y, fs in c["glyphs"])
+    return (f'<figure class="cover has-art gimg"><img class="art" src="{pre}assets/img/{c["img"]}" alt="{e(c["alt"])}" width="1600" height="900" fetchpriority="high">'
+            f'<div class="ov" aria-hidden="true">{gl}</div></figure>')
 
 
 def footer():
@@ -269,7 +294,7 @@ def part_page(mod):
     else:
         gl = [("α", 8, 14, 1.1), ("β", 26, 36, .85), ("Γ", 70, 12, 1.0), ("δ", 88, 36, .8), ("Δ", 48, 8, .7)]
     lineup = [("asst", "smile"), ("sia", "smile"), ("moa", "smile"), ("robo", "happy"), ("fly", "clip"), ("doc", "front")]
-    o.append(f'<header class="hero" id="cover"><div class="wrap">{cover(pre, gl, lineup)}<div class="hero-grid"><div>'
+    o.append(f'<header class="hero" id="cover"><div class="wrap">{cover_img(pre, n) if n in COVERS else cover(pre, gl, lineup)}<div class="hero-grid"><div>'
              f'<div class="eyebrow">{e(P["eyebrow"])}</div><h1>{e(P["h1"])}<small>{e(P["small"])}</small></h1><p class="lead">{e(P["lead"])}</p>'
              f'<div class="btns"><a class="bt primary" href="#{P["steps"][0]["id"]}">▶ 단계 1부터</a><a class="bt" href="../index.html">목차로</a>'
              f'<a class="bt" href="#exam">✎ 쪽지시험</a></div></div>'
@@ -306,7 +331,10 @@ def part_page(mod):
     # 막간 이야기
     it = P.get("interlude")
     if it:
-        sc = "".join(f'<h4 class="h4">{e(h)}</h4>' + talk(pre, lines) for h, lines in it["scenes"])
+        imgs = it.get("images", {})
+        sc = "".join(f'<h4 class="h4">{e(h)}</h4>'
+                     + (f'<figure class="scene"><img src="{pre}assets/img/{imgs[i][0]}" alt="{e(imgs[i][1])}" width="1200" height="800" loading="lazy"><figcaption>{e(imgs[i][2])}</figcaption></figure>' if i in imgs else "")
+                     + talk(pre, lines) for i, (h, lines) in enumerate(it["scenes"]))
         rows = "".join(f'<tr><td class="gg big">{e(g)}</td><td>{e(nick)}</td><td><b>{e(ko)}</b></td><td><code>{e(en)}</code></td><td>{e(tip)}</td></tr>' for g, nick, ko, en, tip in it["table"])
         q = it["quiz"]
         opts = "".join(f'<button type="button" data-ok="{1 if i == q["a"] else 0}">{e(op)}</button>' for i, op in enumerate(q["opts"]))
@@ -356,7 +384,7 @@ def index_page():
         ("asst", "smile", "공학 책의 기호를 소리 내어 읽는 게 목표예요."),
         ("doc", "front", "결과를 확인하는 습관도 같이 챙겨 갈게요."),
     ]
-    o.append(f'<header class="hero" id="cover"><div class="wrap">{cover(pre, gl, lineup)}<div class="hero-grid"><div>'
+    o.append(f'<header class="hero" id="cover"><div class="wrap">{cover_img(pre, "index")}<div class="hero-grid"><div>'
              f'<div class="eyebrow">AHNBOAT LAB · 기호 읽기 특강</div><h1>주판봇의 그리스 문자 특강<small>α부터 ω까지 읽어 보기 — 8부 · 24자 · 쪽지시험 8회</small></h1>'
              f'<p class="lead">공학·통계·경제 문서에 나오는 그리스 문자를 처음부터 차근차근 읽어 봐요. 글자마다 읽는 법, 대·소문자 모양, 분야별 뜻을 작은 숫자 예시와 함께 봅니다.</p>'
              f'<div class="btns"><a class="bt primary" href="parts/part00.html">▶ 0부부터 시작</a><a class="bt" href="parts/part01.html">1부 · α β γ δ</a><a class="bt" href="#all24">24자 표 보기</a></div>'

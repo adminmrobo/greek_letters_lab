@@ -8,7 +8,7 @@
 
 | 번호 | 저장 이름 | 크기·용량 | 쓰는 곳 |
 |---|---|---|---|
-| C0 | `assets/img/cover_index.webp` | 1600×900, 220 KB 이하 | 목차 표지 · 공유 미리보기(og) |
+| C0 | `assets/img/cover_index.webp` | 1600×900, 220 KB 이하 | 목차 표지 · 공유 미리보기(`og.jpg`로 잘라 씀) |
 | C1 | `assets/img/cover_part00.webp` | 1600×900, 220 KB 이하 | 0부 표지 |
 | C2 | `assets/img/cover_part01.webp` | 1600×900, 220 KB 이하 | 1부 표지 |
 | S1 | `assets/img/scene_part00_trident_1.webp` | 1200×800, 180 KB 이하 | 0부 막간 장면 1~2 |
@@ -129,11 +129,11 @@ New expression: comically defeated — droopy eyebrows, blank tired eyes, a smal
 
 ## 저장 이름 체크리스트
 
-- [ ] C0 `cover_index.webp` — 그림체 확인 뒤 나머지 진행
-- [ ] C1 `cover_part00.webp`
-- [ ] C2 `cover_part01.webp`
-- [ ] S1 `scene_part00_trident_1.webp`
-- [ ] S2 `scene_part00_trident_2.webp`
-- [ ] E1 `moa_shy.webp` → 막간 장면 1의 "얼굴이 빨개진다" 대사에 연결
-- [ ] E2 `moa_down.webp` → 막간 장면 2의 "털썩" 대사에 연결
-- [ ] 모든 그림: 2배로 확대해도 얼굴·손·소품이 세밀한지, 글자·숫자가 생기지 않았는지 확인
+- [x] C0 `cover_index.webp` — 그림체 확인 뒤 나머지 진행
+- [x] C1 `cover_part00.webp`
+- [x] C2 `cover_part01.webp`
+- [x] S1 `scene_part00_trident_1.webp`
+- [x] S2 `scene_part00_trident_2.webp`
+- [x] E1 `moa_shy.webp` → 막간 장면 1의 "얼굴이 빨개진다" 대사에 연결
+- [x] E2 `moa_down.webp` → 막간 장면 2의 "털썩" 대사에 연결
+- [x] 모든 그림: 2배로 확대해도 얼굴·손·소품이 세밀한지, 글자·숫자가 생기지 않았는지 확인
