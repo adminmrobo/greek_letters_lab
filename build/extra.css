@@ -121,3 +121,15 @@ details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px
 details.fold[open]>summary::before{transform:rotate(90deg)}
 details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
 @media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}

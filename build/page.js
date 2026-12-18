@@ -17,6 +17,22 @@ $$(".quiz .q").forEach(function(q){
     });
   });
 });
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"문장 중 "+d+"개 풀었어요 · 맞힌 문장 "+r+"개";
+      });
+    });
+  });
+});
 /* 수식 한 줄 읽기 */
 function speak(t){
   try{

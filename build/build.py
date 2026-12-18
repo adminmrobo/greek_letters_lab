@@ -30,7 +30,7 @@ PXFIX = ('<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!importan
 NAMES = {"doc": "박사", "asst": "조수 하루", "fly": "초파리 연구원", "robo": "주판봇", "sia": "인턴 시아", "moa": "인턴 모아", "x1": "X1 선배", "x2": "X2 선배", "x3": "X3 선배"}
 DEF = {"doc": "front", "asst": "smile", "fly": "clip", "robo": "smile", "sia": "smile", "moa": "smile", "x1": "hint", "x2": "hint", "x3": "hint"}
 CHAR_DIR = os.path.join(ROOT, "assets", "chars")
-PUBLISHED = {0, 1, 2}   # 공개된 부
+PUBLISHED = {0, 1, 2, 3}   # 공개된 부
 
 
 _PAT = [1, 2, 0, 2, 1, 0, 0, 2, 1, 1, 0, 2]   # 정답 자리를 고르게 돌리는 순서
@@ -275,6 +275,13 @@ def step_html(pre, s, idx, total, P, extras):
         out.append(table24(pre))
     elif w == "latin14":
         out.append(latin14())
+    elif w == "sorter":
+        so = s["sorter"]
+        items = []
+        for k, (txt, ans, why) in enumerate(so["items"]):
+            btns = "".join(f'<button type="button" data-ok="{1 if ci == ans else 0}">{e(c)}</button>' for ci, c in enumerate(so["choices"]))
+            items.append(f'<li class="so-it"><p>{k+1}. {e(txt)}</p><div class="so-b">{btns}</div><div class="so-why">{e(why)}</div></li>')
+        out.append(f'<div class="sorter"><h4>🧩 {e(so["title"])}</h4><ol>{"".join(items)}</ol><div class="so-score" aria-live="polite"></div></div>')
     elif w == "samename":
         out.append(samename(extras["SAMENAME"]))
     if s.get("bridge"):

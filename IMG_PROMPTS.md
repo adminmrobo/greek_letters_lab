@@ -12,6 +12,7 @@
 | C1 | `assets/img/cover_part00.webp` | 1600×900, 220 KB 이하 | 0부 표지 |
 | C2 | `assets/img/cover_part01.webp` | 1600×900, 220 KB 이하 | 1부 표지 |
 | C3 | `assets/img/cover_part02.webp` | 1600×900, 220 KB 이하 | 2부 표지 |
+| C4 | `assets/img/cover_part03.webp` | 1600×900, 220 KB 이하 | 3부 표지 |
 | S1 | `assets/img/scene_part00_trident_1.webp` | 1200×800, 180 KB 이하 | 0부 막간 장면 1~2 |
 | S2 | `assets/img/scene_part00_trident_2.webp` | 1200×800, 180 KB 이하 | 0부 막간 장면 3 |
 | E1 | `assets/chars/moa_shy.webp` (+192) | 캐릭터 팩 크기 | 막간: 놀림받고 부끄러운 모아 |
@@ -102,6 +103,21 @@ Mood: curious lab experiments about "things that never match exactly".
 
 받으면 `build/build.py`의 `COVERS`에 2부 항목(그림 이름과 네 타일 위치)을 더합니다.
 
+## C4 · 3부 표지 — 「ι κ λ μ」 (16:9)
+
+```text
+SCENE: The same white lecture room. In the center, one large blank glowing tile hangs in the air, and four thin colored ribbons of light branch out from it toward four small stations, like one name splitting into four meanings (the page will place a Greek letter on the tile).
+Station 1 (Haru): a tuning fork vibrating, with gentle wave ripples drawn in the air beside it.
+Station 2 (Sia): a small desk phone with a tally board of blank tick marks and a little hourglass.
+Station 3 (Moa): a microscope; Moa peers into it while a tiny magnified circle bubble shows a few small round particles.
+Station 4: Jupanbot sorting two stacks of blank cards labeled only by color, comparing them like two inspectors' judgments.
+In the background the Professor points at the branching ribbons with a pleased smile, and the fruit-fly researcher sits on the microscope arm with a magnifying glass.
+Wide 16:9, top-left area light for the title.
+Mood: one symbol, many meanings — a bright "sorting it out" moment.
+```
+
+받으면 `build/build.py`의 `COVERS`에 3부 항목(그림 이름과 가운데 타일 위치)을 더합니다.
+
 ---
 
 ## S1 · 0부 막간 장면 1~2 — 「모아와 삼지창」 (3:2)
@@ -149,6 +165,7 @@ New expression: comically defeated — droopy eyebrows, blank tired eyes, a smal
 - [x] C1 `cover_part00.webp`
 - [x] C2 `cover_part01.webp`
 - [ ] C3 `cover_part02.webp`
+- [ ] C4 `cover_part03.webp`
 - [x] S1 `scene_part00_trident_1.webp`
 - [x] S2 `scene_part00_trident_2.webp`
 - [x] E1 `moa_shy.webp` → 막간 장면 1의 "얼굴이 빨개진다" 대사에 연결
