@@ -33,6 +33,20 @@ CHAR_DIR = os.path.join(ROOT, "assets", "chars")
 PUBLISHED = {0, 1, 2}   # 공개된 부
 
 
+_PAT = [1, 2, 0, 2, 1, 0, 0, 2, 1, 1, 0, 2]   # 정답 자리를 고르게 돌리는 순서
+_QN = [0]
+
+
+def shuffled(q_text, opts, a):
+    """정답 자리를 페이지 안에서 고르게 돌려 보기를 다시 놓는다(빌드마다 같음). 새 보기와 새 정답 번호를 돌려준다."""
+    n = len(opts)
+    t = _PAT[_QN[0] % len(_PAT)] % n
+    _QN[0] += 1
+    rest = [o for i, o in enumerate(opts) if i != a]
+    out = rest[:t] + [opts[a]] + rest[t:]
+    return out, t
+
+
 def e(s):
     return html.escape(str(s), quote=True)
 
@@ -282,13 +296,15 @@ def step_html(pre, s, idx, total, P, extras):
     if s.get("simple"):
         out.append(f'<p class="tip">{e(s["simple"])}</p>')
     q = s["quiz"]
-    opts = "".join(f'<button type="button" data-ok="{1 if i == q["a"] else 0}">{e(o)}</button>' for i, o in enumerate(q["opts"]))
+    qo, qa = shuffled(q["q"], q["opts"], q["a"])
+    opts = "".join(f'<button type="button" data-ok="{1 if i == qa else 0}">{e(o)}</button>' for i, o in enumerate(qo))
     out.append(f'<div class="quiz"><div class="q"><p>확인 퀴즈 · {e(q["q"])}</p><div class="opts">{opts}</div><div class="why">{e(q["ex"])}</div></div></div>')
     out.append('</div></article>')
     return "\n".join(out)
 
 
 def part_page(mod):
+    _QN[0] = 0
     P = mod.PART
     pre = "../"
     n = P["n"]
@@ -343,7 +359,8 @@ def part_page(mod):
                      + talk(pre, lines) for i, (h, lines) in enumerate(it["scenes"]))
         rows = "".join(f'<tr><td class="gg big">{e(g)}</td><td>{e(nick)}</td><td><b>{e(ko)}</b></td><td><code>{e(en)}</code></td><td>{e(tip)}</td></tr>' for g, nick, ko, en, tip in it["table"])
         q = it["quiz"]
-        opts = "".join(f'<button type="button" data-ok="{1 if i == q["a"] else 0}">{e(op)}</button>' for i, op in enumerate(q["opts"]))
+        qo, qa = shuffled(q["q"], q["opts"], q["a"])
+        opts = "".join(f'<button type="button" data-ok="{1 if i == qa else 0}">{e(op)}</button>' for i, op in enumerate(qo))
         o.append(f'<article class="card level interlude" id="{it["id"]}"><div class="ch"><div><h3>{e(it["title"])}</h3><span class="cmd">{e(it["sub"])}</span></div><span class="cnum">막간</span></div><div class="cbody">'
                  f'{sc}<h4 class="h4">주판봇의 연결표 — 모아 별명 → 진짜 이름</h4><div class="tblwrap"><table class="mini nick"><tr><th>글자</th><th>모아 별명</th><th>진짜 이름</th><th>영어</th><th>구별 포인트</th></tr>{rows}</table></div>'
                  f'<h4 class="h4">그 뒤</h4>{talk(pre, it["after"])}'
@@ -357,8 +374,9 @@ def part_page(mod):
     x = P["exam"]
     qs = []
     for qi, q in enumerate(x["qs"]):
-        opts = "".join(f'<label><input type="radio" name="q{qi}" value="{oi}">{e(op)}</label>' for oi, op in enumerate(q["o"]))
-        qs.append(f'<div class="q" data-a="{q["a"]}"><p>{qi+1}. {e(q["q"])}</p><div class="opts">{opts}</div><div class="ex">{e(q["ex"])}</div></div>')
+        qo, qa = shuffled(q["q"], q["o"], q["a"])
+        opts = "".join(f'<label><input type="radio" name="q{qi}" value="{oi}">{e(op)}</label>' for oi, op in enumerate(qo))
+        qs.append(f'<div class="q" data-a="{qa}"><p>{qi+1}. {e(q["q"])}</p><div class="opts">{opts}</div><div class="ex">{e(q["ex"])}</div></div>')
     o.append(f'''<section class="exam" id="exam" data-pass="{x["pass_n"]}"><div class="eh"><img src="{spr(pre, *x["examiner"], big=True)}" alt="주판봇" class="exam-who"><div><h3>{e(x["title"])}</h3><p>{e(x["intro"])}</p></div></div>
 {"".join(qs)}<div class="btns"><button type="button" class="bt primary ex-grade">채점하기</button><button type="button" class="bt ex-reset">다시 풀기</button></div>
 <div class="score" aria-live="polite"></div>
