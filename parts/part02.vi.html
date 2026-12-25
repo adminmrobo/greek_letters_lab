@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "part02.html", "en": "part02.en.html", "zh": "part02.zh.html", "ja": "part02.ja.html", "uz": "part02.uz.html", "ru": "part02.ru.html", "vi": "part02.vi.html"}, "cur": "vi", "auto": true, "key": "greek_letters_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phần 2 · ε ζ η θ — ep-si-lon, zê-ta, ê-ta, thê-ta | Bài đặc biệt về chữ Hy Lạp của AbaBot</title>
+<meta name="description" content="Bài đặc biệt dành cho người lần đầu gặp các chữ Hy Lạp ε ζ η θ. Học về sai số, hệ số tắt dần và hàm zeta, hiệu suất, tham số và ước lượng qua ví dụ số nhỏ và cách đọc công thức.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phần 2 · ε ζ η θ — ep-si-lon, zê-ta, ê-ta, thê-ta | Bài đặc biệt về chữ Hy Lạp của AbaBot">
+<meta property="og:description" content="Bài đặc biệt dành cho người lần đầu gặp các chữ Hy Lạp ε ζ η θ. Học về sai số, hệ số tắt dần và hàm zeta, hiệu suất, tham số và ước lượng qua ví dụ số nhỏ và cách đọc công thức.">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/parts/part02.vi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.review30{background:#fff;margin:14px 0;border-left:4px solid var(--gfp)}
+.review30 h4{margin:0 0 6px;color:var(--gfp);font-size:15px}
+.bridge{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f4f0ff;border:1px dashed #b9a6e8;font-size:16px}
+details.fold{margin:18px 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:block;margin:0 0 6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s;color:var(--muted)}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}
+.lk-row{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 14px}
+.lk{margin:0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;text-align:center;padding:6px 4px}
+.lk b{display:block;font:400 40px/1.2 "Noto Serif","Times New Roman",serif}
+.lk figcaption{font-size:12px;line-height:1.4;color:var(--muted)}
+.lk figcaption strong{color:var(--text)}
+@media (max-width:860px){.lk-row{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.lk-row{grid-template-columns:repeat(3,1fr)}}
+/* 실전 연습장 */
+.g-env{color:#0c7a3c}.g-dec{color:#1b5fc4}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pscene .sit{margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}
+.grp{border-radius:12px;padding:12px 14px}
+.grp h5{margin:0 0 8px;font-size:14px}
+.grp.env{background:#eaf7ef;border:1px solid #9fd1b1}.grp.env h5{color:#0c7a3c}
+.grp.dec{background:#eaf1fc;border:1px solid #a9c3ec}.grp.dec h5{color:#1b5fc4}
+.grp label{display:block;font-size:15px;margin:6px 0}
+.grp input[type=range]{width:100%;display:block;margin-top:4px}
+.grp select{display:block;margin-top:4px;font:inherit;padding:4px 6px;border-radius:6px}
+.grp label.chk{display:flex;gap:8px;align-items:center}
+.pscene .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pscene .kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.pscene .kpi b{display:block;font-size:20px}
+.pscene .kpi span{font-size:12px;color:var(--muted)}
+.pscene .kpi.good{border-color:#5fb882;background:#eaf7ef}.pscene .kpi.mid{border-color:#e4c46a;background:#fdf7e6}.pscene .kpi.bad{border-color:#e3a3a3;background:#fdeeee}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{margin:0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px}
+.gr svg{width:100%;height:auto;display:block}
+.gr .ax{stroke:#8a95a0;stroke-width:1}.gr .al{font-size:11px;fill:#5b6670}
+.gr .fit{stroke:#1b5fc4;stroke-width:2.5}.gr .ref{stroke:#8a95a0;stroke-width:1.5;stroke-dasharray:5 4}.gr .ref2{stroke:#0c7a3c;stroke-width:2;stroke-dasharray:6 4}
+.gr .dot{fill:#1b5fc4}.gr .hol{fill:#d9534f}.gr .off{opacity:.25}
+.gr .pos{fill:#7fb2ef}.gr .neg{fill:#f0a5a5}.gr .band{fill:#dfeafb}.gr .mu{stroke:#d9534f;stroke-width:2}
+.gcap{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.missions{list-style:none;padding:0;margin:12px 0}
+.missions li{border:1px dashed #c9d4e4;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.missions li small{display:block;color:var(--muted);font-size:13px}
+.missions li.pass{border-style:solid;border-color:#5fb882;background:#eaf7ef}
+.missions .st{font-weight:700;color:#0c7a3c}
+.back{font-size:14px}
+.wrapup{margin:40px 0 20px;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.wrapup h3{margin:0 0 8px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}.pscene .kpis{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}
+section.pscene{padding:0;border:0}
+.pscene[hidden]{display:none}
+section.wrapup{padding:16px 18px}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="Phần 2 · ε ζ η θ — ep-si-lon, zê-ta, ê-ta, thê-ta | Bài đặc biệt về chữ Hy Lạp của AbaBot">
+<meta name="dc.title" content="Phần 2 · ε ζ η θ — ep-si-lon, zê-ta, ê-ta, thê-ta | Bài đặc biệt về chữ Hy Lạp của AbaBot">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Lớp đặc biệt về chữ cái Hy Lạp của AbaBot">
+
+<link rel="alternate" hreflang="ko" href="part02.html"><link rel="alternate" hreflang="en" href="part02.en.html"><link rel="alternate" hreflang="zh-CN" href="part02.zh.html"><link rel="alternate" hreflang="ja" href="part02.ja.html"><link rel="alternate" hreflang="uz" href="part02.uz.html"><link rel="alternate" hreflang="ru" href="part02.ru.html"><link rel="alternate" hreflang="vi" href="part02.vi.html"><link rel="alternate" hreflang="x-default" href="part02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="Mục lục"><div class="wrap"><a class="brand" href="../index.html">Chữ cái <b>Hy Lạp</b> <span>đặc biệt</span> của AbaBot</a><div class="links"><a href="../index.html">Mục lục</a><a href="../parts/part00.html">Phần 0</a><a href="../parts/part01.html">Phần 1</a><a href="../parts/part02.html" class="on">Phần 2</a><a href="../parts/part03.html">Phần 3</a><a href="../parts/part04.html">Phần 4</a><a href="../parts/part05.html">Phần 5</a><a href="../parts/part06.html">Phần 6</a><a href="../parts/part07.html">Phần 7</a><a href="../practice/index.html">Luyện tập</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover has-art gimg"><img class="art" src="../assets/img/cover_part02.webp" alt="Trước bốn bàn thí nghiệm dài, Sia cầm một viên bi nằm trên đường thẳng cho vào túi, Moa nhìn đồ chơi xe hơi trên lò xo lắc lư, Haru đo động cơ đang bốc hơi nóng, còn AbaBot là một pixel art đang tung đồng xu. Phía sau bàn thí nghiệm có bốn ô trống lớn." width="1600" height="900" fetchpriority="high"><div class="ov" aria-hidden="true"><i style="left:21.3%;top:43.9%;--fs:6.5">ε</i><i style="left:40.8%;top:43.9%;--fs:6.5">ζ</i><i style="left:60.0%;top:43.9%;--fs:6.5">η</i><i style="left:80.1%;top:43.9%;--fs:6.5">θ</i></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · Chữ cái Hy Lạp đặc biệt của AbaBot</div><h1>Phần 2 · ε ζ η θ<small>ep-si-lon · zê-ta · ê-ta · thê-ta — sai số, rung lắc, hiệu suất, giá trị thật</small></h1><p class="lead">Hôm nay học các chữ cái từ thứ năm đến thứ tám. Bốn chữ này đều liên quan đến "thế giới không khớp hoàn toàn". Phần dự đoán lệch đi bao nhiêu (ε), mức độ rung giảm dần thế nào (ζ), năng lượng thất thoát bao nhiêu (η), và giá trị thật mà chúng ta mãi không biết chính xác (θ).</p><div class="btns"><a class="bt primary" href="#epsilon">▶ Từ bước 1</a><a class="bt" href="../index.html">Về mục lục</a><a class="bt" href="#exam">✎ Bài kiểm tra ngắn</a></div></div><div class="log" aria-label="Hội thoại phòng nghiên cứu"><div class="lab">[LOG] Phòng học · 2 giờ chiều</div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp! Bắt đầu phần 2. ε ζ η θ. Lần này tôi hứa sẽ không vội.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="Thực tập sinh Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Thực tập sinh Moa</div><p>ζ giờ không còn nhầm nữa! Con sâu nhỏ uốn một lần, zê-ta!</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_smile.webp" alt="Thực tập sinh Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Thực tập sinh Sia</div><p>Tôi tò mò về θ mà phần 1 đã để dành. Nó liên quan gì đến α?</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_smile.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Tôi là η (hiệu suất). Thường xuất hiện trong hướng dẫn sử dụng thiết bị thí nghiệm.</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_front.webp" alt="Tiến sĩ" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Tiến sĩ</div><p>Hôm nay là ngày học về "giá trị không khớp hoàn toàn". Sẽ có nhiều câu hỏi kiểm tra đấy.</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>Dành cho người mới — tóm tắt trang này trong 3 dòng</h2>
+<div class="first3"><div class="box"><h3>Học gì</h3><p>Học tên, hình dạng và nghĩa thường gặp của bốn chữ Hy Lạp thứ năm đến thứ tám: ε ζ η θ.</p></div><div class="box"><h3>Vì sao quan trọng</h3><p>Độ lệch giữa dự đoán và thực tế (ε), hiệu suất của thiết bị (η), và giá trị thật ước lượng từ dữ liệu (θ) là những ký hiệu cần thiết khi đánh giá báo cáo và kết quả AI.</p></div><div class="box"><h3>Trong công việc</h3><p>Khi thấy "sai số ε lớn", "hiệu suất η = 0.8", "ước lượng <span class="hat">θ</span> = 0.6", bạn có thể đánh giá ngay các con số có hợp lý hay không.</p></div></div>
+<p>Không cần biết công thức cũng không sao. Với mỗi chữ, ta đi theo thứ tự <b>tình huống → nguyên lý bằng lời → hình dạng → nghĩa → ví dụ số nhỏ</b>. Cứ dừng lại khi thấy khó. Ban đầu ai cũng ngập ngừng trước ký hiệu.</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">Ôn 30 giây — hai thứ dùng từ phần 1</h3><div class="tblwrap"><table class="mini"><tr><td><b>y = α + βx</b></td><td>Công thức tóm tắt quan hệ bằng một đường thẳng. α là tung độ gốc, β là hệ số góc. Sẽ dùng lại ở bước ε.</td></tr><tr><td><b>Δ = sau − trước</b></td><td>Đó là lượng thay đổi. "Độ dài bị kéo dài" ở bước ε cũng là phép trừ như vậy.</td></tr><tr><td><b>α = 0.05</b></td><td>Ngưỡng của "rủi ro khi nói sai là có hiệu quả". Sẽ xem tiếp nó dùng ở đâu trong bước θ.</td></tr></table></div><p style="margin:8px 0 0;font-size:15px">Nếu chưa xem phần 1, bạn có thể xem trước <a href="part01.html">Phần 1 α β γ δ</a>.</p></div>
+<details><summary>Giải thích các thuật ngữ tiếng Anh trên trang này</summary><div class="in"><dl class="abbr"><dt>epsilon · zeta · eta · theta</dt><dd>Tên tiếng Anh của ep-si-lon · zê-ta · ê-ta · thê-ta</dd><dt>error term</dt><dd>Sai số ngẫu nhiên. Độ lệch giữa dự đoán đường thẳng và giá trị thực tế</dd><dt>damping ratio</dt><dd>Hệ số tắt dần. Giá trị cho biết dao động giảm nhanh đến mức nào</dd><dt>efficiency</dt><dd>Hiệu suất. Tỉ lệ phần hữu ích trong toàn bộ năng lượng đưa vào</dd><dt>parameter · estimate</dt><dd>Tham số (giá trị thật) · giá trị ước lượng (giá trị đoán từ dữ liệu). Giá trị ước lượng viết bằng θ có mũ (^) phía trên: <span class="hat">θ</span></dd></dl></div></details></div></section><section id="cast"><div class="wrap"><h2>Nhân vật</h2><p class="sub">Một người giảng, ba học viên, hai người quan sát.</p><div class="cast"><div class="c"><img src="../assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>AbaBot</b><span>Giảng viên hôm nay. Lần này hứa không vội.</span></div></div><div class="c"><img src="../assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>Trợ lý Haru</b><span>Vai hỏi về nghĩa trong kỹ thuật và vật lý. Các câu hỏi trong hộp công thức cũng do Haru đảm nhận.</span></div></div><div class="c"><img src="../assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>Thực tập sinh Sia</b><span>Vai hỏi về nghĩa trong thống kê và kinh tế. Sia tổng hợp rất gọn.</span></div></div><div class="c"><img src="../assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>Thực tập sinh Moa</b><span>Vai trò chỉ ra những hình dạng dễ nhầm. Sau đoạn chuyện xen kẽ, bạn ấy đã tự tin với các chữ cái ngoằn ngoèo.</span></div></div><div class="c"><img src="../assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>Tiến sĩ</b><span>Người quan sát ngồi sau. Khi giảng quá nhanh thì dừng lại và đặt câu hỏi kiểm tra kết quả.</span></div></div><div class="c"><img src="../assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>Nhà nghiên cứu Ruồi giấm</b><span>Người hoài nghi. Hay hỏi: "Thật vậy sao?"</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>Bức tranh chung — bây giờ đang ở đâu</h2><p class="mapline">Trước: <b>Phần 1</b> → Bây giờ: <b>Phần 2 · ε ζ η θ</b> → Tiếp: <b>Phần 3 · ι κ λ μ</b></p><ol class="route-list"><li class="rp"><a href="part00.html">Phần 0 · Định hướng</a><small>Vì sao dùng một chữ cái, bảng đầy đủ 24 chữ</small></li><li class="rp"><a href="part01.html">Phần 1 · α β γ δ</a><small>Khi cả chữ hoa và chữ thường đều được dùng</small></li><li class="rp on"><a href="part02.html">Phần 2 · ε ζ η θ</a><small>Sai số, hiệu suất, tham số</small></li><li class="rp"><a href="part03.html">Phần 3 · ι κ λ μ</a><small>Ví dụ một chữ λ mang nhiều nghĩa khác nhau</small></li><li class="rp"><a href="part04.html">Phần 4 · ν ξ ο π</a><small>Các chữ trông giống chữ Latinh nên dễ nhầm</small></li><li class="rp"><a href="part05.html">Phần 5 · ρ σ τ υ</a><small>σ và Σ, ký hiệu độ lệch chuẩn và tổng</small></li><li class="rp"><a href="part06.html">Phần 6 · φ χ ψ ω</a><small>Phân phối χ², ω và Ω</small></li><li class="rp"><a href="part07.html">Phần 7 · Lớp kết thúc</a><small>Đọc to σ² = Σ(x − μ)² / N + bài kiểm tra hoàn thành</small></li><li class="rp"><a href="../practice/index.html">Chương cuối · Phòng luyện tập thực tế</a><small>Bốn cảnh để tự thao tác số liệu bằng các ký hiệu đã học</small></li></ol></div></section><main id="parts"><div class="wrap"><article class="card level" id="epsilon">
+<div class="ch"><span class="bigg">Ε <i>ε</i></span><div><h3>Ep-si-lon <small>epsilon</small></h3><span class="cmd">Đời sống: dự đoán và doanh thu thực tế</span></div><span class="cnum">Bước 1/4</span></div><div class="cbody">
+<p class="sayline">Cách đọc: <b>ep-si-lon</b> · tiếng Anh <code>epsilon</code> · phát âm kiểu Anh-Mỹ "ép-si-lần"</p>
+<div class="rhythm"><div class="box sit"><h4>① Tình huống</h4><p>Đường thẳng ở phần 1 dự đoán doanh thu tháng này là 50, nhưng thực tế ra 53. Vậy phần lệch 3 ghi vào đâu?</p></div><div class="box pri"><h4>② Nguyên lý bằng lời</h4><p>Dữ liệu thực tế không nằm đúng trên đường thẳng. Vì có thời tiết, đối thủ cạnh tranh và yếu tố may rủi xen vào. Nên người ta để một chỗ trong công thức ghi "phần không giải thích được bằng đường thẳng", và chỗ đó dùng ε.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ε</b><figcaption>Chữ hoa</figcaption></figure><figure><b>ε</b><figcaption>Chữ thường</figcaption></figure></div><div><h4>③ Hình dạng — Moa chỉ ra</h4><p>Chữ hoa Ε trông giống hệt chữ E tiếng Anh nên hầu như không dùng làm ký hiệu.</p><p>Chữ thường ε giống số 3 lật ngang. Hai vòng tròn trên dưới mở về phía trái.</p><p class="cf">Các cặp dễ nhầm</p><ul><li><b class="gg">∈</b> ký hiệu "thuộc về (là phần tử của)" — có vạch ngang ở giữa</li><li><b class="gg">e</b> chữ e thường tiếng Anh — phần trên khép kín</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Nghĩa theo lĩnh vực — cùng ký hiệu, nghĩa khác <span class="fh">(4 loại · bấm để mở)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Người hỏi</th><th>Lĩnh vực</th><th>Nghĩa</th><th>Ví dụ</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Thống kê</td><td>Sai số (phần không giải thích được bằng đường thẳng)</td><td class="ex">y = α + βx + ε</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Kỹ thuật · vật liệu</td><td>Biến dạng dọc (độ dài tăng ÷ độ dài ban đầu), hằng số điện môi</td><td class="ex">0.1 mm ÷ 100 mm = 0.001</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Kinh tế</td><td>Độ co giãn (khi giá tăng 1% thì cầu thay đổi bao nhiêu %)</td><td class="ex">ε = −2</td></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">Moa</td><td>Toán học</td><td>Một lượng rất nhỏ</td><td class="ex">Dù chọn ε > 0 nhỏ đến đâu</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Vì sao phải dùng ký hiệu này?</h4><ol><li>Dự đoán đường thẳng và thực tế cứ lệch đi một chút mỗi lần.</li><li>Nếu công thức chỉ có y = α + βx, thì khi thực tế khác đường thẳng, công thức trông như bị sai.</li><li>Phần lệch được ghi riêng bằng ε để công thức hoàn chỉnh: "dự đoán + phần còn lại = thực tế".</li></ol><p class="easy">Nói dễ hiểu, ε là chiếc túi chứa "phần dự đoán chưa trúng".</p></div>
+<div class="mathbox"><h4>Trợ lý, người chưa quen công thức toán, sẽ thay bạn đặt câu hỏi.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>ε có nghĩa là sai à? Vậy không phải là phải loại bỏ nó sao?</p></div></div><p><b>Nhìn bằng toán học ở trường:</b> hàm bậc nhất và phép trừ (thêm một đại lượng vào y = α + βx của phần 1)</p><table><tr><th>Ký hiệu · thành phần</th><th>Cách đọc</th><th>Nghĩa</th></tr><tr><td class="gg">y</td><td>ypsilon</td><td>Giá trị thực tế (doanh thu)</td></tr><tr><td class="gg">α + βx</td><td>an-pha cộng bê-ta nhân x</td><td>Giá trị đường thẳng dự đoán</td></tr><tr><td class="gg">ε</td><td>ep-si-lon</td><td>Thực tế − dự đoán = phần lệch</td></tr></table><p><b>Thử tính bằng số</b></p><div class="calc">α = 20, β = 3 (ví dụ số của phần 1)<br>x = 10 → dự đoán 20 + 3 × 10 = 50, thực tế 53 → ε = 53 − 50 = 3<br>x = 12 → dự đoán 20 + 3 × 12 = 56, thực tế 54 → ε = 54 − 56 = −2</div><p>ε có khi dương, có khi âm. Với đường thẳng khớp tốt, các ε sẽ rải đều quanh 0 cả trên lẫn dưới.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>ε không phải là "sai" mà là "phần không giải thích được". Không phải để loại bỏ mà để xem độ lớn của nó!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Đọc to một dòng công thức <span>— nhấn từng ký hiệu hoặc bấm ▶ để nghe</span></div><div class="rtoks"><button type="button" class="rt" data-r="와이"><span class="sym">y</span><span class="rd">y</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">bằng</span></button><button type="button" class="rt" data-r="알파"><span class="sym">α</span><span class="rd">alpha</span></button><button type="button" class="rt" data-r="더하기"><span class="sym">+</span><span class="rd">cộng</span></button><button type="button" class="rt" data-r="베타 엑스"><span class="sym">βx</span><span class="rd">bê-ta nhân x</span></button><button type="button" class="rt" data-r="더하기"><span class="sym">+</span><span class="rd">cộng</span></button><button type="button" class="rt" data-r="엡실론"><span class="sym">ε</span><span class="rd">ep-si-lon</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Đọc lần lượt</button><button type="button" class="bt rb-say" data-full="와이 는 알파 더하기 베타 엑스 더하기 엡실론">🔊 Nghe bằng âm thanh</button><span class="rb-full" hidden>“y bằng an-pha cộng bê-ta x cộng ep-si-lon”</span></div></div>
+<details class="fold" open><summary class="h4">Hội thoại từng bước <span class="fh">— cảnh AbaBot hối thúc, mọi người cùng kiểm tra (nhấn để mở)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Tiến sĩ" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Tiến sĩ</div><p>AbaBot, có hai tháng ε lớn trong dữ liệu. Chúng ta làm gì đây?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp! Dữ liệu có ε lớn thì bỏ đi là đường thẳng khớp ngay. Xóa luôn đi!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="Nhà nghiên cứu Ruồi giấm" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Nhà nghiên cứu Ruồi giấm</div><p>Thật vậy à? Bỏ dữ liệu không khớp thì đường thẳng chỉ trông đẹp hơn, còn thực tế thì không đổi đâu.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="Thực tập sinh Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Thực tập sinh Sia</div><p>Đã kiểm tra: hai tháng đó là tháng có dịp lễ Tết. Đừng xóa, hãy ghi riêng lý do "có dịp lễ".</p></div></div></div></details>
+<div class="workline">Diễn giải: "ε lớn" là tín hiệu rằng "có việc mà đường thẳng không giải thích được". Trước khi xóa, hãy kiểm tra tháng đó đã xảy ra chuyện gì.</div>
+<p class="tip">Ở đây chỉ xem ε đơn giản là "thực tế − dự đoán". Trong môn thống kê, con số này còn được gọi riêng là "phần dư".</p>
+<div class="quiz"><div class="q"><p>Câu hỏi kiểm tra · Dự đoán bằng y = 10 + 2x. Khi x = 5 mà y thực tế là 18 thì ε bằng bao nhiêu?</p><div class="opts"><button type="button" data-ok="0">2</button><button type="button" data-ok="1">−2</button><button type="button" data-ok="0">20</button></div><div class="why">Dự đoán = 10 + 2 × 5 = 20, ε = thực tế − dự đoán = 18 − 20 = −2. Thực tế thấp hơn dự đoán.</div></div></div>
+</div></article><article class="card level" id="zeta">
+<div class="ch"><span class="bigg">Ζ <i>ζ</i></span><div><h3>Zê-ta <small>zeta</small></h3><span class="cmd">Đời sống: hệ thống treo xe hơi · cơ cấu đóng cửa</span></div><span class="cnum">Bước 2/4</span></div><div class="cbody">
+<p class="sayline">Cách đọc: <b>zê-ta</b> · tiếng Anh <code>zeta</code> · phát âm kiểu Anh-Mỹ "di-tơ"</p>
+<div class="rhythm"><div class="box sit"><h4>① Tình huống</h4><p>Có xe khi qua gờ giảm tốc chỉ nẩy một lần rồi dừng, còn có xe nẩy nhiều lần. Có thể dùng một con số để nói về sự khác biệt đó không?</p></div><div class="box pri"><h4>② Nguyên lý bằng lời</h4><p>Vật rung lắc sẽ dần lắng xuống theo thời gian. Nếu đặt sẵn một con số cho biết nó lắng nhanh đến mức nào thì khi thiết kế sẽ dễ so sánh. Trong kỹ thuật, con số đó được ghi là ζ.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ζ</b><figcaption>Chữ hoa</figcaption></figure><figure><b>ζ</b><figcaption>Chữ thường</figcaption></figure></div><div><h4>③ Hình dạng — Moa chỉ ra</h4><p>Chữ hoa Ζ trông giống hệt chữ Z tiếng Anh nên hầu như không dùng làm ký hiệu.</p><p>Chữ thường ζ là chữ z tiếng Anh viết nhanh. Phía trên có một nét ngang ngắn, phía dưới gập một lần rồi cuốn đuôi lại.</p><p class="cf">Các cặp dễ nhầm</p><ul><li><b class="gg">ξ</b> xi — uốn hai lần nên ngoằn ngoèo hơn ("con sâu lớn" trong đoạn chuyện xen kẽ)</li><li><b class="gg">z</b> z tiếng Anh — điểm z trong thống kê là z tiếng Anh</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Nghĩa theo lĩnh vực — cùng một ký hiệu, nghĩa khác nhau <span class="fh">(3 trường hợp · bấm để mở)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Người hỏi</th><th>Lĩnh vực</th><th>Nghĩa</th><th>Ví dụ</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Kỹ thuật · điều khiển</td><td>Hệ số tắt dần (mức độ dao động giảm dần)</td><td class="ex">ζ = 0,7 thì vượt lên một chút rồi dừng</td></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">Moa</td><td>Toán học</td><td>Hàm zeta ζ(s) — tổng vô hạn của 1, 1/2ˢ, 1/3ˢ …</td><td class="ex">ζ(2) = π²/6</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Thống kê</td><td>Hiếm khi dùng làm ký hiệu. Chữ z trong điểm z của thống kê là chữ z tiếng Anh</td><td class="ex">z = 1.96</td></tr></table></div></details>
+<div class="bridge"><b>🔀 Cùng một chữ, khác lĩnh vực</b> Câu chuyện rung lắc phía trên là ζ (hệ số tắt dần) trong kỹ thuật. Trong toán học, cùng ký hiệu ζ lại chỉ "hàm zeta" hoàn toàn khác. Khung công thức bên dưới theo dõi ζ phía toán học bằng số. Hai nghĩa chỉ trùng tên, không liên quan đến nhau, nên khi gặp ζ trong tài liệu hãy xác định trước đó là tài liệu kỹ thuật hay toán học.</div>
+<div class="two">
+<div class="why"><h4>Vì sao phải dùng ký hiệu này?</h4><ol><li>Các cách nói "dừng nhanh", "kéo dài lâu" khác nhau theo từng người.</li><li>Nếu chỉ so sánh bằng lời thì không thể biết sau khi đổi linh kiện có tốt hơn hay không.</li><li>Đặt một con số ζ duy nhất cho mức độ lắng dần rồi so sánh. ζ = 1 là ranh giới để dừng nhanh nhất không dao động.</li></ol><p class="easy">Nói dễ hiểu, ζ là thước đo "dừng lại một cách điềm tĩnh đến mức nào".</p></div>
+<div class="mathbox"><h4>Trợ lý, người chưa quen công thức toán, sẽ thay bạn đặt câu hỏi.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Lần này là ζ của toán học rồi. ζ(2) = π²/6 sao? Cộng vô hạn mà sao lại có giá trị xác định được?</p></div></div><p><b>Nhìn bằng toán học ở trường:</b> dãy số và chuỗi (toán THPT — cộng vô hạn nhưng tiến đến một giá trị xác định)</p><table><tr><th>Ký hiệu · thành phần</th><th>Cách đọc</th><th>Nghĩa</th></tr><tr><td class="gg">ζ(2)</td><td>zê-ta hai</td><td>Tổng vô hạn của 1/1² + 1/2² + 1/3² + …</td></tr><tr><td class="gg">1/n²</td><td>n bình phương phân một</td><td>Số hạng được cộng. Khi n càng lớn thì càng nhỏ</td></tr><tr><td class="gg">π²/6</td><td>pi bình phương chia sáu</td><td>khoảng 1,645</td></tr></table><p><b>Thử tính bằng số</b></p><div class="calc">1 = 1<br>1 + 1/4 = 1,25<br>1,25 + 1/9 ≈ 1,361<br>1,361 + 1/16 ≈ 1,424<br>1,424 + 1/25 ≈ 1,464<br>… cộng tiếp thì tiến dần đến 1,645 (= π²/6)</div><p>Các số hạng được cộng nhỏ đi rất nhanh nên dù cộng vô hạn cũng không vượt qua một giá trị nào đó. Giá trị đó chính là ζ(2).</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Không phải cứ cộng vô hạn là giá trị lớn lên mãi. Khi các số hạng nhỏ dần thì tổng tiến đến một giá trị nhất định!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Đọc to một dòng công thức <span>— nhấn từng ký hiệu hoặc bấm ▶ để nghe</span></div><div class="rtoks"><button type="button" class="rt" data-r="제타 이"><span class="sym">ζ(2)</span><span class="rd">zê-ta hai</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">bằng</span></button><button type="button" class="rt" data-r="파이 제곱"><span class="sym">π²</span><span class="rd">pi bình phương</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">/</span><span class="rd">chia</span></button><button type="button" class="rt" data-r="육"><span class="sym">6</span><span class="rd">sáu</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Đọc lần lượt</button><button type="button" class="bt rb-say" data-full="제타 이 는 파이 제곱 나누기 육">🔊 Nghe bằng âm thanh</button><span class="rb-full" hidden>“zê-ta hai bằng pi bình phương chia sáu”</span></div></div>
+<details class="fold" open><summary class="h4">Hội thoại từng bước <span class="fh">— cảnh AbaBot hối thúc, mọi người cùng kiểm tra (nhấn để mở)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Tiến sĩ" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Tiến sĩ</div><p>Với xe hơi, nếu làm ζ thật lớn, ví dụ 5, thì có phải là tốt nhất không?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp! Càng lớn càng điềm tĩnh nên 5 là nhất!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="Nhà nghiên cứu Ruồi giấm" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Nhà nghiên cứu Ruồi giấm</div><p>Quá điềm tĩnh thì sau khi vượt qua gờ, thân xe sẽ từ từ quay về chậm rì. Cái đó cũng khó chịu.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Đã kiểm tra: nếu ζ lớn hơn 1 nhiều thì không dao động nhưng quay về vị trí cũ lâu. Nên khi thiết kế người ta chọn giá trị phù hợp giữa việc dao động và việc quay về chậm. Xe chú trọng êm ái thường chọn giá trị nhỏ hơn 1 khá nhiều.</p></div></div></div></details>
+<div class="workline">Diễn giải: "ζ = 0,7" nghĩa là "vượt lên một chút rồi dừng nhanh". Càng nhỏ hơn 1 thì càng dao động nhiều, càng lớn hơn 1 thì quay về không dao động nhưng chậm.</div>
+<p class="tip">Ở đây không đi vào công thức tính ζ mà chỉ xem nó như một thước đo. Giá trị thật được quyết định bởi trọng lượng, lò xo và giảm chấn của thiết bị.</p>
+<div class="quiz"><div class="q"><p>Câu hỏi kiểm tra · Trong "con sâu nhỏ" của đoạn chuyện xen kẽ, chữ nào chỉ uốn một lần?</p><div class="opts"><button type="button" data-ok="0">ξ (xi)</button><button type="button" data-ok="0">ψ (psi)</button><button type="button" data-ok="1">ζ (zê-ta)</button></div><div class="why">ζ uốn một lần, ξ uốn hai lần. ψ có hình cây đinh ba.</div></div></div>
+</div></article><article class="card level" id="eta">
+<div class="ch"><span class="bigg">Η <i>η</i></span><div><h3>Eta <small>eta</small></h3><span class="cmd">Đời sống: sách hướng dẫn động cơ và tấm pin mặt trời</span></div><span class="cnum">Bước 3/4</span></div><div class="cbody">
+<p class="sayline">Cách đọc: <b>eta</b> · viết tiếng Anh <code>eta</code> · người Anh đọc “i-ta · ê-tờ”</p>
+<div class="rhythm"><div class="box sit"><h4>① Tình huống</h4><p>Sách hướng dẫn động cơ ghi &quot;hiệu suất η = 80%&quot;. Nếu cấp vào 1000 W, bao nhiêu phần sẽ dùng để làm việc?</p></div><div class="box pri"><h4>② Nguyên lý bằng lời</h4><p>Đưa năng lượng vào thì một phần luôn thoát ra dưới dạng nhiệt hoặc âm thanh. Vì vậy người ta ghi riêng &#x27;tỷ lệ phần năng lượng đưa vào được dùng hữu ích&#x27; và dùng η cho tỷ lệ đó.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Η</b><figcaption>Chữ hoa</figcaption></figure><figure><b>η</b><figcaption>Chữ thường</figcaption></figure></div><div><h4>③ Hình dạng — Moa chỉ ra</h4><p>Chữ Η viết hoa trông giống hệt chữ H Latin nên hầu như không dùng làm ký hiệu.</p><p>Chữ η viết thường trông giống chữ n Latin, nhưng nét chân phải kéo dài xuống dưới dòng.</p><p class="cf">Các cặp dễ nhầm</p><ul><li><b class="gg">n</b> chữ n Latin — nét chân phải dừng ở trên dòng</li><li><b class="gg">μ</b> mu — nét chân trái đi xuống (sẽ học ở Phần 3)</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Nghĩa theo lĩnh vực — cùng ký hiệu, nghĩa khác <span class="fh">(4 loại · bấm để mở)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Người hỏi</th><th>Lĩnh vực</th><th>Nghĩa</th><th>Ví dụ</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Kỹ thuật · năng lượng</td><td>Hiệu suất (đầu ra ÷ đầu vào)</td><td class="ex">η = 0.8</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Vật lý</td><td>Độ nhớt (mức sánh đặc)</td><td class="ex">Mật ong có η lớn</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Thống kê</td><td>Eta bình phương η² — tỷ lệ chênh lệch giữa các nhóm trong tổng chênh lệch</td><td class="ex">η² = 0.25</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Kinh tế</td><td>Độ co giãn (có sách viết là ε)</td><td class="ex">η = −2</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Vì sao phải dùng ký hiệu này?</h4><ol><li>Cùng cấp 1000 W nhưng mỗi thiết bị làm việc khác nhau.</li><li>Chỉ nhìn đầu vào hoặc đầu ra thì không so sánh công bằng được.</li><li>So sánh bằng tỷ lệ đầu ra ÷ đầu vào η thì thiết bị to nhỏ khác nhau vẫn đặt trên cùng một thang.</li></ol><p class="easy">Nói đơn giản, η là &#x27;phần trăm năng lượng đưa vào được dùng hết&#x27;.</p></div>
+<div class="mathbox"><h4>Trợ lý, người chưa quen công thức toán, sẽ thay bạn đặt câu hỏi.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Nếu η = 80% thì 20% còn lại đi đâu? Và η có thể vượt quá 100% không?</p></div></div><p><b>Nhìn theo toán phổ thông:</b> Tỷ số và phần trăm (tiểu học · THCS)</p><table><tr><th>Ký hiệu · thành phần</th><th>Cách đọc</th><th>Nghĩa</th></tr><tr><td class="gg">η</td><td>Eta</td><td>Hiệu suất</td></tr><tr><td class="gg">đầu ra</td><td></td><td>năng lượng dùng hữu ích</td></tr><tr><td class="gg">đầu vào</td><td></td><td>năng lượng đưa vào</td></tr></table><p><b>Thử tính bằng số</b></p><div class="calc">Động cơ: đầu vào 1000 W, đầu ra 800 W → η = 800 ÷ 1000 = 0.8 = 80%<br>Phần hao: 1000 − 800 = 200 W (chủ yếu thành nhiệt)<br>Tấm pin mặt trời: nhận 1000 W ánh sáng, phát điện 200 W → η = 0.2 = 20%</div><p>Đầu ra không thể lớn hơn đầu vào, nên hiệu suất η nằm giữa 0 và 1 (0%–100%). Nếu ra giá trị lớn hơn 1, hãy kiểm tra lại phép đo hoặc tính toán trước.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Phần 20% hao hụt chủ yếu là nhiệt. Còn η lớn hơn 1 không phải &#x27;tuyệt vời&#x27; mà là &#x27;cần kiểm tra&#x27;!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Đọc to một dòng công thức <span>— nhấn từng ký hiệu hoặc bấm ▶ để nghe</span></div><div class="rtoks"><button type="button" class="rt" data-r="에타"><span class="sym">η</span><span class="rd">eta</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">bằng</span></button><button type="button" class="rt" data-r="팔백"><span class="sym">800</span><span class="rd">tám trăm</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">÷</span><span class="rd">chia</span></button><button type="button" class="rt" data-r="천"><span class="sym">1000</span><span class="rd">nghìn</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">bằng</span></button><button type="button" class="rt" data-r="영점팔"><span class="sym">0.8</span><span class="rd">không phẩy tám</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Đọc lần lượt</button><button type="button" class="bt rb-say" data-full="에타 는 팔백 나누기 천 는 영점팔">🔊 Nghe bằng âm thanh</button><span class="rb-full" hidden>“eta bằng tám trăm chia một nghìn bằng không phẩy tám”</span></div></div>
+<details class="fold" open><summary class="h4">Hội thoại từng bước <span class="fh">— cảnh AbaBot hối thúc, mọi người cùng kiểm tra (nhấn để mở)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Tiến sĩ" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Tiến sĩ</div><p>Người ta đo một động cơ mới và được η = 1.2. Nên hiểu thế nào?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_coin.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp bíp! Máy ra nhiều hơn số đưa vào! Quá đỉnh, đi đăng ký bằng sáng chế thôi!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="Nhà nghiên cứu Ruồi giấm" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Nhà nghiên cứu Ruồi giấm</div><p>Thật không đấy? Không có máy nào cho ra nhiều hơn số đưa vào đâu. Đo lại từ đầu đi.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Kiểm tra thì thấy: đầu vào 1000 J là tính trong 1 giây, đầu ra 1200 J là tính trong 1,5 giây. Đưa đầu ra về cùng 1 giây: 1200 ÷ 1,5 = 800 J, η = 800 ÷ 1000 = 0.8.</p></div></div></div></details>
+<div class="workline">Diễn giải: &quot;η = 0.8&quot; có nghĩa là &#x27;80% năng lượng đưa vào làm việc, 20% thoát ra chủ yếu thành nhiệt&#x27;. Nếu lớn hơn 1 thì trước hết kiểm tra điều kiện đo.</div>
+<div class="quiz"><div class="q"><p>Câu hỏi kiểm tra · Thiết bị đầu vào 500 W, đầu ra 400 W thì η bằng bao nhiêu?</p><div class="opts"><button type="button" data-ok="1">0.8 (80%)</button><button type="button" data-ok="0">1.25 (125%)</button><button type="button" data-ok="0">0.2 (20%)</button></div><div class="why">η = đầu ra ÷ đầu vào = 400 ÷ 500 = 0.8. 1.25 là kết quả khi làm ngược phép chia.</div></div></div>
+</div></article><article class="card level" id="theta">
+<div class="ch"><span class="bigg">Θ <i>θ</i></span><div><h3>Theta <small>theta</small></h3><span class="cmd">Đời sống: tung đồng xu · khảo sát tỷ lệ lỗi</span></div><span class="cnum">Bước 4/4</span></div><div class="cbody">
+<p class="sayline">Cách đọc: <b>theta</b> · viết tiếng Anh <code>theta</code> · người Anh đọc “thây-tờ · tờ”</p>
+<div class="rhythm"><div class="box sit"><h4>① Tình huống</h4><p>Xác suất ra mặt sấp thật của đồng xu này là bao nhiêu? Tung 10 lần ra sấp 6 lần thì có thể nói &#x27;xác suất thật là 0.6&#x27; không?</p></div><div class="box pri"><h4>② Nguyên lý bằng lời</h4><p>Giá trị chúng ta thực sự muốn biết (xác suất thật, tỷ lệ lỗi thật) nhiều khi không thể biết chính xác. Vì vậy ta đặt tên &#x27;giá trị thật cần biết&#x27; là θ, còn giá trị ước lượng từ dữ liệu thì đội mũ <span class="hat">θ</span> (theta mũ) để phân biệt.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Θ</b><figcaption>Chữ hoa</figcaption></figure><figure><b>θ</b><figcaption>Chữ thường</figcaption></figure></div><div><h4>③ Hình dạng — Moa chỉ ra</h4><p>Chữ Θ viết hoa là vòng tròn có vạch ngang ở giữa. Vì hình này không có trong bảng chữ cái Latin nên cũng được dùng làm chữ hoa.</p><p>Chữ θ viết thường là hình elip dài theo chiều đứng với vạch ngang ở giữa. Khi đội mũ thành <span class="hat">θ</span> thì đọc là &#x27;theta mũ&#x27;.</p><p class="cf">Các cặp dễ nhầm</p><ul><li><b class="gg">0</b> chữ số 0 — không có vạch ngang ở giữa</li><li><b class="gg">∅</b> tập rỗng — gạch chéo nghiêng</li><li><b class="gg">ϑ</b> theta viết nghiêng — một dạng khác của cùng chữ</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Nghĩa theo lĩnh vực — cùng một ký hiệu, nghĩa khác nhau <span class="fh">(3 trường hợp · bấm để mở)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Người hỏi</th><th>Lĩnh vực</th><th>Nghĩa</th><th>Ví dụ</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Kỹ thuật · vật lý</td><td>góc</td><td class="ex">θ = 30°</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Thống kê</td><td>Tham số (giá trị thật cần biết), giá trị ước lượng là <span class="hat">θ</span></td><td class="ex"><span class="hat">θ</span> = 0.6</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Kinh tế</td><td>Tên gọi chung cho các hệ số chưa biết trong mô hình</td><td class="ex">θ = (α, β)</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Vì sao phải dùng ký hiệu này?</h4><ol><li>Muốn biết xác suất sấp thật thì phải tung đồng xu vô số lần.</li><li>Nếu gọi giá trị thật và giá trị ước lượng bằng cùng một tên, ta sẽ nói phỏng đoán như sự thật.</li><li>Giá trị thật ghi là θ, giá trị ước lượng từ dữ liệu ghi là <span class="hat">θ</span>. Kiểm định giả thuyết là kiểm tra bằng <span class="hat">θ</span> một khẳng định &#x27;θ bằng giá trị nào đó&#x27;, còn α ở Phần 1 là mức rủi ro dùng khi làm việc đó.</li></ol><p class="easy">Nói đơn giản, θ là &#x27;đáp án đúng&#x27;, còn <span class="hat">θ</span> là &#x27;đáp án nộp lên dựa trên dữ liệu đã thu thập&#x27;.</p></div>
+<div class="mathbox"><h4>Trợ lý, người chưa quen công thức toán, sẽ thay bạn đặt câu hỏi.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Nếu θ và <span class="hat">θ</span> khác nhau, vậy <span class="hat">θ</span> đáng tin đến mức nào?</p></div></div><p><b>Nhìn theo toán phổ thông:</b> Xác suất và thống kê — tần suất tương đối (tỷ lệ số lần xuất hiện trong các lần tung)</p><table><tr><th>Ký hiệu · thành phần</th><th>Cách đọc</th><th>Nghĩa</th></tr><tr><td class="gg">θ</td><td>Theta</td><td>xác suất sấp thật (chưa biết)</td></tr><tr><td class="gg"><span class="hat">θ</span></td><td>theta mũ</td><td>giá trị ước lượng từ dữ liệu</td></tr><tr><td class="gg">6 / 10</td><td>sáu phần mười</td><td>sấp 6 trong 10 lần</td></tr></table><p><b>Thử tính bằng số</b></p><div class="calc">10번 던져 앞면 6번 → <span class="hat">θ</span> = 6 ÷ 10 = 0.6<br>100번 던져 앞면 52번 → <span class="hat">θ</span> = 52 ÷ 100 = 0.52<br>1000번 던져 앞면 503번 → <span class="hat">θ</span> = 503 ÷ 1000 = 0.503</div><p>Các con số chỉ là ví dụ luyện tập. Số lần tung càng nhiều thì <span class="hat">θ</span> thường càng tập trung quanh giá trị thật θ. Với 10 lần tung, 0.6 vẫn có thể dao động nhiều.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>Vậy <span class="hat">θ</span> là đáp án càng đáng tin khi dữ liệu càng nhiều. Vì thế mới đội mũ để đánh dấu &#x27;vẫn là ước lượng&#x27;!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Đọc to một dòng công thức <span>— nhấn từng ký hiệu hoặc bấm ▶ để nghe</span></div><div class="rtoks"><button type="button" class="rt" data-r="세타 햇"><span class="sym"><span class="hat">θ</span></span><span class="rd">theta mũ</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">bằng</span></button><button type="button" class="rt" data-r="육"><span class="sym">6</span><span class="rd">sáu</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">÷</span><span class="rd">chia</span></button><button type="button" class="rt" data-r="십"><span class="sym">10</span><span class="rd">mười</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">bằng</span></button><button type="button" class="rt" data-r="영점육"><span class="sym">0.6</span><span class="rd">không phẩy sáu</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Đọc lần lượt</button><button type="button" class="bt rb-say" data-full="세타 햇 는 육 나누기 십 는 영점육">🔊 Nghe bằng âm thanh</button><span class="rb-full" hidden>“theta mũ bằng sáu chia mười bằng không phẩy sáu”</span></div></div>
+<details class="fold" open><summary class="h4">Hội thoại từng bước <span class="fh">— cảnh AbaBot hối thúc, mọi người cùng kiểm tra (nhấn để mở)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Tiến sĩ" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Tiến sĩ</div><p>Góc của mặt dốc cũng là θ, xác suất đồng xu cũng là θ. Nếu cả hai xuất hiện trong một tài liệu thì sao?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp bíp! Đều là theta nên dùng chung θ là được!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_arms.webp" alt="Nhà nghiên cứu Ruồi giấm" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Nhà nghiên cứu Ruồi giấm</div><p>Vậy thì không ai biết &#x27;0.6 là góc&#x27; hay &#x27;0.6 là xác suất&#x27; đâu.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="Thực tập sinh Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Thực tập sinh Moa</div><p>Đã chỉnh lại. Trong cùng một tài liệu chỉ dùng θ với một nghĩa; nghĩa khác thì dùng ký hiệu khác (ví dụ φ) hoặc chỉ số dưới để phân biệt.</p></div></div></div></details>
+<div class="workline">Diễn giải: &quot;<span class="hat">θ</span> = 0.6&quot; có nghĩa là &#x27;dựa trên dữ liệu đến nay, ước lượng là 0.6&#x27;. Không phải khẳng định giá trị thật θ bằng 0.6; cần xem số lượng dữ liệu là bao nhiêu.</div>
+<p class="tip">Ở đây mới xét một cách ước lượng bằng tỷ lệ. Mức độ tin cậy của <span class="hat">θ</span> (khoảng tin cậy) được học trong môn thống kê.</p>
+<div class="quiz"><div class="q"><p>Câu hỏi kiểm tra · Tung đồng xu 20 lần ra sấp 9 lần. Phát biểu nào đúng?</p><div class="opts"><button type="button" data-ok="0">θ = 0.45 đã chắc chắn</button><button type="button" data-ok="0"><span class="hat">θ</span> = 9</button><button type="button" data-ok="1"><span class="hat">θ</span> = 0.45, còn θ thật thì vẫn chưa biết chính xác</button></div><div class="why"><span class="hat">θ</span> = 9 ÷ 20 = 0.45. Đó chỉ là giá trị ước lượng; θ thật vẫn chưa biết.</div></div></div>
+</div></article><section class="ai-sec" id="ai"><div class="ai"><h3>🔍 Góc phán đoán AI — câu trả lời này có tin được không?</h3><p class="aiq">Câu hỏi: &quot;Kiểm tra 10 sản phẩm của một công đoạn mới thì 1 cái lỗi. Tỷ lệ lỗi của công đoạn này là bao nhiêu?&quot;</p><p class="aia">Trả lời của AI: &quot;Tỷ lệ lỗi θ của công đoạn này chính xác là 10%.&quot;</p><div class="talk"><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp bíp! 1 trên 10 là 10%. Tính đúng hoàn toàn!</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Tiến sĩ" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Tiến sĩ</div><p>Phép tính đúng. Nhưng &#x27;chính xác&#x27; có đúng không? Mới chỉ xem 10 cái thôi mà.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="Thực tập sinh Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Thực tập sinh Sia</div><p>10% là <span class="hat">θ</span> (giá trị ước lượng). Vì chỉ xem 10 cái nên θ thật có thể là 1% mà cũng có thể là 20%. Phải nói là &#x27;<span class="hat">θ</span> = 0.1, theo 10 sản phẩm kiểm tra&#x27;.</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="Nhà nghiên cứu Ruồi giấm" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Nhà nghiên cứu Ruồi giấm</div><p>Tính đúng mà lời nói sai thì kết luận cũng sai. Trước hết xem đây là θ hay <span class="hat">θ</span>.</p></div></div></div><p><b>Ba câu hỏi cần kiểm tra</b></p><ol><li>Con số này là giá trị thật (θ) hay giá trị ước lượng từ dữ liệu (<span class="hat">θ</span>)?</li><li>Dữ liệu có bao nhiêu cái? (10 cái là ít)</li><li>Có đi kèm những từ như &#x27;chính xác&#x27;, &#x27;chắc chắn&#x27; không?</li></ol></div></section><section class="exam" id="exam" data-pass="4"><div class="eh"><img src="../assets/chars/192/robo_calc.webp" alt="AbaBot" class="exam-who"><div><h3>Kiểm tra nhanh Phần 2 của AbaBot</h3><p>Bíp bíp! Năm câu. Lần này tôi cũng sẽ chấm chậm rãi.</p></div></div>
+<div class="q" data-a="1"><p>1. Đọc đúng thứ tự &#x27;ε ζ η θ&#x27; là gì?</p><div class="opts"><label><input type="radio" name="q0" value="0">i · dê · en · o</label><label><input type="radio" name="q0" value="1">epsilon · zeta · eta · theta</label><label><input type="radio" name="q0" value="2">epsilon · xi · eta · theta</label></div><div class="ex">Từ chữ thứ năm đến thứ tám là epsilon, zeta, eta, theta. ζ và ξ (xi) được phân biệt bằng số lần gấp khúc.</div></div><div class="q" data-a="0"><p>2. Với y = 20 + 3x, khi x = 5 và y thực tế = 38 thì ε bằng bao nhiêu?</p><div class="opts"><label><input type="radio" name="q1" value="0">3</label><label><input type="radio" name="q1" value="1">−3</label><label><input type="radio" name="q1" value="2">35</label></div><div class="ex">Dự đoán = 20 + 3 × 5 = 35, ε = 38 − 35 = 3.</div></div><div class="q" data-a="0"><p>3. Thiết bị có đầu vào 2000 W, đầu ra 1500 W thì η bằng bao nhiêu?</p><div class="opts"><label><input type="radio" name="q2" value="0">0.75</label><label><input type="radio" name="q2" value="1">1.33</label><label><input type="radio" name="q2" value="2">0.25</label></div><div class="ex">η = 1500 ÷ 2000 = 0.75. 1.33 là kết quả khi làm ngược phép chia.</div></div><div class="q" data-a="2"><p>4. Trong dao động của ô tô, nếu ζ lớn hơn 1 rất nhiều thì sao?</p><div class="opts"><label><input type="radio" name="q3" value="0">Dao động lớn nhiều lần</label><label><input type="radio" name="q3" value="1">Không liên quan đến dao động</label><label><input type="radio" name="q3" value="2">Không dao động nhưng quay về vị trí cũ chậm rãi</label></div><div class="ex">Nếu ζ nhỏ hơn 1 thì dao động; nếu lớn hơn 1 nhiều thì không dao động mà quay về chậm.</div></div><div class="q" data-a="1"><p>5. Tung đồng xu 50 lần ra sấp 30 lần. Cách viết đúng là gì?</p><div class="opts"><label><input type="radio" name="q4" value="0">θ = 0.6 (chắc chắn)</label><label><input type="radio" name="q4" value="1"><span class="hat">θ</span> = 0.6</label><label><input type="radio" name="q4" value="2"><span class="hat">θ</span> = 30</label></div><div class="ex"><span class="hat">θ</span> = 30 ÷ 50 = 0.6. Đây là giá trị ước lượng từ dữ liệu nên đội mũ (^).</div></div><div class="btns"><button type="button" class="bt primary ex-grade">Chấm điểm</button><button type="button" class="bt ex-reset">Làm lại</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp bíp! Đạt. Hôm nay tôi cũng làm nhanh hơn một chút. Kỷ lục mới!</p></div></div></div><div class="verdict v-fail" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_sigh.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp bíp… không sao. ε và <span class="hat">θ</span> lúc đầu ai cũng nhầm. Xem lời giải rồi làm lại nhé!</p></div></div></div>
+<p class="tip">Điểm chỉ hiển thị trên màn hình này và không được lưu lại. Bạn có thể làm lại bao nhiêu lần cũng được.</p></section></div></main><section id="outro"><div class="wrap"><h2>Tổng kết — những điều đã học hôm nay</h2><div class="talk"><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="Thực tập sinh Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Thực tập sinh Moa</div><p>ζ là zeta một lần gấp khúc! Nhờ phần chuyện ngoài lề, hôm nay tôi không nhầm lần nào.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="Thực tập sinh Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Thực tập sinh Sia</div><p>Tóm tắt: ε là phần chưa giải thích được; η là hiệu suất (0–1); θ là giá trị thật và <span class="hat">θ</span> là giá trị ước lượng.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_proud.webp" alt="Trợ lý Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Trợ lý Haru</div><p>η lớn hơn 1 không phải &#x27;tuyệt vời&#x27; mà là &#x27;kiểm tra phép đo&#x27;. Có lẽ đây là điều tôi sẽ nhớ lâu nhất hôm nay.</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_magic.webp" alt="Tiến sĩ" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Tiến sĩ</div><p>Hai câu cần nhớ hôm nay: &#x27;giá trị không khớp hoàn toàn cũng có tên gọi&#x27;, và &#x27;giá trị ước lượng thì đội mũ&#x27;.</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bíp… Phần 3 tiếp theo là ι κ λ μ. Tôi sẽ cho thấy một chữ λ tách thành ba nghĩa!</p></div></div></div><div class="workline"><a href="part01.html">← Phần 1</a> · Tiếp: <a href="part03.html">Phần 3 · ι κ λ μ</a> — ví dụ một chữ λ tách thành nhiều nghĩa</div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các ký hiệu, thuật ngữ và phương pháp xuất hiện trên trang này. Bạn có thể tìm kiếm, bấm vào từng mục để xem quan hệ với các mục lân cận, và dùng "Xem phần giải thích" để quay lại nội dung chính.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức về dưới dạng tệp kèm nguồn. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "parts/part02.html", "nodes": [{"id": "lab:symbol/epsilon", "type": "Concept", "label": {"ko": "ε 엡실론", "en": "Epsilon", "vi": "epsilon"}, "page": "parts/part02.html", "anchor": "#epsilon", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 다섯째 글자. 통계의 오차항, 재료의 수직 변형률, 경제의 탄력성 등으로 쓴다.", "vi": "Chữ cái Hy Lạp thứ năm. Dùng cho sai số trong thống kê, biến dạng pháp tuyến trong vật liệu, độ co giãn trong kinh tế."}}, {"id": "lab:symbol/zeta", "type": "Concept", "label": {"ko": "ζ 제타", "en": "Zeta", "vi": "zeta"}, "page": "parts/part02.html", "anchor": "#zeta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 여섯째 글자. 공학의 감쇠비, 수학의 제타 함수로 쓴다.", "vi": "Chữ cái Hy Lạp thứ sáu. Dùng cho hệ số tắt dần trong kỹ thuật và hàm zeta trong toán học."}}, {"id": "lab:symbol/eta", "type": "Concept", "label": {"ko": "η 에타", "en": "Eta", "vi": "eta"}, "page": "parts/part02.html", "anchor": "#eta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 일곱째 글자. 효율, 점성, 통계의 에타제곱 등으로 쓴다.", "vi": "Chữ cái Hy Lạp thứ bảy. Dùng cho hiệu suất, độ nhớt, eta bình phương trong thống kê."}}, {"id": "lab:symbol/theta", "type": "Concept", "label": {"ko": "θ 세타", "en": "Theta", "vi": "θ theta"}, "page": "parts/part02.html", "anchor": "#theta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 여덟째 글자. 각도, 통계의 모수(참값)로 쓰고 추정값은 θ̂로 쓴다.", "vi": "Chữ cái Hy Lạp thứ tám. Dùng cho góc, tham số (giá trị thật) trong thống kê; giá trị ước lượng ghi là θ̂."}}, {"id": "lab:term/error-term", "type": "Term", "label": {"ko": "오차항", "en": "Error term", "vi": "sai số"}, "page": "parts/part02.html", "anchor": "#epsilon", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "직선 예측으로 설명하지 못한 나머지. 실제 − 예측.", "vi": "Phần không giải thích được bằng đường thẳng dự đoán. Thực tế − dự đoán."}}, {"id": "lab:term/damping-ratio", "type": "Term", "label": {"ko": "감쇠비", "en": "Damping ratio", "vi": "Hệ số tắt dần"}, "page": "parts/part02.html", "anchor": "#zeta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "흔들림이 잦아드는 정도. 1보다 작으면 출렁이고, 1보다 크면 천천히 돌아온다.", "vi": "Mức độ dao động lắng xuống. Nhỏ hơn 1 thì dao động; lớn hơn 1 thì quay về chậm."}}, {"id": "lab:term/efficiency", "type": "Term", "label": {"ko": "효율", "en": "Efficiency", "vi": "Hiệu suất"}, "page": "parts/part02.html", "anchor": "#eta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "출력 ÷ 입력. 0과 1 사이이며 1을 넘으면 측정을 의심한다.", "vi": "Đầu ra ÷ đầu vào. Nằm giữa 0 và 1; nếu vượt 1 thì nghi ngờ phép đo."}}, {"id": "lab:term/parameter-estimate", "type": "Term", "label": {"ko": "모수와 추정값", "en": "Parameter and estimate", "vi": "Tham số và giá trị ước lượng"}, "page": "parts/part02.html", "anchor": "#theta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "알고 싶은 참값 θ와 자료로 짐작한 값 θ̂를 구별한다.", "vi": "Phân biệt giá trị thật θ cần biết với giá trị ước lượng θ̂ dựa trên dữ liệu."}}, {"id": "lab:method/estimate-not-truth", "type": "Method", "label": {"ko": "짐작한 값을 참값처럼 말하지 않기", "en": "Don't state an estimate as the truth", "vi": "Không nói giá trị ước lượng như giá trị thật"}, "page": "parts/part02.html", "anchor": "#ai", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "AI나 보고서의 숫자가 θ인지 θ̂인지, 자료가 몇 개였는지 확인한다.", "vi": "Kiểm tra số trong AI hay báo cáo là θ hay θ̂, và dữ liệu có bao nhiêu cái."}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation", "vi": "Ký hiệu toán học"}, "page": "parts/part02.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:term/error-term", "p": "lab:broader", "o": "lab:symbol/epsilon", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/damping-ratio", "p": "lab:broader", "o": "lab:symbol/zeta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/efficiency", "p": "lab:broader", "o": "lab:symbol/eta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/parameter-estimate", "p": "lab:broader", "o": "lab:symbol/theta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/estimate-not-truth", "p": "lab:relatedTo", "o": "lab:term/parameter-estimate", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:symbol/epsilon", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#epsilon", "confidence": "medium"}, {"s": "lab:symbol/zeta", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#zeta", "confidence": "medium"}, {"s": "lab:symbol/eta", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#eta", "confidence": "medium"}, {"s": "lab:symbol/theta", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#theta", "confidence": "medium"}, {"s": "lab:method/estimate-not-truth", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#ai", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Phần 2 · ε ζ η θ — epsilon·zeta·eta·theta", "number": "02", "series": "Lớp đặc biệt về chữ cái Hy Lạp của AbaBot", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:symbol/epsilon", "lab:symbol/zeta", "lab:symbol/eta", "lab:symbol/theta", "lab:term/error-term"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Phần 2 · ε ζ η θ — epsilon·zeta·eta·theta. Bài giảng đặc biệt về chữ Hy Lạp của AbaBot.", "title_ko": "2부 · ε ζ η θ — 엡실론·제타·에타·세타", "series_ko": "주판봇의 그리스 문자 특강", "suggestedCitation_ko": "안상선 (2026). 2부 · ε ζ η θ — 엡실론·제타·에타·세타. 주판봇의 그리스 문자 특강.", "language": ["vi"], "translationOf": "part02.html"}</script>
+<footer>
+  <div class="wrap">
+    <p>Biên soạn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · Giám đốc điều hành M-Robo</p>
+    <p>Điểm xuất phát là infographic "Greek Letters in STEM" của @eeanimation; phần giải thích, ví dụ và bài tập được làm mới. Nghĩa trong hình là quy ước của từng lĩnh vực; cùng một ký hiệu có thể khác nhau tùy tài liệu.</p>
+    <p>Tên, thiết lập và hình nhân vật © Ahn Sangsun. Chi phí quảng cáo, doanh thu và số liệu linh kiện là giá trị ví dụ dùng để luyện tập. Lời thoại của AbaBot là dàn dựng nhân vật, không phải khuyến nghị đầu tư hay kinh doanh.</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"Câu trong bài: "+d+"câu đã làm · số câu đúng: "+r+"câu";
+      });
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="Trình duyệt này không hỗ trợ đọc to văn bản";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'phần sau có đề cập chi tiết</a>':' ('+p+'sẽ được trình bày ở phần sau)';
+      var lat=d.latin?' · chữ hoa giống chữ Latinh '+d.latin+'có hình giống nhau':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · Latinh <code>'+d.en+'</code> · cách đọc tiếng Anh “'+d.say+'”<br>Nghĩa chính: '+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"câu trong bài "+ok+"câu đúng"+(blank?" (chưa làm "+blank+"câu)":"")+(ok>=need?" — Đạt!":" — Hãy xem lời giải và thử lại");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="../kg/kgx.vi.js"></script>
+</body>
+</html>

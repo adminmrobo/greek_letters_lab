@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "part01.html", "en": "part01.en.html", "zh": "part01.zh.html", "ja": "part01.ja.html", "uz": "part01.uz.html", "ru": "part01.ru.html", "vi": "part01.vi.html"}, "cur": "zh", "auto": true, "key": "greek_letters_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 1 部 · α β γ δ ——阿尔法、贝塔、伽马、德尔塔 | 算盘宝的希腊字母特辑</title>
+<meta name="description" content="为第一次接触希腊字母 α β γ δ 的读者准备的特辑。包括读法、大小写形状、工程/统计/经济中的含义、小数字示例，以及公式朗读练习。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="第 1 部 · α β γ δ ——阿尔法、贝塔、伽马、德尔塔 | 算盘宝的希腊字母特辑">
+<meta property="og:description" content="为第一次接触希腊字母 α β γ δ 的读者准备的特辑。包括读法、大小写形状、工程/统计/经济中的含义、小数字示例，以及公式朗读练习。">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/parts/part01.zh.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.review30{background:#fff;margin:14px 0;border-left:4px solid var(--gfp)}
+.review30 h4{margin:0 0 6px;color:var(--gfp);font-size:15px}
+.bridge{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f4f0ff;border:1px dashed #b9a6e8;font-size:16px}
+details.fold{margin:18px 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:block;margin:0 0 6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s;color:var(--muted)}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}
+.lk-row{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 14px}
+.lk{margin:0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;text-align:center;padding:6px 4px}
+.lk b{display:block;font:400 40px/1.2 "Noto Serif","Times New Roman",serif}
+.lk figcaption{font-size:12px;line-height:1.4;color:var(--muted)}
+.lk figcaption strong{color:var(--text)}
+@media (max-width:860px){.lk-row{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.lk-row{grid-template-columns:repeat(3,1fr)}}
+/* 실전 연습장 */
+.g-env{color:#0c7a3c}.g-dec{color:#1b5fc4}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pscene .sit{margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}
+.grp{border-radius:12px;padding:12px 14px}
+.grp h5{margin:0 0 8px;font-size:14px}
+.grp.env{background:#eaf7ef;border:1px solid #9fd1b1}.grp.env h5{color:#0c7a3c}
+.grp.dec{background:#eaf1fc;border:1px solid #a9c3ec}.grp.dec h5{color:#1b5fc4}
+.grp label{display:block;font-size:15px;margin:6px 0}
+.grp input[type=range]{width:100%;display:block;margin-top:4px}
+.grp select{display:block;margin-top:4px;font:inherit;padding:4px 6px;border-radius:6px}
+.grp label.chk{display:flex;gap:8px;align-items:center}
+.pscene .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pscene .kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.pscene .kpi b{display:block;font-size:20px}
+.pscene .kpi span{font-size:12px;color:var(--muted)}
+.pscene .kpi.good{border-color:#5fb882;background:#eaf7ef}.pscene .kpi.mid{border-color:#e4c46a;background:#fdf7e6}.pscene .kpi.bad{border-color:#e3a3a3;background:#fdeeee}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{margin:0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px}
+.gr svg{width:100%;height:auto;display:block}
+.gr .ax{stroke:#8a95a0;stroke-width:1}.gr .al{font-size:11px;fill:#5b6670}
+.gr .fit{stroke:#1b5fc4;stroke-width:2.5}.gr .ref{stroke:#8a95a0;stroke-width:1.5;stroke-dasharray:5 4}.gr .ref2{stroke:#0c7a3c;stroke-width:2;stroke-dasharray:6 4}
+.gr .dot{fill:#1b5fc4}.gr .hol{fill:#d9534f}.gr .off{opacity:.25}
+.gr .pos{fill:#7fb2ef}.gr .neg{fill:#f0a5a5}.gr .band{fill:#dfeafb}.gr .mu{stroke:#d9534f;stroke-width:2}
+.gcap{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.missions{list-style:none;padding:0;margin:12px 0}
+.missions li{border:1px dashed #c9d4e4;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.missions li small{display:block;color:var(--muted);font-size:13px}
+.missions li.pass{border-style:solid;border-color:#5fb882;background:#eaf7ef}
+.missions .st{font-weight:700;color:#0c7a3c}
+.back{font-size:14px}
+.wrapup{margin:40px 0 20px;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.wrapup h3{margin:0 0 8px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}.pscene .kpis{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}
+section.pscene{padding:0;border:0}
+.pscene[hidden]{display:none}
+section.wrapup{padding:16px 18px}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="第 1 部 · α β γ δ ——阿尔法、贝塔、伽马、德尔塔 | 算盘宝的希腊字母特辑">
+<meta name="dc.title" content="第 1 部 · α β γ δ ——阿尔法、贝塔、伽马、德尔塔 | 算盘宝的希腊字母特辑">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="算盘宝的希腊字母特训">
+
+<link rel="alternate" hreflang="ko" href="part01.html"><link rel="alternate" hreflang="en" href="part01.en.html"><link rel="alternate" hreflang="zh-CN" href="part01.zh.html"><link rel="alternate" hreflang="ja" href="part01.ja.html"><link rel="alternate" hreflang="uz" href="part01.uz.html"><link rel="alternate" hreflang="ru" href="part01.ru.html"><link rel="alternate" hreflang="vi" href="part01.vi.html"><link rel="alternate" hreflang="x-default" href="part01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="目录"><div class="wrap"><a class="brand" href="../index.html">算盘宝的<b>希腊字母</b> <span>特训</span></a><div class="links"><a href="../index.html">目录</a><a href="../parts/part00.html">第 0 部</a><a href="../parts/part01.html" class="on">第 1 部</a><a href="../parts/part02.html">第 2 部</a><a href="../parts/part03.html">第 3 部</a><a href="../parts/part04.html">第 4 部</a><a href="../parts/part05.html">第 5 部</a><a href="../parts/part06.html">第 6 部</a><a href="../parts/part07.html">第 7 部</a><a href="../practice/index.html">练习场</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover has-art gimg"><img class="art" src="../assets/img/cover_part01.webp" alt="桌上四块大石板前，哈露拿着倾斜的方块，西娅拿着直线图卡片，缪拿着分光棱镜，算盘宝正在敲第一块石板的像素画。" width="1600" height="900" fetchpriority="high"><div class="ov" aria-hidden="true"><i style="left:32.4%;top:78.0%;--fs:9">α</i><i style="left:49.2%;top:78.0%;--fs:9">β</i><i style="left:66.6%;top:78.0%;--fs:9">γ</i><i style="left:84.0%;top:78.0%;--fs:9">δ</i></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · 算盘宝的希腊字母特训</div><h1>第 1 部 · α β γ δ<small>阿尔法、贝塔、伽马、德尔塔——大写和小写一起看</small></h1><p class="lead">我们将学习希腊字母的前四个。每个字母依次看：① 读法 ② 大小写形状 ③ 各领域的含义 ④ 朗读一行公式。不懂公式也没关系，我们先从数字示例开始。</p><div class="btns"><a class="bt primary" href="#alpha">▶ 从第 1 步开始</a><a class="bt" href="../index.html">回到目录</a><a class="bt" href="#exam">✎ 小测验</a></div></div><div class="log" aria-label="研究室对话"><div class="lab">[LOG] 特训教室 · 下午2点</div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔哔！第 1 部开始。今天只学 α β γ δ 这四个字母，很快就结束！</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_smile.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>统计课上见过 α 和 β，但读法我都没把握。</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_think.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>我总是把 γ 和英文 y 搞混。请先讲讲形状。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_smile.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>我想知道工学领域的含义。我会一个个问的。</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_front.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>我在后面听，如果算盘宝讲得太快，我会举手。</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>给初次来的你——用三句话概括本页</h2>
+<div class="first3"><div class="box"><h3>学什么</h3><p>学习希腊字母前四个 α β γ δ 的名字、形状和常见含义。</p></div><div class="box"><h3>为什么重要</h3><p>统计表里的 α、回归式里的 β、变化量 Δ，每天都会出现在报告、论文和 AI 结果画面里。看不懂就只能跳过那一行。</p></div><div class="box"><h3>在工作中</h3><p>“α = 0.05 时显著”“β = 3”“Δ销售额 = 30”之类的句子，你就能直接说出它们的意思。</p></div></div>
+<p>不懂公式或代码也没关系。每个字母都按<b>情境 → 用语言讲解的原理 → 字形 → 含义 → 小数字示例</b>的顺序进行。卡住时可以停下来。第一次看符号时，大家都会盯很久。</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">30 秒复习——第 0 部约定的读法规则</h3><div class="tblwrap"><table class="mini"><tr><td><b>中文名</b></td><td>本特辑的基本名字。例如 α 读作“阿尔法”。</td></tr><tr><td><b>英文名</b></td><td>教材、论文和代码中写的名字。例如 alpha。</td></tr><tr><td><b>大写·小写</b></td><td>同一个字母，含义也可能不同。例如 Δ（变化量）与 δ（极小的变化）。</td></tr><tr><td><b>含义因领域而异</b></td><td>即使是同一个符号，在工学和统计中的含义也不同。先看文献开头的符号说明。</td></tr></table></div><p style="margin:8px 0 0;font-size:15px">如果还没学第 0 部，可以先看 <a href="part00.html">第 0 部导览</a> 的 24 个字母完整表格。</p></div>
+<details><summary>本页出现的英文名词解释</summary><div class="in"><dl class="abbr"><dt>alpha · beta · gamma · delta</dt><dd>阿尔法、贝塔、伽马、德尔塔的英文名字</dd><dt>significance level</dt><dd>显著性水平。把“其实没效果却误判为有效果”的风险控制在多少以内的值</dd><dt>regression coefficient</dt><dd>回归系数。x 增加 1 时，y 平均变化多少</dd><dt>shear strain</dt><dd>剪切应变。物体被水平推动后倾斜的程度</dd><dt>Lorentz factor</dt><dd>洛伦兹因子。物体高速运动时，时间与长度变化的比例</dd></dl></div></details></div></section><section id="cast"><div class="wrap"><h2>登场人物</h2><p class="sub">一位讲师、三位学员、两位旁观者。</p><div class="cast"><div class="c"><img src="../assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>算盘宝</b><span>今天的讲师。讲解快速而自信，但有时会太急。</span></div></div><div class="c"><img src="../assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>助手 Haru</b><span>询问工程、物理含义的角色。公式框中的问题也由 Haru 提出。</span></div></div><div class="c"><img src="../assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>实习生西娅</b><span>询问统计、经济含义的角色。整理得很好。</span></div></div><div class="c"><img src="../assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>实习生茉雅</b><span>指出容易混淆字形的角色。擅长找出与英文字母相似的字母。</span></div></div><div class="c"><img src="../assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>博士</b><span>在后面旁听的观察员。讲解太快时会叫停，并抛出确认结果的问题。</span></div></div><div class="c"><img src="../assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>果蝇研究员</b><span>质疑担当。口头禅是“那真的吗？”</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>全局图——现在位于哪里</h2><p class="mapline">前面：<b>第 0 部</b> → 现在：<b>第 1 部 · α β γ δ</b> → 下一部：<b>第 2 部 · ε ζ η θ</b></p><ol class="route-list"><li class="rp"><a href="part00.html">第0部 · 导学</a><small>为什么用一个字母表示，24字母全表</small></li><li class="rp on"><a href="part01.html">第1部 · α β γ δ</a><small>大小写两种形式都会用到的情况</small></li><li class="rp"><a href="part02.html">第2部 · ε ζ η θ</a><small>误差项、效率、参数</small></li><li class="rp"><a href="part03.html">第3部 · ι κ λ μ</a><small>同一个 λ 分化为多种含义的例子</small></li><li class="rp"><a href="part04.html">第4部 · ν ξ ο π</a><small>与英文字母相似而容易混淆的字母</small></li><li class="rp"><a href="part05.html">第5部 · ρ σ τ υ</a><small>σ 与 Σ，标准差与求和符号</small></li><li class="rp"><a href="part06.html">第6部 · φ χ ψ ω</a><small>χ² 分布，ω 与 Ω</small></li><li class="rp"><a href="part07.html">第7部 · 结业特训</a><small>出声读出 σ² = Σ(x − μ)² / N，并进行结业测验</small></li><li class="rp"><a href="../practice/index.html">最后一章 · 实战练习室</a><small>用学过的符号亲手操作数字的四个场景</small></li></ol></div></section><main id="parts"><div class="wrap"><article class="card level" id="alpha">
+<div class="ch"><span class="bigg">Α <i>α</i></span><div><h3>阿尔法 <small>alpha</small></h3><span class="cmd">日常：统计结果表</span></div><span class="cnum">步骤1/4</span></div><div class="cbody">
+<p class="sayline">读法：<b>阿尔法</b> · 英文 <code>alpha</code> · 英语发音 “阿尔法”</p>
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>统计结果表上写着“显著性水平 α = 0.05”。这个 α 是什么？0.05 又是什么意思？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>下结论时，需要提前确定“出错的风险”。记录这个风险大小的地方就写 α。所以 α 是表示“要多谨慎”的数字。</p></div></div>
+<div class="box review30"><h4>⏱ 30 秒复习——假设与检验</h4><div class="tblwrap"><table class="mini"><tr><td><b>假设</b></td><td>还没验证的主张。例如：“新广告会提高销售额。”</td></tr><tr><td><b>检验</b></td><td>用数据验证这个主张的过程。先假定“没有效果”再开始。</td></tr><tr><td><b>判断</b></td><td>如果数据与“没有效果”的假定明显不符，就说“有效果”。</td></tr><tr><td><b>α 的位置</b></td><td>提前规定：“其实没效果却误说有效果”的风险最多接受到多少，这个数值就是 α。</td></tr></table></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Α</b><figcaption>大写</figcaption></figure><figure><b>α</b><figcaption>小写</figcaption></figure></div><div><h4>③ 形状——缪来指出</h4><p>大写 Α 和英文 A 长得一模一样，所以基本不用作符号。</p><p>小写 α 像英文 a，但右下角的尾巴像鱼尾一样微微伸出。</p><p class="cf">容易混淆的一对</p><ul><li><b class="gg">a</b> 英文小写 a——没有尾巴</li><li><b class="gg">∝</b> 比例符号——右边敞开，更扁平</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 各领域的含义 —— 同一符号，不同含义 <span class="fh">（3种 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>提问者</th><th>领域</th><th>含义</th><th>例</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>工学·物理</td><td>角度，热扩散率（热量在材料中扩散的速度）</td><td class="ex">坡角 α = 30°</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>统计</td><td>显著性水平（出错结论的上限），回归式的截距</td><td class="ex">α = 0.05</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>经济</td><td>生产函数中资本的贡献份额</td><td class="ex">Y = K<sup>α</sup>L<sup>1−α</sup>, α = 0.3</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>想说“有效果”，但数据里总会掺杂偶然因素。</li><li>如果不定好风险的大小，每个人的结论就会不同。</li><li>用一个数字预先约定风险的上限，并把这个数字叫作 α。</li></ol><p class="easy">简单来说，α 就是“这种程度的失误我可以接受”的约定。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>真的只用 α = 0.05 这一个数字就能表示“风险”吗？0.05 看起来太小了。</p></div></div><p><b>用学校数学来看：</b>概率（初中概率，高中概率与统计）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">α</td><td>阿尔法</td><td>接受的实际错误风险大小</td></tr><tr><td class="gg">0.05</td><td>零点零五</td><td>100 次中 5 次，即 5%</td></tr></table><p><b>用数字试一试</b></p><div class="calc">α = 0.05 → 0.05 × 100 = 5（次）<br>α = 0.01 → 0.01 × 100 = 1（次）</div><p>如果在真正没有效果的情况下检验 100 次，α = 0.05 时，大约 5 次会因为偶然而误判为“有效果”。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>啊，0.05 的意思是：“100 次里即使被偶然骗到 5 次，也接受”的约定！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="알파"><span class="sym">α</span><span class="rd">阿尔法</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="영점영오"><span class="sym">0.05</span><span class="rd">零点零五</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="알파 는 영점영오">🔊 语音播放</button><span class="rb-full" hidden>“阿尔法 等于 零点零五”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>算盘宝，α = 0.05 是不是说“结论有 95% 正确”的意思？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔哔！没错。就是 95% 正确！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>真的吗？α 是“没有效果时却说有效果的风险”，而不是结论整体正确的概率，两者不一样。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>确认过了。α 是“没有效果时误判的风险上限”，并不是“结论有 95% 正确”。</p></div></div></div></details>
+<div class="workline">解读：“在 α = 0.05 下显著”的意思是：“如果没有效果，出现这样结果的概率小于 5%”。并不是说 100% 确定。</div>
+<p class="tip">这里只是简单地讲了一下。准确的含义会在第 2 部（θ）和统计课的“假设检验”中再详细讲。</p>
+<div class="quiz"><div class="q"><p>随堂测验 · 对于“显著性水平 α = 0.01”，正确的读法和解释是？</p><div class="opts"><button type="button" data-ok="0">艾普西隆是零点零一——结论有 99% 正确</button><button type="button" data-ok="1">阿尔法是零点零一——没有效果却误判的风险接受到 1%</button><button type="button" data-ok="0">阿尔法是零点一——接受到 10% 的风险</button></div><div class="why">α 读作“阿尔法”，0.01 是 100 次中的 1 次。“结论有 99% 正确”是常见的误解。</div></div></div>
+</div></article><article class="card level" id="beta">
+<div class="ch"><span class="bigg">Β <i>β</i></span><div><h3>贝塔 <small>beta</small></h3><span class="cmd">日常：广告费与销售额</span></div><span class="cnum">第 2/4 步</span></div><div class="cbody">
+<p class="sayline">读法：<b>贝塔</b> · 英文 <code>beta</code> · 英语发音 “贝塔（美）· 毕特（英）”</p>
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>分析广告费和销售额数据后得到“β = 3”。增加广告费后，销售额会变化多少？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>如果用一条直线概括两个数字的关系，最想知道的是“一个增加 1 时，另一个会增加多少”。记录这个斜率的地方就写 β。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Β</b><figcaption>大写</figcaption></figure><figure><b>β</b><figcaption>小写</figcaption></figure></div><div><h4>③ 形状——缪来指出</h4><p>大写 Β 和英文 B 长得一模一样，所以基本不用作符号。</p><p>小写 β 像把 B 竖向拉长，左边竖线一直延伸到行下方。</p><p class="cf">容易混淆的一对</p><ul><li><b class="gg">B</b> 英文大写 B——不会延伸到行下方</li><li><b class="gg">ß</b> 德语 ß——向下延伸较少</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 各领域的含义 —— 同一符号，不同含义 <span class="fh">（3种 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>提问者</th><th>领域</th><th>含义</th><th>例</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>工学·电子</td><td>晶体管的电流增益（把小电流放大多少倍），相位常数</td><td class="ex">β = 100 就是 100 倍</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>统计</td><td>回归系数（斜率），第 2 类错误的概率</td><td class="ex">y = α + βx</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>经济</td><td>回归式的系数，折现未来价值的折现因子</td><td class="ex">β = 0.95</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>广告费与销售额的数据有几十行，想一眼看出关系。</li><li>直接展示表格，无法回答“那么广告费增加 1，会怎样？”</li><li>用直线 y = α + βx 概括数据，并用斜率 β 这个数字说明关系。</li></ol><p class="easy">简单来说，β 就是“再多投入 1，会多出多少”。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>y = α + βx……字太多了。该怎么单独看 β？</p></div></div><p><b>用学校数学来看：</b>一次函数 y = ax + b（β 对应斜率 a，α 对应 y 截距 b 的位置）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">y</td><td>伊格雷克（y）</td><td>结果（销售额，百万元）</td></tr><tr><td class="gg">x</td><td>艾克斯（x）</td><td>投入的量（广告费，百万元）</td></tr><tr><td class="gg">α</td><td>阿尔法</td><td>x 为 0 时的 y（截距）</td></tr><tr><td class="gg">β</td><td>贝塔</td><td>x 增加 1 时 y 增加的量（斜率）</td></tr></table><p><b>用数字试一试</b></p><div class="calc">设 α = 20，β = 3<br>x = 10 → y = 20 + 3 × 10 = 50<br>x = 11 → y = 20 + 3 × 11 = 53<br>53 − 50 = 3 = β</div><p>数字只是练习用的示例值。x 增加 1 时，y 恰好增加了 β。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>这和初中一次函数的斜率一样吧！只是名字换成了 β。</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="와이"><span class="sym">y</span><span class="rd">瓦伊</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="알파"><span class="sym">α</span><span class="rd">阿尔法</span></button><button type="button" class="rt" data-r="더하기"><span class="sym">+</span><span class="rd">加</span></button><button type="button" class="rt" data-r="베타"><span class="sym">β</span><span class="rd">贝塔</span></button><button type="button" class="rt" data-r="엑스"><span class="sym">x</span><span class="rd">伊克斯</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="와이 는 알파 더하기 베타 엑스">🔊 语音播放</button><span class="rb-full" hidden>“瓦伊 是 阿尔法 加 贝塔 伊克斯”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>β = 3 的话，广告费增加 100，销售额就会增加 300，这样说可以吗？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！3 乘以 100 等于 300，必然是 300 啊！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>数据里有广告费 100 的情况吗？把直线延伸到数据范围之外很危险哦。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>确认了一下，数据中的广告费在 5~15 之间。只在这个范围内说 β = 3 才比较安全。</p></div></div></div></details>
+<div class="workline">解释：“β = 3” 意味着“在这组数据范围内，广告费每增加一百万，销售额平均增加三百万”。要断定是原因，还需要另外确认。</div>
+<p class="tip">这里只把它当作一条直线来简单看待。β 怎么求出来，会在统计课的“回归分析”中讲。</p>
+<div class="quiz"><div class="q"><p>确认小测验 · 在 y = α + βx 中，若 α = 5，β = 2，x = 4，则 y 是多少？</p><div class="opts"><button type="button" data-ok="0">11</button><button type="button" data-ok="0">28</button><button type="button" data-ok="1">13</button></div><div class="why">y = 5 + 2 × 4 = 5 + 8 = 13。要先做乘法。</div></div></div>
+</div></article><article class="card level" id="gamma">
+<div class="ch"><span class="bigg">Γ <i>γ</i></span><div><h3>伽马 <small>gamma</small></h3><span class="cmd">日常：零件检验报告</span></div><span class="cnum">第 3/4 步</span></div><div class="cbody">
+<p class="sayline">读法：<b>伽马</b> · 英文 <code>gamma</code> · 英语发音 “盖玛”</p>
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>工厂检验报告上写着“剪切应变 γ = 0.02”。零件到底扭曲了多少呢？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>物体被横向推动就会倾斜。倾斜了多少，用“移动距离 ÷ 高度”这个比值来衡量，记录这个比值的地方就写 γ。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Γ</b><figcaption>大写</figcaption></figure><figure><b>γ</b><figcaption>小写</figcaption></figure></div><div><h4>③ 形状——缪来指出</h4><p>大写 Γ 是把韩文字母 'ㄱ' 左右翻转后的形状。因为英文字母里没有这个形状，所以常被当作符号使用。</p><p>小写 γ 看起来像英文 y，但下端是圆环状，或者 V 下面带有尾巴。</p><p class="cf">容易混淆的一对</p><ul><li><b class="gg">y</b> 英文小写 y —— 左边的笔画直直往下</li><li><b class="gg">r</b> 英文小写 r —— 手写时容易混淆</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 各领域的含义 —— 同一符号，不同含义 <span class="fh">（3 类 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>提问者</th><th>领域</th><th>含义</th><th>例</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>工程·材料</td><td>剪切应变（横向推动后倾斜的程度）</td><td class="ex">γ = 0.02</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>物理</td><td>洛伦兹因子、伽马射线</td><td class="ex">速度越快，γ 越大于 1</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>统计·数学</td><td>伽马函数 Γ(n) = (n − 1)!（阶乘的推广）</td><td class="ex">Γ(5) = 4! = 24</td></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">茉雅</td><td>日常</td><td>显示器、照片的伽马校正（亮度曲线）</td><td class="ex">伽马 2.2</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>想比较高度不同的零件“扭曲了多少”。</li><li>只看移动距离（mm），大零件总会显得扭曲得更多。</li><li>用移动距离除以高度，得到无单位的比值 γ 来比较。</li></ol><p class="easy">简单说，γ 就是“高度为 1 时横向移动了多少”。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>为什么不直接看移动距离，一定要除以高度？</p></div></div><p><b>用初中数学来看：</b>比与斜率（初中一次函数的斜率 = 竖直变化 ÷ 水平变化）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">γ</td><td>伽马</td><td>剪切应变（倾斜的程度）</td></tr><tr><td class="gg">移动距离</td><td></td><td>顶面横向移动的长度</td></tr><tr><td class="gg">高度</td><td></td><td>零件的高度</td></tr></table><p><b>用数字试一试</b></p><div class="calc">零件 A：高 100 mm，移动 2 mm → γ = 2 ÷ 100 = 0.02<br>零件 B：高 10 mm，移动 1 mm → γ = 1 ÷ 10 = 0.1</div><p>移动距离 A 更大（2 mm &gt; 1 mm），但倾斜程度 B 是 A 的 5 倍（0.1 ÷ 0.02 = 5）。这个比值是倾斜角的正切（tan）值，倾斜很小时，与用弧度表示的角度几乎相同。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>除以高度，才能公平地比较大小不同的零件啊！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="감마"><span class="sym">γ</span><span class="rd">伽马</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="이"><span class="sym">2</span><span class="rd">二</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">÷</span><span class="rd">除以</span></button><button type="button" class="rt" data-r="백"><span class="sym">100</span><span class="rd">一百</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="감마 는 이 나누기 백">🔊 语音播放</button><span class="rb-full" hidden>“伽马 是 二 除以 一百”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>同一份报告里还有 Γ(5)。大写 Γ 也是剪切应变吗？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！同样是伽马，含义就相同！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>大写、小写不同，含义也可能不同吧。括号里有数字，看起来像函数？</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>对。Γ(5) 是伽马函数。Γ(5) = 4 × 3 × 2 × 1 = 24，和应变 γ 是不同的内容。</p></div></div></div></details>
+<div class="workline">解释：“γ = 0.02”意味着“每 100 mm 高度，横向移动了 2 mm”。要判断合格或不合格，需要和允许标准比较。</div>
+<p class="tip">这里只按倾斜较小的情况做了简单处理。</p>
+<div class="quiz"><div class="q"><p>确认小测验 · 高 50 mm 的零件，顶面横向移动了 1 mm。剪切应变 γ 是多少？</p><div class="opts"><button type="button" data-ok="1">0.02</button><button type="button" data-ok="0">0.5</button><button type="button" data-ok="0">50</button></div><div class="why">γ = 1 ÷ 50 = 0.02。用移动距离除以高度。</div></div></div>
+</div></article><article class="card level" id="delta">
+<div class="ch"><span class="bigg">Δ <i>δ</i></span><div><h3>德尔塔 <small>delta</small></h3><span class="cmd">日常：月度报告</span></div><span class="cnum">第 4/4 步</span></div><div class="cbody">
+<p class="sayline">读法：<b>德尔塔</b> · 英文 <code>delta</code> · 英语发音 “戴尔塔”</p>
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>月度报告上写着“Δ销售额 = 30”，另一处写着“Δy/Δx = 3”。Δ 是在表示什么呢？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>要说“变化了多少”时，每次都要做“后来的值减去原来的值”。为了把这个计算写得简短，就在名称前加上 Δ。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Δ</b><figcaption>大写</figcaption></figure><figure><b>δ</b><figcaption>小写</figcaption></figure></div><div><h4>③ 形状——缪来指出</h4><p>大写 Δ 是三角形的形状。英文里没有这个形状，所以大写 Δ 也经常直接使用。</p><p>小写 δ 像英文 d，但上部向左圆圆地弯起。</p><p class="cf">容易混淆的一对</p><ul><li><b class="gg">∂</b> 偏导数符号“圆 d”—— 上部向左弯折下来</li><li><b class="gg">6</b> 数字 6 —— 手写时容易混淆</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 各领域的含义 —— 同一符号，不同含义 <span class="fh">（3种 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>提问者</th><th>领域</th><th>含义</th><th>例</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>统计·经济</td><td>Δ：变化量（后 − 前），δ：资本每年损耗的比例（折旧率）</td><td class="ex">Δ销售额 = 30，δ = 0.05</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>工学·物理</td><td>δ：极小的变化、结构的挠度（位移）、狄拉克 δ</td><td class="ex">δ = 3 mm</td></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">茉雅</td><td>数学</td><td>Δ：二次方程的判别式（我们课本里通常写作 D）</td><td class="ex">Δ = b² − 4ac</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>每次比较本月和上月的销售额，都得写“本月销售额减去上月销售额”。</li><li>句子变长，而且变化量之间相除的式子，一行也写不下。</li><li>用 Δ 一个字把“变化量”简写，就写成 Δ销售额、Δy/Δx。</li></ol><p class="easy">简单说，Δ 就是表示“变化了多少”的标签。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>Δy/Δx 里 Δ 出现了两次。这是要计算什么呢？</p></div></div><p><b>用高中数学来看：</b>平均变化率（高中数学 —— 连接两点的直线斜率）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">Δ</td><td>德尔塔</td><td>变化量 = 后 − 前</td></tr><tr><td class="gg">Δy</td><td>德尔塔 瓦伊</td><td>y 的变化量</td></tr><tr><td class="gg">Δx</td><td>德尔塔 伊克斯</td><td>x 的变化量</td></tr><tr><td class="gg">Δy/Δx</td><td>德尔塔 瓦伊 除以 德尔塔 伊克斯</td><td>x 变化 1 时 y 的平均变化</td></tr></table><p><b>用数字试一试</b></p><div class="calc">广告费 x：10 → 12，则 Δx = 12 − 10 = 2<br>销售额 y：50 → 56，则 Δy = 56 − 50 = 6<br>Δy / Δx = 6 ÷ 2 = 3</div><p>得到的值与贝塔阶段的 β = 3 相同。在直线上，平均变化率就是斜率 β。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>Δ 是“相减”，Δy/Δx 是“变化量相除”，所以它就是斜率啊！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="델타 와이"><span class="sym">Δy</span><span class="rd">德尔塔 瓦伊</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">/</span><span class="rd">除以</span></button><button type="button" class="rt" data-r="델타 엑스"><span class="sym">Δx</span><span class="rd">德尔塔 伊克斯</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="삼"><span class="sym">3</span><span class="rd">三</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="델타 와이 나누기 델타 엑스 는 삼">🔊 语音播放</button><span class="rb-full" hidden>“德尔塔 瓦伊 除以 德尔塔 伊克斯 是 三”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>Δ 和 δ 都是同一个“德尔塔”，那随便用哪个都可以吗？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！名字一样，随便用哪个都行！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>真的吗？经济学增长模型里 δ 是折旧率啊。换成 Δ 意思就变了。</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>整理一下：Δ 表示可以看到的大小变化，δ 表示极小的变化，或按规定定义的含义（如折旧率等）。互换使用是不行的。</p></div></div></div></details>
+<div class="workline">解释：“Δ销售额 = 30”意味着“销售额增加了 30”。若为负数，则表示减少。还要一起看比较的时期（上个月？去年同月？）。</div>
+<div class="quiz"><div class="q"><p>确认小测验 · 上个月访客 120 人，这个月 90 人。Δ访客是多少？</p><div class="opts"><button type="button" data-ok="0">30</button><button type="button" data-ok="0">210</button><button type="button" data-ok="1">−30</button></div><div class="why">Δ = 后 − 前 = 90 − 120 = −30。负数表示减少了。</div></div></div>
+</div></article><section class="ai-sec" id="ai"><div class="ai"><h3>🔍 AI 判断角——这个答案真的可以直接相信吗？</h3><p class="aiq">提问：“β 的取值范围是什么？”</p><p class="aia">AI 的回答：“β 是概率，因此总是 0 到 1 之间的值。”</p><div class="talk"><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！AI 说了，β 在 0 和 1 之间！</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>等等。今天看到的 β = 3，那是不是错了？先确认一下指的是哪个 β。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>第二类错误的概率 β 确实是概率，所以在 0 到 1 之间。但回归系数 β 可以是 −2，也可以是 3，甚至 150。</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>只看符号就回答，只对了一半。一定要一起问“这是哪个领域的 β”。</p></div></div></div><p><b>三个确认问题</b></p><ol><li>这个符号出现在哪个领域？（统计的检验？回归分析？电子电路？）</li><li>文档前面的符号说明写的是什么？</li><li>实际的数字在答案的范围内吗？（β = 3 不在 0~1 之内）</li></ol></div></section><section class="exam" id="exam" data-pass="4"><div class="eh"><img src="../assets/chars/192/robo_calc.webp" alt="主判宝" class="exam-who"><div><h3>茉雅的第一部分小测验</h3><p>哔！五道题。答对 4 题以上，就能打开第二部分的门……其实已经开着，但心情会变好哦！</p></div></div>
+<div class="q" data-a="1"><p>1. 按顺序正确读出“α β γ δ”的是？</p><div class="opts"><label><input type="radio" name="q0" value="0">诶 · 比 · 瓦伊 · 迪</label><label><input type="radio" name="q0" value="1">阿尔法 · 贝塔 · 伽马 · 德尔塔</label><label><input type="radio" name="q0" value="2">阿尔法 · 贝塔 · 德尔塔 · 伽马</label></div><div class="ex">希腊字母的前四个字母是阿尔法、贝塔、伽马、德尔塔。</div></div><div class="q" data-a="0"><p>2. 几乎不用作符号的两个大写字母是？</p><div class="opts"><label><input type="radio" name="q1" value="0">Α 和 Β</label><label><input type="radio" name="q1" value="1">Γ 和 Δ</label><label><input type="radio" name="q1" value="2">Δ 和 Β</label></div><div class="ex">Α 和 Β 的形状与英文 A、B 相同，所以难以区分。</div></div><div class="q" data-a="0"><p>3. 在 y = α + βx 中，α = 10，β = 4，x 从 3 增加到 4 时，y 增加多少？</p><div class="opts"><label><input type="radio" name="q2" value="0">4</label><label><input type="radio" name="q2" value="1">10</label><label><input type="radio" name="q2" value="2">14</label></div><div class="ex">x 每增加 1，y 增加 β。22 → 26，差为 4。</div></div><div class="q" data-a="2"><p>4. 在 Δy/Δx 中，x：2 → 6，y：5 → 13，值是多少？</p><div class="opts"><label><input type="radio" name="q3" value="0">8</label><label><input type="radio" name="q3" value="1">4</label><label><input type="radio" name="q3" value="2">2</label></div><div class="ex">Δy = 13 − 5 = 8, Δx = 6 − 2 = 4, 8 ÷ 4 = 2.</div></div><div class="q" data-a="1"><p>5. 对于报告中的 Γ(4)，说法正确的是？</p><div class="opts"><label><input type="radio" name="q4" value="0">剪切应变是 4</label><label><input type="radio" name="q4" value="1">伽马函数的值是 3! = 6</label><label><input type="radio" name="q4" value="2">变化量是 4</label></div><div class="ex">因为 Γ(n) = (n − 1)!，所以 Γ(4) = 3 × 2 × 1 = 6。与小写 γ（应变）含义不同。</div></div><div class="btns"><button type="button" class="bt primary ex-grade">评分</button><button type="button" class="bt ex-reset">重新作答</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！通过。你们读得比我还准确！</p></div></div></div><div class="verdict v-fail" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_sigh.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔哔…没关系。看看答错题目的解析，再重新做一遍。想做几次都可以。</p></div></div></div>
+<p class="tip">分数只在这个界面显示，不会保存。想做几次都可以。</p></section></div></main><section id="outro"><div class="wrap"><h2>总结——今天学到的内容</h2><div class="talk"><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>Γ 是把 'ㄱ' 翻转过来的形状，γ 的下方是圆的，和 y 不一样！这样就不会再混淆了。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>整理：α 是风险的上限，β 是斜率，Δ 是变化量。先确认领域。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_proud.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>用数字试算一下工程里的 γ（应变）和 δ（挠度），感觉就出来了。</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_magic.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>今天的两句话：“能读懂就不要跳过”，“符号的含义先确认领域”。</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔哔…我今天也急了两次。下一部分是 ε ζ η θ。这次慢慢来！</p></div></div></div><div class="workline"><a href="part00.html">← 第0部分</a> · 下一个：<a href="part02.html">第2部分 · ε ζ η θ</a> —— 误差项、效率、参数</div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">把本页出现的符号、术语、方法汇总在一处。可以搜索，点击条目查看相邻关系，并用“前往查看讲解”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">可连同出处一起下载知识索引文件。适用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及多页合并（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "parts/part01.html", "nodes": [{"id": "lab:symbol/alpha", "type": "Concept", "label": {"ko": "α 알파", "en": "Alpha", "zh": "α 阿尔法"}, "page": "parts/part01.html", "anchor": "#alpha", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 첫째 글자. 통계에서는 유의수준, 공학에서는 각도·열확산율로 자주 쓴다.", "zh": "希腊字母的第一个字母。统计中用于显著性水平，工程中常用于角度、热扩散率等。"}}, {"id": "lab:symbol/beta", "type": "Concept", "label": {"ko": "β 베타", "en": "Beta", "zh": "β 贝塔"}, "page": "parts/part01.html", "anchor": "#beta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 둘째 글자. 회귀식의 기울기(회귀계수), 전류 이득 등으로 쓴다.", "zh": "希腊字母的第二个字母。用于回归式的斜率（回归系数）、电流增益等。"}}, {"id": "lab:symbol/gamma", "type": "Concept", "label": {"ko": "γ·Γ 감마", "en": "Gamma", "zh": "γ·Γ 伽马"}, "page": "parts/part01.html", "anchor": "#gamma", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 셋째 글자. 소문자는 전단 변형률·로런츠 인자, 대문자 Γ는 감마 함수로 쓴다.", "zh": "希腊字母的第三个字母。小写用于剪切应变、洛伦兹因子，大写 Γ 用于伽马函数。"}}, {"id": "lab:symbol/delta", "type": "Concept", "label": {"ko": "Δ·δ 델타", "en": "Delta", "zh": "Δ·δ 德尔塔"}, "page": "parts/part01.html", "anchor": "#delta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 넷째 글자. 대문자 Δ는 변화량(나중 − 처음), 소문자 δ는 아주 작은 변화·감가상각률 등으로 쓴다.", "zh": "希腊字母的第四个字母。大写 Δ 表示变化量（后 − 前），小写 δ 用于极小的变化、折旧率等。"}}, {"id": "lab:term/significance-level", "type": "Term", "label": {"ko": "유의수준", "en": "Significance level", "zh": "显著性水平"}, "page": "parts/part01.html", "anchor": "#alpha", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "효과가 없을 때 잘못 '효과 있다'고 말할 위험을 얼마까지 받아들일지 정한 값. 보통 α = 0.05.", "zh": "在没有效果时，错误地说“有效果”的风险允许到多少。通常取 α = 0.05。"}}, {"id": "lab:term/regression-coefficient", "type": "Term", "label": {"ko": "회귀계수", "en": "Regression coefficient", "zh": "回归系数"}, "page": "parts/part01.html", "anchor": "#beta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "x가 1 늘 때 y가 평균적으로 얼마 달라지는지 나타내는 기울기.", "zh": "x 每增加 1，y 平均变化多少的斜率。"}}, {"id": "lab:term/shear-strain", "type": "Term", "label": {"ko": "전단 변형률", "en": "Shear strain", "zh": "剪切应变"}, "page": "parts/part01.html", "anchor": "#gamma", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "옆으로 밀린 거리를 높이로 나눈 비율.", "zh": "横向移动的距离除以高度所得的比值。"}}, {"id": "lab:term/average-rate-of-change", "type": "Term", "label": {"ko": "평균변화율", "en": "Average rate of change", "zh": "平均变化率"}, "page": "parts/part01.html", "anchor": "#delta", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "Δy/Δx. 두 점을 잇는 직선의 기울기.", "zh": "Δy/Δx。连接两点的直线斜率。"}}, {"id": "lab:method/check-symbol-field", "type": "Method", "label": {"ko": "기호의 분야부터 확인하기", "en": "Check the field of a symbol", "zh": "先确认符号的领域"}, "page": "parts/part01.html", "anchor": "#ai", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "같은 기호도 분야마다 뜻이 다르므로 AI 답이나 문서를 읽을 때 분야와 기호 설명을 먼저 확인한다.", "zh": "即使是同一符号，不同领域的含义也不同，因此读 AI 的回答或文档时，要先确认领域和符号说明。"}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation", "zh": "数学符号"}, "page": "parts/part01.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:term/significance-level", "p": "lab:broader", "o": "lab:symbol/alpha", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/regression-coefficient", "p": "lab:broader", "o": "lab:symbol/beta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/shear-strain", "p": "lab:broader", "o": "lab:symbol/gamma", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/average-rate-of-change", "p": "lab:broader", "o": "lab:symbol/delta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/average-rate-of-change", "p": "lab:relatedTo", "o": "lab:term/regression-coefficient", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/check-symbol-field", "p": "lab:relatedTo", "o": "lab:symbol/beta", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:symbol/alpha", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#alpha", "confidence": "medium"}, {"s": "lab:symbol/beta", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#beta", "confidence": "medium"}, {"s": "lab:symbol/gamma", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#gamma", "confidence": "medium"}, {"s": "lab:symbol/delta", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#delta", "confidence": "medium"}, {"s": "lab:method/check-symbol-field", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#ai", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "第1部分 · α β γ δ —— 阿尔法、贝塔、伽马、德尔塔", "number": "01", "series": "算盘宝的希腊字母特训", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:symbol/alpha", "lab:symbol/beta", "lab:symbol/gamma", "lab:symbol/delta", "lab:term/significance-level"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安尚善 (2026). 第1部分 · α β γ δ —— 阿尔法、贝塔、伽马、德尔塔. 算盘宝的希腊字母特别讲座。", "title_ko": "1부 · α β γ δ — 알파·베타·감마·델타", "series_ko": "주판봇의 그리스 문자 특강", "suggestedCitation_ko": "안상선 (2026). 1부 · α β γ δ — 알파·베타·감마·델타. 주판봇의 그리스 문자 특강.", "language": ["zh"], "translationOf": "part01.html"}</script>
+<footer>
+  <div class="wrap">
+    <p>文 · 安尚善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo 公司 CEO</p>
+    <p>出发点是 @eeanimation 的信息图「Greek Letters in STEM」，讲解、示例和练习题均为重新制作。图中的含义是各领域的惯例，同一符号在不同文档中可能有所不同。</p>
+    <p>角色名称、设定、插图 © 安尚善。广告费、销售额、零件数字均为练习用示例值。算盘宝的台词是角色演出，不构成投资或经营建议。</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"篇中 "+d+"道题已完成 · 答对的句子 "+r+"个";
+      });
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="此浏览器不支持语音朗读";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'部详细讲解</a>':' ('+p+'部中讲解）';
+      var lat=d.latin?' · 大写与英文大写字形相同 '+d.latin+'相同的形状':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · 英文 <code>'+d.en+'</code> · 英语读音 “'+d.say+'”<br>代表含义：'+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"道题 "+ok+"个正确"+(blank?" (未解答题 "+blank+"个)":"")+(ok>=need?" — 合格！":" — 请看解析后再挑战");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="../kg/kgx.zh.js"></script>
+</body>
+</html>

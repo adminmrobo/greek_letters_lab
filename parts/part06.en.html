@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "part06.html", "en": "part06.en.html", "zh": "part06.zh.html", "ja": "part06.ja.html", "uz": "part06.uz.html", "ru": "part06.ru.html", "vi": "part06.vi.html"}, "cur": "en", "auto": true, "key": "greek_letters_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Part 6 · φ χ ψ ω — phi, chi, psi, omega | A Greek letter special lecture by AbaBot</title>
+<meta name="description" content="A special lecture for people seeing the Greek letters φ χ ψ ω for the first time. Learn the golden ratio and drawing diameter notation, chi-square, the wave function and the tire pressure unit psi, and angular velocity and Ohm's law through small number examples and formula reading.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Part 6 · φ χ ψ ω — phi, chi, psi, omega | A Greek letter special lecture by AbaBot">
+<meta property="og:description" content="A special lecture for people seeing the Greek letters φ χ ψ ω for the first time. Learn the golden ratio and drawing diameter notation, chi-square, the wave function and the tire pressure unit psi, and angular velocity and Ohm's law through small number examples and formula reading.">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/parts/part06.en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.review30{background:#fff;margin:14px 0;border-left:4px solid var(--gfp)}
+.review30 h4{margin:0 0 6px;color:var(--gfp);font-size:15px}
+.bridge{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f4f0ff;border:1px dashed #b9a6e8;font-size:16px}
+details.fold{margin:18px 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:block;margin:0 0 6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s;color:var(--muted)}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}
+.lk-row{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 14px}
+.lk{margin:0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;text-align:center;padding:6px 4px}
+.lk b{display:block;font:400 40px/1.2 "Noto Serif","Times New Roman",serif}
+.lk figcaption{font-size:12px;line-height:1.4;color:var(--muted)}
+.lk figcaption strong{color:var(--text)}
+@media (max-width:860px){.lk-row{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.lk-row{grid-template-columns:repeat(3,1fr)}}
+/* 실전 연습장 */
+.g-env{color:#0c7a3c}.g-dec{color:#1b5fc4}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pscene .sit{margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}
+.grp{border-radius:12px;padding:12px 14px}
+.grp h5{margin:0 0 8px;font-size:14px}
+.grp.env{background:#eaf7ef;border:1px solid #9fd1b1}.grp.env h5{color:#0c7a3c}
+.grp.dec{background:#eaf1fc;border:1px solid #a9c3ec}.grp.dec h5{color:#1b5fc4}
+.grp label{display:block;font-size:15px;margin:6px 0}
+.grp input[type=range]{width:100%;display:block;margin-top:4px}
+.grp select{display:block;margin-top:4px;font:inherit;padding:4px 6px;border-radius:6px}
+.grp label.chk{display:flex;gap:8px;align-items:center}
+.pscene .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pscene .kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.pscene .kpi b{display:block;font-size:20px}
+.pscene .kpi span{font-size:12px;color:var(--muted)}
+.pscene .kpi.good{border-color:#5fb882;background:#eaf7ef}.pscene .kpi.mid{border-color:#e4c46a;background:#fdf7e6}.pscene .kpi.bad{border-color:#e3a3a3;background:#fdeeee}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{margin:0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px}
+.gr svg{width:100%;height:auto;display:block}
+.gr .ax{stroke:#8a95a0;stroke-width:1}.gr .al{font-size:11px;fill:#5b6670}
+.gr .fit{stroke:#1b5fc4;stroke-width:2.5}.gr .ref{stroke:#8a95a0;stroke-width:1.5;stroke-dasharray:5 4}.gr .ref2{stroke:#0c7a3c;stroke-width:2;stroke-dasharray:6 4}
+.gr .dot{fill:#1b5fc4}.gr .hol{fill:#d9534f}.gr .off{opacity:.25}
+.gr .pos{fill:#7fb2ef}.gr .neg{fill:#f0a5a5}.gr .band{fill:#dfeafb}.gr .mu{stroke:#d9534f;stroke-width:2}
+.gcap{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.missions{list-style:none;padding:0;margin:12px 0}
+.missions li{border:1px dashed #c9d4e4;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.missions li small{display:block;color:var(--muted);font-size:13px}
+.missions li.pass{border-style:solid;border-color:#5fb882;background:#eaf7ef}
+.missions .st{font-weight:700;color:#0c7a3c}
+.back{font-size:14px}
+.wrapup{margin:40px 0 20px;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.wrapup h3{margin:0 0 8px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}.pscene .kpis{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}
+section.pscene{padding:0;border:0}
+.pscene[hidden]{display:none}
+section.wrapup{padding:16px 18px}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="Part 6 · φ χ ψ ω — phi, chi, psi, omega | A Greek letter special lecture by AbaBot">
+<meta name="dc.title" content="Part 6 · φ χ ψ ω — phi, chi, psi, omega | A Greek letter special lecture by AbaBot">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AbaBot's Greek Letter Lecture">
+
+<link rel="alternate" hreflang="ko" href="part06.html"><link rel="alternate" hreflang="en" href="part06.en.html"><link rel="alternate" hreflang="zh-CN" href="part06.zh.html"><link rel="alternate" hreflang="ja" href="part06.ja.html"><link rel="alternate" hreflang="uz" href="part06.uz.html"><link rel="alternate" hreflang="ru" href="part06.ru.html"><link rel="alternate" hreflang="vi" href="part06.vi.html"><link rel="alternate" hreflang="x-default" href="part06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="Contents"><div class="wrap"><a class="brand" href="../index.html">AbaBot's <b>Greek Letters</b> <span>Lecture</span></a><div class="links"><a href="../index.html">Contents</a><a href="../parts/part00.html">Part 0</a><a href="../parts/part01.html">Part 1</a><a href="../parts/part02.html">Part 2</a><a href="../parts/part03.html">Part 3</a><a href="../parts/part04.html">Part 4</a><a href="../parts/part05.html">Part 5</a><a href="../parts/part06.html" class="on">Part 6</a><a href="../parts/part07.html">Part 7</a><a href="../practice/index.html">Practice</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover has-art gimg"><img class="art" src="../assets/img/cover_part06.webp" alt="Pixel art: Moa raising a toy trident high, Haru checking tire pressure, Sia tossing a coin, AbaBot spinning a fan, and a spiral seashell on the desk." width="1600" height="900" fetchpriority="high"><div class="ov" aria-hidden="true"><i style="left:15.6%;top:14.2%;--fs:5.5">φ</i><i style="left:26.1%;top:14.2%;--fs:5.5">χ</i><i style="left:36.4%;top:14.2%;--fs:5.5">ψ</i><i style="left:46.8%;top:14.2%;--fs:5.5">ω</i></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · AbaBot's Greek Letter Lecture</div><h1>Part 6 · φ χ ψ ω<small>phi, chi, psi, omega — the last four letters</small></h1><p class="lead">From the twenty-first through the final twenty-fourth letter. φ, whose name overlaps with π; χ, which looks like an X; ψ, Moa's trident; and ω, the final letter of "alpha and omega". Once you finish this section you can read all 24 letters.</p><div class="btns"><a class="bt primary" href="#phi">▶ Start at step 1</a><a class="bt" href="../index.html">To contents</a><a class="bt" href="#exam">✎ Quiz</a></div></div><div class="log" aria-label="Lab conversation"><div class="lab">[LOG] Lecture room · 2 p.m.</div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop! Part 6. φ χ ψ ω. The last four letters. Finish this and you've completed all 24!</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="Intern Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Intern Moa</div><p>ψ is my trident! I'll read it first today. Psi!</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_smile.webp" alt="Intern Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Intern Sia</div><p>Chi-square χ² comes up in every stats class, so I really want to get it right.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_smile.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>I'm Ω (ohm). I see it every day in circuit experiments, but they say lowercase ω is different.</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_front.webp" alt="Doctor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doctor</div><p>This is the last part. Let's use the methods we've built all the way through: sorting by unit and by field.</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>For first-time visitors — this page in three lines</h2>
+<div class="first3"><div class="box"><h3>What</h3><p>Learn the names, shapes, and common meanings of the last four Greek letters: φ χ ψ ω.</p></div><div class="box"><h3>Why it matters</h3><p>χ² (chi-square) appears in statistics result tables, Ω (ohm) on electronics spec sheets, and φ on mechanical drawings. With these four letters, you'll be able to read all 24.</p></div><div class="box"><h3>At work</h3><p>You'll be able to say right away what "χ² = 4," "φ10," "32 psi," and "12 V, 4 Ω" mean and which letters they use.</p></div></div>
+<p>You don't need to know any formulas or code. For each letter we go in the order <b>situation → principle in words → shape → meaning → small number example</b>. It's fine to stop where you get stuck. Everyone lingers in front of symbols at first.</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">30-second review — three things to carry forward</h3><div class="tblwrap"><table class="mini"><tr><td><b>Σ = sum everything</b></td><td>You learned this in Part 5. You'll use it directly when computing χ².</td></tr><tr><td><b>Moa's connection table</b></td><td>Part 0 side story: trident = ψ (psi), X with a line beneath = χ (chi). Today you'll meet both letters properly.</td></tr><tr><td><b>π and φ</b></td><td>Part 0: both are written "파이" in Korean. φ is also read "피". When speaking, distinguish them as pi and phi.</td></tr></table></div><p style="margin:8px 0 0;font-size:15px">If you haven't read Part 5 yet, <a href="part05.html">Part 5 ρ σ τ υ</a> is a good place to start.</p></div>
+<details><summary>English-name glossary for this page</summary><div class="in"><dl class="abbr"><dt>phi · chi · psi · omega</dt><dd>English names of φ · χ · ψ · ω</dd><dt>golden ratio</dt><dd>The golden ratio, about 1.618</dd><dt>chi-square</dt><dd>Chi-square. The sum of how far observed values differ from expected values.</dd><dt>wave function</dt><dd>Wave function. The function describing a particle's state in quantum mechanics.</dd><dt>psi (pounds per square inch)</dt><dd>Pounds per square inch. A tire pressure unit — a separate English abbreviation from the Greek letter ψ.</dd><dt>angular velocity</dt><dd>Angular velocity. How far something has rotated per second (radians).</dd><dt>ohm</dt><dd>Ohm. The unit of electrical resistance, symbol Ω.</dd></dl></div></details></div></section><section id="cast"><div class="wrap"><h2>Characters</h2><p class="sub">One instructor, three students, and two observers.</p><div class="cast"><div class="c"><img src="../assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>AbaBot</b><span>Today's instructor. Explains fast and confidently, but sometimes rushes too much.</span></div></div><div class="c"><img src="../assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>Assistant Haru</b><span>The role that asks about engineering and physics meanings. Haru also asks the questions in the formula boxes.</span></div></div><div class="c"><img src="../assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>Intern Sia</b><span>The role that asks about statistics and economics meanings. Good at organizing.</span></div></div><div class="c"><img src="../assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>Intern Moa</b><span>The role of pointing out confusing shapes. After the interlude, she's confident at spotting look-alike letters.</span></div></div><div class="c"><img src="../assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>Doctor</b><span>An observer in the back. Stops when the explanation runs fast and asks questions that check the results.</span></div></div><div class="c"><img src="../assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>Fruit Fly Researcher</b><span>The skeptic. Always says "Is that really true?"</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>The big picture — where are we now?</h2><p class="mapline">Previous: <b>Part 5</b> → Now: <b>Part 6 · φ χ ψ ω</b> → Next: <b>Part 7 · Final special lecture</b></p><ol class="route-list"><li class="rp"><a href="part00.html">Part 0 · Orientation</a><small>Why one letter is used, and the full table of 24</small></li><li class="rp"><a href="part01.html">Part 1 · α β γ δ</a><small>When uppercase and lowercase are both used</small></li><li class="rp"><a href="part02.html">Part 2 · ε ζ η θ</a><small>Error terms, efficiency, parameters</small></li><li class="rp"><a href="part03.html">Part 3 · ι κ λ μ</a><small>One λ that takes several meanings</small></li><li class="rp"><a href="part04.html">Part 4 · ν ξ ο π</a><small>Letters that look like Latin letters and get confused</small></li><li class="rp"><a href="part05.html">Part 5 · ρ σ τ υ</a><small>σ versus Σ, standard deviation and summation signs</small></li><li class="rp on"><a href="part06.html">Part 6 · φ χ ψ ω</a><small>The χ² distribution, and ω versus Ω</small></li><li class="rp"><a href="part07.html">Part 7 · Completion lecture</a><small>Read σ² = Σ(x − μ)² / N aloud + completion quiz</small></li><li class="rp"><a href="../practice/index.html">Final section · Practice room</a><small>Four scenes to move numbers directly using the symbols you've learned</small></li></ol></div></section><main id="parts"><div class="wrap"><article class="card level" id="phi">
+<div class="ch"><span class="bigg">Φ <i>φ</i></span><div><h3>phi <small>phi</small></h3><span class="cmd">Everyday: mechanical drawings · golden ratio</span></div><span class="cnum">Step 1/4</span></div><div class="cbody">
+<p class="sayline">How to read: <b>phi</b> · in English <code>phi</code> · English pronunciation “fye”</p>
+<div class="rhythm"><div class="box sit"><h4>① Situation</h4><p>A mechanical drawing says "φ10," and a design book says "φ ≈ 1.618." Are they the same φ?</p></div><div class="box pri"><h4>② Principle in words</h4><p>φ means the golden ratio (about 1.618) in math, phase angle in engineering, and in statistics the cumulative probability Φ of the normal distribution. On mechanical drawings, φ is often used instead of the diameter symbol ∅, so "φ10 = diameter 10 mm." Look at whether it's attached to a number or stands alone to tell them apart.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Φ</b><figcaption>Capital</figcaption></figure><figure><b>φ</b><figcaption>Small letter</figcaption></figure></div><div><h4>③ Shape — Moa points it out</h4><p>Uppercase Φ looks like a circle with a vertical line through its center.</p><p>Lowercase has two forms: φ (the vertical line extends long above and below the circle) and ϕ (the vertical line is straight and the circle is small). They're the same letter.</p><p class="cf">Look-alike pairs</p><ul><li><b class="gg">∅ · Ø</b> Diameter / empty set symbol — the slash is diagonal</li><li><b class="gg">π</b> pi — the Korean name is the same, so it's easy to confuse when speaking (Part 4)</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Meanings by field — same symbol, different meanings <span class="fh">(4 kinds · tap to expand)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Asked by</th><th>Field</th><th>Meaning</th><th>Example</th></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">Moa</td><td>Math · design</td><td>Golden ratio ≈ 1.618</td><td class="ex">φ ≈ 1.618</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Mechanical drawings</td><td>Diameter (the convention of using φ instead of ∅)</td><td class="ex">φ10 = diameter 10 mm</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Electricity</td><td>Phase angle, potential</td><td class="ex">φ = 30°</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Statistics</td><td>Φ(z): probability of being at or below z in the standard normal distribution</td><td class="ex">Φ(0) = 0.5</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Why use these symbols?</h4><ol><li>The value often cited as "the pleasing ratio" goes on forever past the decimal point.</li><li>Writing out 1.618… every time is long, and the value changes depending on where you stop.</li><li>So the whole value is called by one letter, φ. It's the same approach as π in Part 4.</li></ol><p class="easy">Simply put, the golden ratio φ is the ratio where "larger ÷ smaller = whole ÷ larger."</p></div>
+<div class="mathbox"><h4>The assistant, who finds math formulas hard, asks on the reader's behalf.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>Where does the golden ratio 1.618… really come from? Show me with numbers.</p></div></div><p><b>Seen through school math:</b> sequences (high school — the Fibonacci sequence, which makes each number by adding the previous two)</p><table><tr><th>Symbol / piece</th><th>Reading</th><th>Meaning</th></tr><tr><td class="gg">φ</td><td>phi</td><td>Golden ratio ≈ 1.618</td></tr><tr><td class="gg">1, 1, 2, 3, 5, 8, 13, 21</td><td></td><td>Sequence where each number is the sum of the two before it</td></tr><tr><td class="gg">Next ÷ previous</td><td></td><td>Ratio of two adjacent numbers</td></tr></table><p><b>Try it with numbers</b></p><div class="calc">3 ÷ 2 = 1.5<br>5 ÷ 3 ≈ 1.667<br>8 ÷ 5 = 1.6<br>13 ÷ 8 = 1.625<br>21 ÷ 13 ≈ 1.615<br>… continuing approaches 1.618… (= φ)</div><p>The ratio keeps alternating above and below 1.618 and gets closer. Like ζ(2) in Part 2, it's a value you approach.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>Just by adding, the golden ratio appears! It's amazing how it wobbles while approaching.</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Read the formula aloud <span>— press each symbol, or press ▶</span></div><div class="rtoks"><button type="button" class="rt" data-r="파이"><span class="sym">φ</span><span class="rd">phi</span></button><button type="button" class="rt" data-r="는 약"><span class="sym">≈</span><span class="rd">approximately</span></button><button type="button" class="rt" data-r="일점육일팔"><span class="sym">1.618</span><span class="rd">one point six one eight</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Read in order</button><button type="button" class="bt rb-say" data-full="파이 는 약 일점육일팔">🔊 Listen</button><span class="rb-full" hidden>“phi approximately one point six one eight”</span></div></div>
+<details class="fold" open><summary class="h4">Dialogue <span class="fh">— a scene where AbaBot rushes and everyone checks together (click to expand)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doctor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doctor</div><p>On the drawing, can I read "φ10" as a golden ratio of 10?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop! φ is the golden ratio! Ten times the golden ratio size!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="Fruit Fly Researcher" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Fruit Fly Researcher</div><p>Really? The golden ratio is fixed at 1.618. It can't be 10.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>When φ comes right before a number on a drawing, it's a diameter. φ10 is a hole or shaft with diameter 10 mm.</p></div></div></div></details>
+<div class="workline">Interpretation: if φ is attached to a number (φ10), it's a drawing diameter. If it stands alone near 1.618, it's the golden ratio. If an angle is attached, it's a phase angle.</div>
+<p class="tip">Here we only looked at the golden ratio as a number. Φ(z) is covered in the normal distribution lessons of statistics.</p>
+<div class="quiz"><div class="q"><p>Quick check · In the Fibonacci sequence, what is about 55 ÷ 34?</p><div class="opts"><button type="button" data-ok="0">0.618</button><button type="button" data-ok="1">1.618</button><button type="button" data-ok="0">2.000</button></div><div class="why">55 ÷ 34 ≈ 1.6176, very close to the golden ratio φ ≈ 1.618. 0.618 is the reverse division.</div></div></div>
+</div></article><article class="card level" id="chi">
+<div class="ch"><span class="bigg">Χ <i>χ</i></span><div><h3>chi <small>chi</small></h3><span class="cmd">Everyday: coin and dice tests</span></div><span class="cnum">Step 2/4</span></div><div class="cbody">
+<p class="sayline">How to read: <b>chi</b> · in English <code>chi</code> · English pronunciation “kai”</p>
+<div class="rhythm"><div class="box sit"><h4>① Situation</h4><p>You flipped a coin 100 times and got 60 heads and 40 tails. Can you say this coin is strange? A statistics result table says "χ² = 4."</p></div><div class="box pri"><h4>② Principle in words</h4><p>For a fair coin, you'd expect 50 heads and 50 tails. If you squash into one number how far the actual results differ from the expectations, judging becomes easy. That number is chi-square χ². Because it sums squared differences, it has "squared" in its name.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Χ</b><figcaption>Capital</figcaption></figure><figure><b>χ</b><figcaption>Small letter</figcaption></figure></div><div><h4>③ Shape — Moa points it out</h4><p>Uppercase Χ looks exactly like the English X, so it's hardly used as a symbol.</p><p>Lowercase χ resembles the English x, but one stroke extends down below the line. It's the "X with a line beneath" from the side story.</p><p class="cf">Look-alike pairs</p><ul><li><b class="gg">x</b> English x — both strokes sit above the line</li><li><b class="gg">×</b> multiplication sign — smaller and floating in the middle</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Meanings by field — same symbol, different meanings <span class="fh">(3 cases · tap to expand)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Asked by</th><th>Field</th><th>Meaning</th><th>Example</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Statistics</td><td>Chi-square χ² — the sum of differences between observed and expected</td><td class="ex">χ² = 4</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Physics</td><td>Magnetic susceptibility (how readily something responds to a magnet)</td><td class="ex">χ > 0</td></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">Moa</td><td>Mathematics</td><td>Indicator function (1 if it belongs, 0 otherwise)</td><td class="ex">χ(x)</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Why use these symbols?</h4><ol><li>When observed results differ from expected, you want to judge whether it's within chance or unusually large.</li><li>Saying heads came up 10 more times alone can't compare experiments with different numbers of flips.</li><li>Measure the size with one χ², the sum of (observed − expected)² divided by expected. The bigger it is, the more it differs from expectation.</li></ol><p class="easy">Simply put, χ² is a score of how far you are from expectations.</p></div>
+<div class="mathbox"><h4>The assistant, who finds math formulas hard, asks on the reader's behalf.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>How did you get χ² = 4? Why square things?</p></div></div><p><b>Seen through school math:</b> squares and fractions, plus the Σ (sum everything) from Part 5</p><table><tr><th>Symbol / piece</th><th>Reading</th><th>Meaning</th></tr><tr><td class="gg">O</td><td>O</td><td>Observed count (English O, observed)</td></tr><tr><td class="gg">E</td><td>E</td><td>Expected count (English E, expected)</td></tr><tr><td class="gg">χ²</td><td>chi squared</td><td>Σ (O − E)² ÷ E</td></tr></table><p><b>Try it with numbers</b></p><div class="calc">Heads: O = 60, E = 50 → (60 − 50)² ÷ 50 = 100 ÷ 50 = 2<br>Tails: O = 40, E = 50 → (40 − 50)² ÷ 50 = 100 ÷ 50 = 2<br>χ² = 2 + 2 = 4</div><p>We square because +10 and −10 would add up to 0 otherwise. Whether this value is "unusually large" is judged against a standard that matches the degrees of freedom (ν from Part 4). This example stops before that comparison.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>If you just added +10 and −10 you'd get 0 and "no difference," so squaring makes sense!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Read the formula aloud <span>— press each symbol, or press ▶</span></div><div class="rtoks"><button type="button" class="rt" data-r="카이 제곱"><span class="sym">χ²</span><span class="rd">chi squared</span></button><button type="button" class="rt" data-r="은"><span class="sym">=</span><span class="rd">equals</span></button><button type="button" class="rt" data-r="시그마"><span class="sym">Σ</span><span class="rd">sigma</span></button><button type="button" class="rt" data-r="오 빼기 이의 제곱"><span class="sym">(O − E)²</span><span class="rd">O minus E, squared</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">/</span><span class="rd">divided by</span></button><button type="button" class="rt" data-r="이"><span class="sym">E</span><span class="rd">E</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Read in order</button><button type="button" class="bt rb-say" data-full="카이 제곱 은 시그마 오 빼기 이의 제곱 나누기 이">🔊 Listen</button><span class="rb-full" hidden>“chi squared equals sigma of O minus E squared divided by E”</span></div></div>
+<details class="fold" open><summary class="h4">Dialogue <span class="fh">— a scene where AbaBot rushes and everyone checks together (click to expand)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doctor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doctor</div><p>Can you read the result table's "χ² = 4" out loud?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop! "X squared is four"!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="Fruit Fly Researcher" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Fruit Fly Researcher</div><p>Really? One stroke dropped below the line. It's not X.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="Intern Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Intern Moa</div><p>It's chi because it's an X with a line beneath! "Chi squared is four." The side story made it obvious.</p></div></div></div></details>
+<div class="workline">Interpretation: "χ² = 4" is a score for how far observations deviate from expectation. Whether the coin is strange should be judged after comparing against a standard for the degrees of freedom.</div>
+<p class="tip">Here we looked at a simple case with just two outcomes, heads and tails.</p>
+<div class="quiz"><div class="q"><p>Quick check · Face "1" of a die was expected 10 times in 60 rolls but came up 15 times. What is (O − E)² ÷ E for this face?</p><div class="opts"><button type="button" data-ok="0">0.5</button><button type="button" data-ok="0">25</button><button type="button" data-ok="1">2.5</button></div><div class="why">(15 − 10)² ÷ 10 = 25 ÷ 10 = 2.5. 25 is the value before dividing.</div></div></div>
+</div></article><article class="card level" id="psi">
+<div class="ch"><span class="bigg">Ψ <i>ψ</i></span><div><h3>psi <small>psi</small></h3><span class="cmd">Everyday: tire pressure · physics textbook</span></div><span class="cnum">Step 3/4</span></div><div class="cbody">
+<p class="sayline">How to read: <b>psi</b> · in English <code>psi</code> · English pronunciation “sigh” or “psi”</p>
+<div class="rhythm"><div class="box sit"><h4>① Situation</h4><p>A car tire's sidewall says "32 psi." Is that Moa's trident ψ (psi)?</p></div><div class="box pri"><h4>② Principle in words</h4><p>In physics ψ is the wave function of quantum mechanics, and in engineering Ψ is flux linkage. But the tire's psi is not a Greek letter; it's the initials of the English "pounds per square inch." Same sound, different letters.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ψ</b><figcaption>Capital</figcaption></figure><figure><b>ψ</b><figcaption>Small letter</figcaption></figure></div><div><h4>③ Shape — Moa points it out</h4><p>Uppercase Ψ is a three-pronged trident. It's written in capitals too because the shape doesn't exist in English.</p><p>Lowercase ψ is also a trident shape, with the center stroke extending below the line. It's the star of the side story.</p><p class="cf">Look-alike pairs</p><ul><li><b class="gg">psi</b> English unit abbreviation — written as three lowercase English letters</li><li><b class="gg">ξ</b> xi (Greek: ksi) — the name sounds similar with "-si" (Part 4)</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Meanings by field — same symbol, different meanings <span class="fh">(4 kinds · tap to expand)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Asked by</th><th>Field</th><th>Meaning</th><th>Example</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Physics</td><td>ψ: wave function (state of a particle)</td><td class="ex">ψ(x)</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Electrical engineering</td><td>Ψ: flux linkage (the amount of magnetism passing through a coil)</td><td class="ex">Ψ = 0.2 Wb</td></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">Moa</td><td>Psychology</td><td>Ψ: used as a symbol for the discipline</td><td class="ex">Ψ</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Unit (English)</td><td>psi: tire pressure unit — not a Greek letter</td><td class="ex">32 psi</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Why use these symbols?</h4><ol><li>US tire pressures and the kPa on our dashboards differ.</li><li>If you mistake "psi" for a Greek letter, you'll see only a number without knowing it's a unit.</li><li>Read psi as an English unit abbreviation and convert to kPa if needed. The Greek letter ψ appears only inside physics and engineering formulas.</li></ol><p class="easy">Simply put, a tire's psi is a "pressure unit," not a "trident."</p></div>
+<div class="mathbox"><h4>The assistant, who finds math formulas hard, asks on the reader's behalf.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>What is 32 psi in the kPa on our car's dashboard?</p></div></div><p><b>Seen through school math:</b> unit conversion and proportion (elementary and middle school)</p><table><tr><th>Symbol / piece</th><th>Reading</th><th>Meaning</th></tr><tr><td class="gg">psi</td><td>pee-ess-eye</td><td>Pounds per square inch (pressure unit)</td></tr><tr><td class="gg">kPa</td><td>kilopascal</td><td>A pressure unit we use a lot</td></tr><tr><td class="gg">1 psi</td><td></td><td>About 6.9 kPa</td></tr></table><p><b>Try it with numbers</b></p><div class="calc">32 psi × 6.9 ≈ 221 kPa<br>35 psi × 6.9 ≈ 242 kPa<br>230 kPa ÷ 6.9 ≈ 33 psi</div><p>The numbers are rounded. The actual proper tire pressure should follow the sticker inside the door frame of your car.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>So psi is a unit! It's just a stranger who sounds like the trident ψ.</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Read the formula aloud <span>— press each symbol, or press ▶</span></div><div class="rtoks"><button type="button" class="rt" data-r="삼십이"><span class="sym">32</span><span class="rd">thirty-two</span></button><button type="button" class="rt" data-r="피에스아이"><span class="sym">psi</span><span class="rd">pee-ess-eye</span></button><button type="button" class="rt" data-r="는 약"><span class="sym">≈</span><span class="rd">approximately</span></button><button type="button" class="rt" data-r="이백이십일"><span class="sym">221</span><span class="rd">two hundred twenty-one</span></button><button type="button" class="rt" data-r="킬로파스칼"><span class="sym">kPa</span><span class="rd">kilopascal</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Read in order</button><button type="button" class="bt rb-say" data-full="삼십이 피에스아이 는 약 이백이십일 킬로파스칼">🔊 Listen</button><span class="rb-full" hidden>“thirty-two psi approximately two hundred twenty-one kilopascal”</span></div></div>
+<details class="fold" open><summary class="h4">Dialogue <span class="fh">— a scene where AbaBot rushes and everyone checks together (click to expand)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doctor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doctor</div><p>Are the ψ in the physics book and the psi on the tire the same thing?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop! Both sound like "psi," so they're the same!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_arms.webp" alt="Fruit Fly Researcher" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Fruit Fly Researcher</div><p>Why would quantum mechanics be on a tire? Look at the letters. One is a trident, the other is three English letters.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="Intern Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Intern Moa</div><p>The trident is mine! The tire's psi is an English unit abbreviation; ψ is the Greek letter psi. I won't mix them up anymore.</p></div></div></div></details>
+<div class="workline">Interpretation: when the three English lowercase letters psi follow a number, it's a pressure unit. When the trident-shaped ψ appears inside a formula, it's a wave function or flux linkage.</div>
+<div class="quiz"><div class="q"><p>Quick check · About how many kPa is tire pressure of 30 psi? (1 psi ≈ 6.9 kPa)</p><div class="opts"><button type="button" data-ok="1">About 207 kPa</button><button type="button" data-ok="0">About 4.3 kPa</button><button type="button" data-ok="0">About 36.9 kPa</button></div><div class="why">30 × 6.9 = 207 kPa. 4.3 is the divided value and 36.9 is the added value.</div></div></div>
+</div></article><article class="card level" id="omega">
+<div class="ch"><span class="bigg">Ω <i>ω</i></span><div><h3>omega <small>omega</small></h3><span class="cmd">Everyday: electrical products · spinning wheels</span></div><span class="cnum">Step 4/4</span></div><div class="cbody">
+<p class="sayline">How to read: <b>omega</b> · in English <code>omega</code> · English pronunciation “oh-MAY-gah”</p>
+<div class="rhythm"><div class="box sit"><h4>① Situation</h4><p>A resistor's label says "4 Ω," and a motor manual says "ω = 314 rad/s." How do uppercase and lowercase omega differ?</p></div><div class="box pri"><h4>② Principle in words</h4><p>Uppercase Ω is the unit of electrical resistance, "ohm." Lowercase ω is angular velocity, showing how many turns per second. Being the last letter of the Greek alphabet, it's also used in the phrase "alpha and omega" (beginning and end).</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ω</b><figcaption>Capital</figcaption></figure><figure><b>ω</b><figcaption>Small letter</figcaption></figure></div><div><h4>③ Shape — Moa points it out</h4><p>Uppercase Ω looks like a horseshoe open at the bottom. Since it doesn't exist in English, it serves as a unit symbol.</p><p>Lowercase ω resembles the English w, but its bottoms aren't pointed; it has two round bottoms.</p><p class="cf">Look-alike pairs</p><ul><li><b class="gg">w</b> English w — two pointed bottoms. Used for weight and work</li><li><b class="gg">ϖ</b> another form of pi — ω with a horizontal bar above</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Meanings by field — same symbol, different meanings <span class="fh">(3 cases · tap to expand)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Asked by</th><th>Field</th><th>Meaning</th><th>Example</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Electricity</td><td>Ω: the unit of resistance, ohm</td><td class="ex">4 Ω</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Physics</td><td>ω: angular velocity (angle per second, radians)</td><td class="ex">ω = 2π × number of rotations</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Probability</td><td>Ω: sample space (all possible outcomes)</td><td class="ex">Ω = {heads, tails}</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Why use these symbols?</h4><ol><li>How readily electricity flows through a circuit varies.</li><li>"It's hard for electricity to pass" alone doesn't let you choose a component.</li><li>Resistance is measured in the unit ohm (Ω). If you know voltage and current, you can compute resistance.</li></ol><p class="easy">Simply put, Ω is a gauge of "how tight electricity's passage is."</p></div>
+<div class="mathbox"><h4>The assistant, who finds math formulas hard, asks on the reader's behalf.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>If a 4 Ω resistor is connected to a 12 V battery, how much current flows?</p></div></div><p><b>Seen through school math:</b> Ohm's law (middle school science), inverse proportion</p><table><tr><th>Symbol / piece</th><th>Reading</th><th>Meaning</th></tr><tr><td class="gg">V</td><td>v</td><td>Voltage (volts)</td></tr><tr><td class="gg">I</td><td>eye</td><td>Current (amperes)</td></tr><tr><td class="gg">R</td><td>r</td><td>Resistance (ohms, Ω)</td></tr></table><p><b>Try it with numbers</b></p><div class="calc">Ohm's law: V = I × R → I = V ÷ R<br>12 V, 4 Ω → I = 12 ÷ 4 = 3 A<br>12 V, 6 Ω → I = 12 ÷ 6 = 2 A (higher resistance, less current)<br>Angular velocity preview: 50 turns per second → ω = 2π × 50 ≈ 314 rad/s</div><p>At the same voltage, resistance and current are inversely proportional. The 314 rad/s in the last line matches the motor figure in the scenario.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>Ω is a unit, ω is how fast something turns! Uppercase and lowercase do completely different jobs.</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Read the formula aloud <span>— press each symbol, or press ▶</span></div><div class="rtoks"><button type="button" class="rt" data-r="아이"><span class="sym">I</span><span class="rd">eye</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">equals</span></button><button type="button" class="rt" data-r="십이 볼트"><span class="sym">12 V</span><span class="rd">twelve volts</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">÷</span><span class="rd">divided by</span></button><button type="button" class="rt" data-r="사 옴"><span class="sym">4 Ω</span><span class="rd">four ohms</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">equals</span></button><button type="button" class="rt" data-r="삼 암페어"><span class="sym">3 A</span><span class="rd">three amperes</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Read in order</button><button type="button" class="bt rb-say" data-full="아이 는 십이 볼트 나누기 사 옴 는 삼 암페어">🔊 Listen</button><span class="rb-full" hidden>“I equals twelve volts divided by four ohms equals three amperes”</span></div></div>
+<details class="fold" open><summary class="h4">Dialogue <span class="fh">— a scene where AbaBot rushes and everyone checks together (click to expand)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doctor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doctor</div><p>If you read the motor manual's "ω = 314" as "why 314" or "double-you 314," what then?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop! Double-you! Weight 314!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="Fruit Fly Researcher" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Fruit Fly Researcher</div><p>It has two round bottoms. And the unit is rad/s. It's not weight, it's how fast it turns.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>Right. ω is omega, angular velocity. It means a motor turning 50 times per second.</p></div></div></div></details>
+<div class="workline">Interpretation: a number followed by Ω is the resistance unit "ohm." When rad/s follows ω in a formula, it's angular velocity. Ω in a probability text is the sample space, all outcomes collected.</div>
+<div class="quiz"><div class="q"><p>Quick check · If a 3 Ω resistor is connected to a 9 V battery, what is the current?</p><div class="opts"><button type="button" data-ok="0">27 A</button><button type="button" data-ok="0">12 A</button><button type="button" data-ok="1">3 A</button></div><div class="why">I = V ÷ R = 9 ÷ 3 = 3 A. 27 would be multiplied, 12 would be added.</div></div></div>
+</div></article><section class="ai-sec" id="ai"><div class="ai"><h3>🔍 AI judgment corner — can you trust this answer as is?</h3><p class="aiq">Question: "The tire says 32 psi. What does that mean?"</p><p class="aia">AI's answer: "psi is the Greek letter ψ (psi), meaning the wave function value is 32."</p><div class="talk"><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop! Quantum mechanics on a tire, how cool!</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doctor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doctor</div><p>Would a tire have a wave function printed on it? Check the context first.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>psi is an English unit abbreviation: pounds per square inch, a pressure. 32 psi is about 221 kPa.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="Intern Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Intern Moa</div><p>Same sound doesn't mean same letter! The trident is something only I can recognize.</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="Fruit Fly Researcher" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Fruit Fly Researcher</div><p>AI sometimes mixes things up when sound or spelling matches. Look at what the object is first.</p></div></div></div><p><b>Three checking questions</b></p><ol><li>What object or document is the text printed on? (tire sidewall)</li><li>Is it a Greek letter (ψ) or English letters (psi)?</li><li>Is it standing after a number and serving as a unit?</li></ol></div></section><section class="exam" id="exam" data-pass="4"><div class="eh"><img src="../assets/chars/192/robo_calc.webp" alt="AbaBot" class="exam-who"><div><h3>AbaBot's Part 6 quiz</h3><p>Beep boop! The last four letters quiz. Five questions. Pass and you move on to the Part 7 final special lecture!</p></div></div>
+<div class="q" data-a="1"><p>1. Read φ χ ψ ω in order.</p><div class="opts"><label><input type="radio" name="q0" value="0">ef · ex · why · double-you</label><label><input type="radio" name="q0" value="1">phi · chi · psi · omega</label><label><input type="radio" name="q0" value="2">pie · ksi · psi · omega</label></div><div class="ex">The last four letters are phi, chi, psi, omega. Ksi (ξ) is a letter from Part 4.</div></div><div class="q" data-a="0"><p>2. On a mechanical drawing, what is "φ20"?</p><div class="opts"><label><input type="radio" name="q1" value="0">Diameter 20 mm</label><label><input type="radio" name="q1" value="1">Golden ratio 20</label><label><input type="radio" name="q1" value="2">Phase angle 20°</label></div><div class="ex">On drawings, φ before a number is often used to indicate diameter.</div></div><div class="q" data-a="0"><p>3. Observed 30, expected 20. What is (O − E)² ÷ E?</p><div class="opts"><label><input type="radio" name="q2" value="0">5</label><label><input type="radio" name="q2" value="1">10</label><label><input type="radio" name="q2" value="2">0.5</label></div><div class="ex">(30 − 20)² ÷ 20 = 100 ÷ 20 = 5.</div></div><div class="q" data-a="2"><p>4. What does "35 psi" on a tire mean?</p><div class="opts"><label><input type="radio" name="q3" value="0">The Greek letter psi 35</label><label><input type="radio" name="q3" value="1">Wave function 35</label><label><input type="radio" name="q3" value="2">English pressure unit abbreviation, about 242 kPa</label></div><div class="ex">psi is short for pounds per square inch. 35 × 6.9 ≈ 242 kPa.</div></div><div class="q" data-a="1"><p>5. If an 8 Ω resistor is connected to a 24 V power supply, what is the current?</p><div class="opts"><label><input type="radio" name="q4" value="0">192 A</label><label><input type="radio" name="q4" value="1">3 A</label><label><input type="radio" name="q4" value="2">32 A</label></div><div class="ex">I = 24 ÷ 8 = 3 A.</div></div><div class="btns"><button type="button" class="bt primary ex-grade">Check answers</button><button type="button" class="bt ex-reset">Try again</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop! Passed! You've finished all 24 letters! See you at the Part 7 final special lecture!</p></div></div></div><div class="verdict v-fail" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_sigh.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop… It's okay. The last four letters have many meanings, so everyone takes a while at first. Read the explanation and try again!</p></div></div></div>
+<p class="tip">Scores appear only on this screen and are not saved. You can try again as many times as you like.</p></section></div></main><section id="outro"><div class="wrap"><h2>Summary — what we learned today</h2><div class="talk"><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="Intern Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Intern Moa</div><p>ψ is my trident, χ is the X with a line beneath, ω is the two round bottoms! You can now read all 24 letters by shape!</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="Intern Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Intern Sia</div><p>Summary: φ is the golden ratio, diameter, or phase angle; χ² is the difference from expectation; ψ is the wave function (psi is a unit); Ω is ohm and ω is angular velocity.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_proud.webp" alt="Assistant Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Assistant Haru</div><p>Seeing Ohm's law with the Ω symbol makes circuit experiments feel much more familiar.</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_magic.webp" alt="Doctor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doctor</div><p>We've come all the way from alpha to omega. In Part 7, let's read a whole formula line using the letters we've learned.</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Beep boop… Everyone's become more careful than me. At the final special lecture I'll read slowly too!</p></div></div></div><div class="workline"><a href="part05.html">← Part 5</a> · Next: <a href="part07.html">Part 7 · Graduation Lecture</a> — Read σ² = Σ(x − μ)² / N aloud + the graduation exam</div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">All the symbols, terms, and methods that appear on this page, gathered in one place. Search, tap an item to see its neighbors, and use "Go to explanation" to return to the main text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index as a file with sources. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "parts/part06.html", "nodes": [{"id": "lab:symbol/phi", "type": "Concept", "label": {"ko": "φ·Φ 파이(피)", "en": "Phi"}, "page": "parts/part06.html", "anchor": "#phi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 스물한째 글자. 황금비, 위상각, 정규분포 누적 확률 Φ, 도면의 지름 표기로 쓴다.", "en": "Greek letter, the twenty-first letter. Used for the golden ratio, phase angles, the cumulative normal distribution Φ, and diameter marks on drawings."}}, {"id": "lab:symbol/chi", "type": "Concept", "label": {"ko": "χ 카이", "en": "Chi"}, "page": "parts/part06.html", "anchor": "#chi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 스물두째 글자. 통계의 카이제곱 χ², 물리의 자화율로 쓴다.", "en": "Greek letter, the twenty-second letter. Used for chi-squared χ² in statistics and magnetic susceptibility in physics."}}, {"id": "lab:symbol/psi", "type": "Concept", "label": {"ko": "ψ·Ψ 프사이", "en": "Psi"}, "page": "parts/part06.html", "anchor": "#psi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 스물셋째 글자. 파동함수, 쇄교자속. 타이어의 psi는 영문 단위 약자다.", "en": "Greek letter, the twenty-third letter. Used for wave functions and flux linkage. The psi in tire pressure is an English unit abbreviation."}}, {"id": "lab:symbol/omega", "type": "Concept", "label": {"ko": "ω·Ω 오메가", "en": "Omega"}, "page": "parts/part06.html", "anchor": "#omega", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 마지막 글자. 소문자는 각속도, 대문자는 저항 단위 옴과 표본공간.", "en": "The last Greek letter. Lowercase is angular velocity; uppercase is the ohm unit of resistance and the sample space."}}, {"id": "lab:term/golden-ratio", "type": "Term", "label": {"ko": "황금비", "en": "Golden ratio"}, "page": "parts/part06.html", "anchor": "#phi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "약 1.618. 피보나치 수열의 이웃한 두 수의 비가 다가가는 값.", "en": "About 1.618. The value that the ratio of adjacent Fibonacci numbers approaches."}}, {"id": "lab:term/chi-square", "type": "Term", "label": {"ko": "카이제곱", "en": "Chi-square"}, "page": "parts/part06.html", "anchor": "#chi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "Σ(관찰 − 기대)² ÷ 기대. 기대에서 벗어난 정도.", "en": "Σ(observed − expected)² ÷ expected. How far off from expectation."}}, {"id": "lab:term/psi-unit", "type": "Term", "label": {"ko": "psi(압력 단위)", "en": "Pounds per square inch"}, "page": "parts/part06.html", "anchor": "#psi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "제곱인치당 파운드. 1 psi ≈ 6.9 kPa. 그리스 문자 ψ와 별개.", "en": "Pounds per square inch. 1 psi ≈ 6.9 kPa. Separate from the Greek letter ψ."}}, {"id": "lab:term/ohms-law", "type": "Term", "label": {"ko": "옴의 법칙", "en": "Ohm's law"}, "page": "parts/part06.html", "anchor": "#omega", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "V = I × R. 저항의 단위는 옴(Ω).", "en": "V = I × R. The unit of resistance is the ohm (Ω)."}}, {"id": "lab:method/same-sound-different-letter", "type": "Method", "label": {"ko": "소리가 같아도 글자를 확인하기", "en": "Check the letter, not the sound"}, "page": "parts/part06.html", "anchor": "#ai", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "psi와 ψ처럼 소리가 같아도 글자와 쓰인 자리(단위인지 수식인지)를 먼저 확인한다.", "en": "For symbols like psi and ψ that sound the same, first check the letter and where it appears (unit or formula)."}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation"}, "page": "parts/part06.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:term/golden-ratio", "p": "lab:broader", "o": "lab:symbol/phi", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/chi-square", "p": "lab:broader", "o": "lab:symbol/chi", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/psi-unit", "p": "lab:relatedTo", "o": "lab:symbol/psi", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/ohms-law", "p": "lab:relatedTo", "o": "lab:symbol/omega", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/same-sound-different-letter", "p": "lab:relatedTo", "o": "lab:term/psi-unit", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:symbol/phi", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#phi", "confidence": "medium"}, {"s": "lab:symbol/chi", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#chi", "confidence": "medium"}, {"s": "lab:symbol/psi", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#psi", "confidence": "medium"}, {"s": "lab:symbol/omega", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#omega", "confidence": "medium"}, {"s": "lab:term/psi-unit", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#psi", "confidence": "medium"}, {"s": "lab:term/ohms-law", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#omega", "confidence": "medium"}, {"s": "lab:method/same-sound-different-letter", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#ai", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Part 6 · φ χ ψ ω — phi, chi, psi, omega", "number": "06", "series": "AbaBot's Greek Letter Lecture", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:symbol/phi", "lab:symbol/chi", "lab:symbol/psi", "lab:symbol/omega", "lab:term/golden-ratio"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Part 6 · φ χ ψ ω — phi, chi, psi, omega. AbaBot's Greek letter lecture.", "title_ko": "6부 · φ χ ψ ω — 파이(피)·카이·프사이·오메가", "series_ko": "주판봇의 그리스 문자 특강", "suggestedCitation_ko": "안상선 (2026). 6부 · φ χ ψ ω — 파이(피)·카이·프사이·오메가. 주판봇의 그리스 문자 특강.", "language": ["en"], "translationOf": "part06.html"}</script>
+<footer>
+  <div class="wrap">
+    <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · CEO, M-Robo Inc.</p>
+    <p>The starting point is the infographic "Greek Letters in STEM" by @eeanimation, while the explanations, examples, and practice problems were newly written. Meanings shown in the figures are field conventions, and the same symbol may differ between documents.</p>
+    <p>Character names, settings, and art © Ahn Sangsun. Ad spend, sales, and parts figures are example values for practice. AbaBot's lines are character staging and not investment or business advice.</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"Letters in the text "+d+"solved · correct sentences "+r+"pieces";
+      });
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="This browser does not support reading aloud";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'in detail in Part 1</a>':' ('+p+'— to be covered in Part';
+      var lat=d.latin?' · Uppercase is the same shape as the Latin '+d.latin+'look-alike':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · English <code>'+d.en+'</code> · English pronunciation “'+d.say+'”<br>Main meaning: '+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"Questions "+ok+"correct"+(blank?" (unsolved "+blank+")":"")+(ok>=need?" — Pass!":" — Review the explanation and try again");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="../kg/kgx.en.js"></script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "part07.html", "en": "part07.en.html", "zh": "part07.zh.html", "ja": "part07.ja.html", "uz": "part07.uz.html", "ru": "part07.ru.html", "vi": "part07.vi.html"}, "cur": "zh", "auto": true, "key": "greek_letters_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第7部分 · 结业特训 — 从头到尾读完一行公式 | 算盘宝的希腊字母特训</title>
+<meta name="description" content="希腊字母特训结业篇。大声朗读标准差公式、AI 分析结果页面、工程公式、经济生产函数，并练习解释其含义，最后是 24 个字母的结业考试。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="第7部分 · 结业特训 — 从头到尾读完一行公式 | 算盘宝的希腊字母特训">
+<meta property="og:description" content="希腊字母特训结业篇。大声朗读标准差公式、AI 分析结果页面、工程公式、经济生产函数，并练习解释其含义，最后是 24 个字母的结业考试。">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/parts/part07.zh.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.review30{background:#fff;margin:14px 0;border-left:4px solid var(--gfp)}
+.review30 h4{margin:0 0 6px;color:var(--gfp);font-size:15px}
+.bridge{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f4f0ff;border:1px dashed #b9a6e8;font-size:16px}
+details.fold{margin:18px 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:block;margin:0 0 6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s;color:var(--muted)}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}
+.lk-row{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 14px}
+.lk{margin:0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;text-align:center;padding:6px 4px}
+.lk b{display:block;font:400 40px/1.2 "Noto Serif","Times New Roman",serif}
+.lk figcaption{font-size:12px;line-height:1.4;color:var(--muted)}
+.lk figcaption strong{color:var(--text)}
+@media (max-width:860px){.lk-row{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.lk-row{grid-template-columns:repeat(3,1fr)}}
+/* 실전 연습장 */
+.g-env{color:#0c7a3c}.g-dec{color:#1b5fc4}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pscene .sit{margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}
+.grp{border-radius:12px;padding:12px 14px}
+.grp h5{margin:0 0 8px;font-size:14px}
+.grp.env{background:#eaf7ef;border:1px solid #9fd1b1}.grp.env h5{color:#0c7a3c}
+.grp.dec{background:#eaf1fc;border:1px solid #a9c3ec}.grp.dec h5{color:#1b5fc4}
+.grp label{display:block;font-size:15px;margin:6px 0}
+.grp input[type=range]{width:100%;display:block;margin-top:4px}
+.grp select{display:block;margin-top:4px;font:inherit;padding:4px 6px;border-radius:6px}
+.grp label.chk{display:flex;gap:8px;align-items:center}
+.pscene .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pscene .kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.pscene .kpi b{display:block;font-size:20px}
+.pscene .kpi span{font-size:12px;color:var(--muted)}
+.pscene .kpi.good{border-color:#5fb882;background:#eaf7ef}.pscene .kpi.mid{border-color:#e4c46a;background:#fdf7e6}.pscene .kpi.bad{border-color:#e3a3a3;background:#fdeeee}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{margin:0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px}
+.gr svg{width:100%;height:auto;display:block}
+.gr .ax{stroke:#8a95a0;stroke-width:1}.gr .al{font-size:11px;fill:#5b6670}
+.gr .fit{stroke:#1b5fc4;stroke-width:2.5}.gr .ref{stroke:#8a95a0;stroke-width:1.5;stroke-dasharray:5 4}.gr .ref2{stroke:#0c7a3c;stroke-width:2;stroke-dasharray:6 4}
+.gr .dot{fill:#1b5fc4}.gr .hol{fill:#d9534f}.gr .off{opacity:.25}
+.gr .pos{fill:#7fb2ef}.gr .neg{fill:#f0a5a5}.gr .band{fill:#dfeafb}.gr .mu{stroke:#d9534f;stroke-width:2}
+.gcap{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.missions{list-style:none;padding:0;margin:12px 0}
+.missions li{border:1px dashed #c9d4e4;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.missions li small{display:block;color:var(--muted);font-size:13px}
+.missions li.pass{border-style:solid;border-color:#5fb882;background:#eaf7ef}
+.missions .st{font-weight:700;color:#0c7a3c}
+.back{font-size:14px}
+.wrapup{margin:40px 0 20px;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.wrapup h3{margin:0 0 8px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}.pscene .kpis{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}
+section.pscene{padding:0;border:0}
+.pscene[hidden]{display:none}
+section.wrapup{padding:16px 18px}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="第7部分 · 结业特训 — 从头到尾读完一行公式 | 算盘宝的希腊字母特训">
+<meta name="dc.title" content="第7部分 · 结业特训 — 从头到尾读完一行公式 | 算盘宝的希腊字母特训">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="算盘宝的希腊字母特训">
+
+<link rel="alternate" hreflang="ko" href="part07.html"><link rel="alternate" hreflang="en" href="part07.en.html"><link rel="alternate" hreflang="zh-CN" href="part07.zh.html"><link rel="alternate" hreflang="ja" href="part07.ja.html"><link rel="alternate" hreflang="uz" href="part07.uz.html"><link rel="alternate" hreflang="ru" href="part07.ru.html"><link rel="alternate" hreflang="vi" href="part07.vi.html"><link rel="alternate" hreflang="x-default" href="part07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="目录"><div class="wrap"><a class="brand" href="../index.html">算盘宝的<b>希腊字母</b> <span>特训</span></a><div class="links"><a href="../index.html">目录</a><a href="../parts/part00.html">第0部分</a><a href="../parts/part01.html">第1部分</a><a href="../parts/part02.html">第2部分</a><a href="../parts/part03.html">第3部分</a><a href="../parts/part04.html">第4部分</a><a href="../parts/part05.html">第5部分</a><a href="../parts/part06.html">第6部分</a><a href="../parts/part07.html" class="on">第7部分</a><a href="../practice/index.html">练习场</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover has-art gimg"><img class="art" src="../assets/img/cover_part07.webp" alt="哈鲁、西娅、茉雅捧着系着丝带的结业证书开心地笑，算盘宝戴着学士帽举着算盘，博士拍手，果蝇研究员撒彩纸的结业典礼像素画。" width="1600" height="900" fetchpriority="high"><div class="ov" aria-hidden="true"><i style="left:15.6%;top:14.2%;--fs:5.5">α</i><i style="left:26.1%;top:14.2%;--fs:5.5">Σ</i><i style="left:36.4%;top:14.2%;--fs:5.5">π</i><i style="left:46.8%;top:14.2%;--fs:5.5">ω</i><i style="left:30.6%;top:32.8%;--fs:4">α … ω</i></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · 算盘宝的希腊字母特训</div><h1>第7部分 · 结业特训<small>用学过的 24 个字母整行读出公式 + 结业考试</small></h1><p class="lead">你已经学完了 24 个字母。最后这节课不再是一个字母一个字母地看，而是把整行公式从头到尾大声读出来。统计、AI 分析结果、工程和经济公式，我们一个个读，最后参加 10 题的结业考试。</p><div class="btns"><a class="bt primary" href="#variance">▶ 从第 1 步开始</a><a class="bt" href="../index.html">回目录</a><a class="bt" href="#exam">✎ 小测验</a></div></div><div class="log" aria-label="研究室对话"><div class="lab">[LOG] 特训教室 · 下午2点</div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟！结业特训开始！今天不是一个字母一个字母地看，而是一整行一整行地读。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>终于要把 σ² = Σ(x − μ)² / N 从头到尾读一遍了。</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_cheer.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>形状已经都认识了，大声朗读交给我，我第一名！</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_smile.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>工程公式 ω = 2πf 也在今天出场，四个字母挤在一行里！</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_front.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>能读出来，就能去问问题。今天是最后一次练习。</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>给初次来的你——用三句话概括本页</h2>
+<div class="first3"><div class="box"><h3>学什么</h3><p>把学过的希腊字母混合在一行公式里，大声读出来，并说出每个部分的含义。</p></div><div class="box"><h3>为什么重要</h3><p>真实文档中的公式通常不是单个字母，而是多种符号混合在一行里。能读完一整行，才能看懂报告和 AI 结果。</p></div><div class="box"><h3>在工作中</h3><p>看到 “σ² = 2.67”、“<span class="hat">β</span> = 3.1 (ν = 9)”、“ω = 2πf”，你就能读完整行，并说出需要确认什么。</p></div></div>
+<p>不懂公式或代码也没关系。每个字母都按<b>情境 → 用语言讲解的原理 → 字形 → 含义 → 小数字示例</b>的顺序进行。卡住时可以停下来。第一次看符号时，大家都会盯很久。</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">30 秒复习 — 今天要再见的字母</h3><div class="tblwrap"><table class="mini"><tr><td><b>σ · Σ · μ（第3·5部分）</b></td><td>标准差 · 求和 · 平均值</td></tr><tr><td><b>α · β · ε · <span class="hat">θ</span>（第1·2部分）</b></td><td>截距（或显著性水平） · 斜率 · 误差项 · 估计值</td></tr><tr><td><b>ρ · ν（第4·5部分）</b></td><td>相关系数 · 自由度</td></tr><tr><td><b>ω · π · λ · η（第2·3·4·6部分）</b></td><td>角速度 · 圆周率 · 波长 · 效率</td></tr></table></div><p style="margin:8px 0 0;font-size:15px">如果想从头复习，<a href="part00.html">第0部分 入门</a>里的 24 字母表最快。</p></div>
+<details><summary>本页出现的英文名词解释</summary><div class="in"><dl class="abbr"><dt>variance</dt><dd>方差 σ²。偏离距离平方后的平均值</dd><dt>standard deviation</dt><dd>标准差 σ。方差的平方根</dd><dt>hat (^)</dt><dd>估计值标记。<span class="hat">β</span>读作“贝塔帽”，即根据数据推测的斜率</dd><dt>production function</dt><dd>生产函数。输入资本和劳动，计算能产出多少</dd></dl></div></details></div></section><section id="cast"><div class="wrap"><h2>登场人物</h2><p class="sub">一位讲师、三位学员、两位旁观者。</p><div class="cast"><div class="c"><img src="../assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>算盘宝</b><span>今天的讲师。讲解快速而自信，但有时会太急。</span></div></div><div class="c"><img src="../assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>助手 Haru</b><span>询问工程、物理含义的角色。公式框中的问题也由 Haru 提出。</span></div></div><div class="c"><img src="../assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>实习生西娅</b><span>询问统计、经济含义的角色。整理得很好。</span></div></div><div class="c"><img src="../assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>实习生茉雅</b><span>负责指出容易混淆的形状。插曲之后，已经对找出相似字符很有信心了。</span></div></div><div class="c"><img src="../assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>博士</b><span>在后面旁听的观察员。讲解太快时会叫停，并抛出确认结果的问题。</span></div></div><div class="c"><img src="../assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>果蝇研究员</b><span>质疑担当。口头禅是“那真的吗？”</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>全局图——现在位于哪里</h2><p class="mapline">上一节：<b>第6部分</b> → 本节：<b>第7部分 · 结业特训</b> → 下一节：<b>实战练习场</b></p><ol class="route-list"><li class="rp"><a href="part00.html">第0部 · 导学</a><small>为什么用一个字母表示，24字母全表</small></li><li class="rp"><a href="part01.html">第1部 · α β γ δ</a><small>大小写两种形式都会用到的情况</small></li><li class="rp"><a href="part02.html">第2部 · ε ζ η θ</a><small>误差项、效率、参数</small></li><li class="rp"><a href="part03.html">第3部 · ι κ λ μ</a><small>同一个 λ 分化为多种含义的例子</small></li><li class="rp"><a href="part04.html">第4部 · ν ξ ο π</a><small>与英文字母相似而容易混淆的字母</small></li><li class="rp"><a href="part05.html">第5部 · ρ σ τ υ</a><small>σ 与 Σ，标准差与求和符号</small></li><li class="rp"><a href="part06.html">第6部 · φ χ ψ ω</a><small>χ² 分布，ω 与 Ω</small></li><li class="rp on"><a href="part07.html">第7部 · 结业特训</a><small>出声读出 σ² = Σ(x − μ)² / N，并进行结业测验</small></li><li class="rp"><a href="../practice/index.html">最后一章 · 实战练习室</a><small>用学过的符号亲手操作数字的四个场景</small></li></ol></div></section><main id="parts"><div class="wrap"><article class="card level" id="variance">
+<div class="ch"><div><h3>第1步 · 统计公式 — σ² = Σ(x − μ)² / N</h3><span class="cmd">方法：从外到内，一次一个符号</span></div><span class="cnum">步骤1/4</span></div><div class="cbody">
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>这是第5部分留下的标准差的完整公式。σ² = Σ(x − μ)² / N。有五种符号混在一起，应该从哪里开始读呢？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>长公式先读“要求什么”（左边），右边从括号内侧往外读。这个公式的计算顺序是：“每个值离平均值的距离 → 平方 → 求和 → 除以个数”。</p></div></div>
+<details class="fold" open><summary class="h4">每块的含义 — 在第几部分学过 <span class="fh">（5项 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>说明者</th><th>符号</th><th>含义</th><th>备注</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>σ²</td><td>方差（西格玛平方）</td><td class="ex">要求的值</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>Σ</td><td>求和（大写西格玛）</td><td class="ex">第5部分</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>x − μ</td><td>每个值减去平均值</td><td class="ex">离开的距离</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>( )²</td><td>平方 — 为了不让 + 和 − 相互抵消</td><td class="ex">第6部分 χ² 的同样理由</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>/ N</td><td>除以数据个数</td><td class="ex">求平均</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>想衡量“离散程度”，但如果直接把离平均值的距离加起来，+ 和 − 会抵消，总是 0。</li><li>总是 0 的值无法比较离散程度。</li><li>把距离平方后变成全是正数再求平均（方差 σ²）。为了把单位还原，最后再开平方（标准差 σ）。</li></ol><p class="easy">简单说，就是“把离开的距离不抵消地加起来求平均”。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>用数据 2、4、6 能从头到尾算一遍吗？</p></div></div><p><b>学校数学的对应内容：</b>平均数，平方与平方根（初中）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">x</td><td>艾克斯（x）</td><td>各数据值：2、4、6</td></tr><tr><td class="gg">μ</td><td>缪</td><td>平均值 = 12 ÷ 3 = 4</td></tr><tr><td class="gg">N</td><td>n</td><td>数据个数 = 3</td></tr></table><p><b>用数字试一试</b></p><div class="calc">① 离开的距离 x − μ：2 − 4 = −2，4 − 4 = 0，6 − 4 = 2<br>② 平方：4、0、4<br>③ 求和 Σ：4 + 0 + 4 = 8<br>④ 除以个数：σ² = 8 ÷ 3 ≈ 2.67<br>⑤ 开平方：σ = √2.67 ≈ 1.63</div><p>在 ① 直接相加会得到 −2 + 0 + 2 = 0，所以在 ② 要平方。用样本推测总体时，也常用 N − 1（第4部分的自由度 ν）来代替 N。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>分成五步就不可怕了！第1部分开始学的字母都聚在这里了。</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="시그마 제곱"><span class="sym">σ²</span><span class="rd">西格玛平方</span></button><button type="button" class="rt" data-r="은"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="시그마"><span class="sym">Σ</span><span class="rd">西格玛</span></button><button type="button" class="rt" data-r="엑스 빼기 뮤의 제곱"><span class="sym">(x − μ)²</span><span class="rd">x 减 μ 的平方</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">/</span><span class="rd">除以</span></button><button type="button" class="rt" data-r="엔"><span class="sym">N</span><span class="rd">N</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="시그마 제곱 은 시그마 엑스 빼기 뮤의 제곱 나누기 엔">🔊 语音播放</button><span class="rb-full" hidden>“西格玛平方 等于 西格玛 x 减 μ 的平方 除以 N”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>计算结果是 “2.67”，在报告里写 “标准差 2.67” 可以吗？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟！有西格玛，那就是标准差 2.67！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>真的吗？左边是 σ²，带着平方呢。有平方的就是方差。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>对。2.67 是方差 σ²，标准差 σ 是开平方后的 1.63。仅仅一个平方符号，值就不同了。</p></div></div></div></details>
+<div class="workline">解读：σ² = 2.67 是方差，σ = 1.63 是标准差。如果在报告中混用，离散程度就会被夸大或缩小。</div>
+<p class="tip">这里是把全部数据（总体）都拿到的情况，所以除以 N。</p>
+<div class="quiz"><div class="q"><p>小测验 · 数据 1、3、5 的方差 σ² 是多少？（平均值 3）</p><div class="opts"><button type="button" data-ok="0">0</button><button type="button" data-ok="1">8/3 ≈ 2.67</button><button type="button" data-ok="0">9</button></div><div class="why">离开的距离 −2、0、2 → 平方 4、0、4 → 和 8 → 8 ÷ 3 ≈ 2.67。不平方直接加会得到 0。</div></div></div>
+</div></article><article class="card level" id="ai-output">
+<div class="ch"><div><h3>第2步 · 读懂 AI 分析结果页面</h3><span class="cmd">日常：AI 给出的回归分析摘要</span></div><span class="cnum">第 2/4 步</span></div><div class="cbody">
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>我让 AI 分析广告费和销售额数据，它给出了这样的摘要：“y = α + βx + ε， <span class="hat">β</span> = 3.1， ρ = 0.82， ν = 9， 在 α = 0.05 下显著”。你能从头到尾读完这一行吗？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>结果页面是好几个部分学过的符号挤在一行里。每个符号加上“来自哪一部分、是什么”来读，含义就连起来了。特别是同一个字母出现两次时（这里是 α），要分别确认它的含义。</p></div></div>
+<details class="fold" open><summary class="h4">每块的含义 — 在第几部分学过 <span class="fh">（5项 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>说明者</th><th>符号</th><th>含义</th><th>备注</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>y = α + βx + ε</td><td>直线 + 未解释的剩余部分（第1·2部分）</td><td class="ex">模型</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td><span class="hat">β</span> = 3.1</td><td>根据数据估计的斜率（第1·2部分）</td><td class="ex">广告费每增加 1，销售额平均增加 3.1</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>ρ = 0.82</td><td>一起升降的程度，不是原因（第5部分）</td><td class="ex">相关</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>ν = 9</td><td>自由度（第4部分）</td><td class="ex">10 个数据</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>α = 0.05</td><td>显著性水平 — 与公式里的 α（截距）含义不同（第1部分）</td><td class="ex">风险限度</td></tr></table></div></details>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="와이"><span class="sym">y</span><span class="rd">瓦伊</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="알파"><span class="sym">α</span><span class="rd">阿尔法</span></button><button type="button" class="rt" data-r="더하기"><span class="sym">+</span><span class="rd">加</span></button><button type="button" class="rt" data-r="베타 엑스"><span class="sym">βx</span><span class="rd">贝塔 伊克斯</span></button><button type="button" class="rt" data-r="더하기"><span class="sym">+</span><span class="rd">加</span></button><button type="button" class="rt" data-r="엡실론"><span class="sym">ε</span><span class="rd">艾普西隆</span></button><button type="button" class="rt" data-r="쉼표"><span class="sym">,</span><span class="rd">逗号</span></button><button type="button" class="rt" data-r="베타 햇"><span class="sym"><span class="hat">β</span></span><span class="rd">贝塔帽</span></button><button type="button" class="rt" data-r="은"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="삼점일"><span class="sym">3.1</span><span class="rd">三点一</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="와이 는 알파 더하기 베타 엑스 더하기 엡실론 쉼표 베타 햇 은 삼점일">🔊 语音播放</button><span class="rb-full" hidden>“y 等于 阿尔法 加 贝塔 x 加 艾普西隆 逗号 贝塔帽 等于 三点一”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>这一行摘要中，最需要小心读的是哪里？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟！ρ = 0.82！广告让销售额的 82% 增长了！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>第5部分学过啊。ρ 不能换算成百分比，也不是原因。而且 α 出现了两次。</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>整理好了。公式里的 α 是截距，末尾的 α = 0.05 是显著性水平。同一个字母，含义不同，就在一行里并存。</p></div></div></div></details>
+<div class="workline">解读：“用 10 个数据（ν = 9）来看，广告费每增加 1，销售额平均大约增加 3.1（<span class="hat">β</span>），两者大致一起明显变化（ρ），而这个结果在 5% 的风险限度（α）下不太可能是偶然。”这并不是断定原因。</div>
+<p class="tip">这里重点是读懂符号。“显著”的具体判断过程留给统计课程。</p>
+<div class="quiz"><div class="q"><p>小测验 · 这个摘要中 α 出现了两次。下列哪个说法正确？</p><div class="opts"><button type="button" data-ok="0">两个都是显著性水平</button><button type="button" data-ok="0">两个都是截距</button><button type="button" data-ok="1">公式里的 α 是截距，末尾的 α = 0.05 是显著性水平</button></div><div class="why">同一个字母，位置不同含义不同。公式里的 α 是 x 为 0 时的值（截距），末尾的 α 是风险限度。</div></div></div>
+</div></article><article class="card level" id="engineering">
+<div class="ch"><div><h3>第3步 · 工程公式 — ω = 2πf</h3><span class="cmd">日常：电机 · 电 · 声音</span></div><span class="cnum">第 3/4 步</span></div><div class="cbody">
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>电机说明书上写着 “ω = 2πf”。四个字母（ω、π、f 和数字 2）挤在一行里。大声读出来，并能算出 1 秒转 50 圈的电机的 ω 吗？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>一圈的角度是 2π（弧度）。每秒转 f 圈，那么每秒转过的角度就是 2π × f。这个值就是角速度 ω。第6部分的 ω、第4部分的 π、第3部分的频率都挤在一行里了。</p></div></div>
+<details class="fold" open><summary class="h4">每块的含义 — 在第几部分学过的字母 <span class="fh">（3项 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>说明者</th><th>符号</th><th>含义</th><th>备注</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>ω</td><td>角速度，每秒转过的角度（第6部分）</td><td class="ex">rad/s</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>π</td><td>圆周率 — 一圈 = 2π 弧度（第4部分）</td><td class="ex">≈ 3.14</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>f</td><td>频率 · 转数，每秒多少次（第3部分的 λ = v/f 中也出现）</td><td class="ex">Hz</td></tr></table></div></details>
+<div class="two">
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>2πf 的乘法顺序我总是搞混。能用数字演示一次吗？</p></div></div><p><b>用学校数学来看：</b>圆、角度（弧度）、乘法</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">2π</td><td>这个圆周率</td><td>一圈的角度 ≈ 6.28</td></tr><tr><td class="gg">f</td><td>f</td><td>每秒转的圈数</td></tr><tr><td class="gg">ω</td><td>欧米伽</td><td>每秒转过的角度</td></tr></table><p><b>用数字试一试</b></p><div class="calc">f = 1 → ω = 2 × 3.14 × 1 ≈ 6.28 rad/s<br>f = 50 → ω = 2 × 3.14 × 50 ≈ 314 rad/s<br>同一个 50 Hz 声音的波长（第3部分）：λ = 340 ÷ 50 = 6.8 m</div><p>第6部分欧米伽那一步里的 “314 rad/s” 就是这样算出来的。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>只要知道一圈是 2π 就够了。原来第6部分看到的 314 是从这里来的！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="오메가"><span class="sym">ω</span><span class="rd">欧米伽</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="이"><span class="sym">2</span><span class="rd">二</span></button><button type="button" class="rt" data-r="파이"><span class="sym">π</span><span class="rd">派</span></button><button type="button" class="rt" data-r="에프"><span class="sym">f</span><span class="rd">f</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="오메가 는 이 파이 에프">🔊 语音播放</button><span class="rb-full" hidden>“欧米伽 等于 二 派 f”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>有人把 “ω = 2πf” 读成了 “哇 等于 二 派 艾夫”。哪里错了？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟… 其实我一开始也那样读。ω 当成 w，π 当成 n……</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>底部圆圆的是欧米伽，带屋顶的门是派。第6、4部分就是这样区分的。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>正确读法是 “欧米伽等于二派 f”。1 秒转 50 圈就是约 314 rad/s。</p></div></div></div></details>
+<div class="workline">解读：“ω = 2πf” 的意思是“每秒转过的角度 = 一圈的角度（2π）乘以每秒的圈数”。</div>
+<div class="quiz"><div class="q"><p>小测验 · 每秒转 10 圈的轮子的角速度 ω 是多少？（π ≈ 3.14）</p><div class="opts"><button type="button" data-ok="1">约 62.8 rad/s</button><button type="button" data-ok="0">约 31.4 rad/s</button><button type="button" data-ok="0">约 15.14 rad/s</button></div><div class="why">ω = 2 × 3.14 × 10 = 62.8 rad/s。漏掉 2 就会得到 31.4。</div></div></div>
+</div></article><article class="card level" id="economics">
+<div class="ch"><div><h3>第4步 · 经济公式 — Y = K^α L^(1−α)</h3><span class="cmd">日常：工厂的产量</span></div><span class="cnum">第 4/4 步</span></div><div class="cbody">
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>经济报告里有一个生产函数 “Y = K^α L^(1−α)”。这正是第1部分说 α 是“资本所占份额”的那个公式。能从头读完并代入数字试试吗？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>产量（Y）是由资本（K，如机器、设备）和劳动（L，工人的工作）生产出来的。α 是资本一方的份额，1 − α 是劳动一方的份额，两者相加为 1。指数（肩上的数字）表示这个份额。</p></div></div>
+<details class="fold" open><summary class="h4">每块的含义 — 在第几部分学过的字母 <span class="fh">（4项 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>说明者</th><th>符号</th><th>含义</th><th>备注</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>Y</td><td>产量（英文）</td><td class="ex">产出</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>K · L</td><td>资本 · 劳动（英文）</td><td class="ex">投入</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>α</td><td>资本的份额（第1部分）</td><td class="ex">通常在 0 到 1 之间</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>1 − α</td><td>劳动的份额</td><td class="ex">与 α 相加为 1</td></tr></table></div></details>
+<div class="two">
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>如果肩上的 α 是 0.5，这是在做什么计算？</p></div></div><p><b>用学校数学来看：</b>指数与平方根（初中·高中 — a 的 0.5 次方 = √a）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">K^α</td><td>K 的阿尔法次方</td><td>资本的 α 次方</td></tr><tr><td class="gg">L^(1−α)</td><td>L 的（1 减阿尔法）次方</td><td>劳动的（1 − α）次方</td></tr><tr><td class="gg">α = 0.5</td><td></td><td>等于平方根</td></tr></table><p><b>用数字试一试</b></p><div class="calc">α = 0.5，K = 4，L = 9<br>K^0.5 = √4 = 2，L^0.5 = √9 = 3<br>Y = 2 × 3 = 6<br>若 K 和 L 都翻倍（8、18），则 Y = √8 × √18 = √144 = 12 → 产量也翻倍</div><p>数字只是练习用的示例值。如果把两份额相加定为 1，那么所有投入翻倍时产量也恰好翻倍。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>原来肩上的数字是“份额”。两者都翻倍，产量也翻倍，很清楚！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="와이"><span class="sym">Y</span><span class="rd">Y</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="케이의 알파 제곱"><span class="sym">K^α</span><span class="rd">K 的阿尔法次方</span></button><button type="button" class="rt" data-r="엘의 일 빼기 알파 제곱"><span class="sym">L^(1−α)</span><span class="rd">L 的（1 减阿尔法）次方</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="와이 는 케이의 알파 제곱 엘의 일 빼기 알파 제곱">🔊 语音播放</button><span class="rb-full" hidden>“Y 等于 K 的阿尔法次方 乘以 L 的（1 减阿尔法）次方”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>如果 α = 0.3，那么说“资本直接生产了 30% 的产量”对吗？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_coin.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟！30% 是机器生产的，70% 是人生产的！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>真的吗？这只是模型里的“份额”，并不是数过实际工厂里谁生产了多少个。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>对。α 是在这个模型里分配给资本一方的份额。应该同时写明这是一个简化的模型。</p></div></div></div></details>
+<div class="workline">解读：“α = 0.3” 的意思是“在这个模型中，把产出中 30% 的贡献算作资本一方”。模型的假设变了，数字也会变。</div>
+<p class="tip">这里为了计算方便，只用了 α = 0.5 这样容易算的值。</p>
+<div class="quiz"><div class="q"><p>小测验 · 若 α = 0.5，K = 16，L = 4，则 Y 是多少？</p><div class="opts"><button type="button" data-ok="0">20</button><button type="button" data-ok="0">64</button><button type="button" data-ok="1">8</button></div><div class="why">√16 × √4 = 4 × 2 = 8。20 是相加的值，64 是相乘的值。</div></div></div>
+</div></article><section class="ai-sec" id="ai"><div class="ai"><h3>🔍 AI 判断角 — 最后检查</h3><p class="aiq">问题：“σ² = 2.67 出来了。那数据平均离平均值有多远？”</p><p class="aia">AI 的回答：“数值平均离平均值 2.67 左右。”</p><div class="talk"><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟！解释得很干净！</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>它解释的是 σ 还是 σ²？</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>“平均离平均值多远”是标准差 σ 的解释。σ² = 2.67 时，σ ≈ 1.63，所以应该说“约 1.63”。</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>漏掉一个小小的 “²”，答案就会偏大 1.6 倍以上。这节特训的结论就是：直到最后也要逐个看清每个符号。</p></div></div></div><p><b>三个确认问题</b></p><ol><li>符号上有没有平方（²）、帽子（^）、下标？</li><li>AI 解释的含义和符号一致吗？（σ² 是方差，σ 是标准差）</li><li>数值的单位对吗？（方差的单位是原单位的平方）</li></ol></div></section><section class="exam" id="exam" data-pass="8"><div class="eh"><img src="../assets/chars/192/robo_calc.webp" alt="主判宝" class="exam-who"><div><h3>算盘宝的结业考试 — 24 个字母综合</h3><p>嘟嘟！10 道题。答对 8 道以上就算结业！慢慢来，逐个符号看哦！</p></div></div>
+<div class="q" data-a="1"><p>1. 希腊字母的第一个字母和最后一个字母分别读作？</p><div class="opts"><label><input type="radio" name="q0" value="0">α 阿尔法，ψ 普赛</label><label><input type="radio" name="q0" value="1">α 阿尔法，ω 欧米伽</label><label><input type="radio" name="q0" value="2">a 诶，z 贼德</label></div><div class="ex">“阿尔法和欧米伽”意为开头和结尾。（第0部分）</div></div><div class="q" data-a="0"><p>2. 在 y = α + βx 中，β 的含义是？</p><div class="opts"><label><input type="radio" name="q1" value="0">x 每增加 1，y 增加的量（斜率）</label><label><input type="radio" name="q1" value="1">误差项</label><label><input type="radio" name="q1" value="2">显著性水平</label></div><div class="ex">β 是斜率。（第1部分）</div></div><div class="q" data-a="0"><p>3. 表示“模型没能预测准的剩余部分”的符号是？</p><div class="opts"><label><input type="radio" name="q2" value="0">ε 艾普西隆</label><label><input type="radio" name="q2" value="1">η 伊塔</label><label><input type="radio" name="q2" value="2">ζ 泽塔</label></div><div class="ex">误差项 ε。η 是效率，ζ 是阻尼比/泽塔函数。（第2部分）</div></div><div class="q" data-a="2"><p>4. θ 与 <span class="hat">θ</span> 的区别是？</p><div class="opts"><label><input type="radio" name="q3" value="0">θ 是角度，<span class="hat">θ</span> 是概率</label><label><input type="radio" name="q3" value="1">两者相同</label><label><input type="radio" name="q3" value="2">θ 是真值，<span class="hat">θ</span> 是根据数据推测的值</label></div><div class="ex">帽子（^）表示“推测值”。（第2部分）</div></div><div class="q" data-a="1"><p>5. 呼叫中心文档中的 “λ = 12 次/小时” 是什么？</p><div class="opts"><label><input type="radio" name="q4" value="0">波长</label><label><input type="radio" name="q4" value="1">平均发生次数</label><label><input type="radio" name="q4" value="2">特征值</label></div><div class="ex">“次/小时” 是次数。看单位就能判断。（第3部分）</div></div><div class="q" data-a="1"><p>6. 5 mm 等于多少 μm？</p><div class="opts"><label><input type="radio" name="q5" value="0">0.005 μm</label><label><input type="radio" name="q5" value="1">5000 μm</label><label><input type="radio" name="q5" value="2">500 μm</label></div><div class="ex">mm → μm 要乘以 1000。（第3部分）</div></div><div class="q" data-a="0"><p>7. 实验笔记中的 “v = 3 m/s” 里的 v 是？</p><div class="opts"><label><input type="radio" name="q6" value="0">英文字母 v，速度</label><label><input type="radio" name="q6" value="1">希腊字母 ν，频率</label><label><input type="radio" name="q6" value="2">希腊字母 υ</label></div><div class="ex">单位 m/s 说明它是速度。（第4部分）</div></div><div class="q" data-a="2"><p>8. 对 “ρ = 0.8” 的正确解释是？</p><div class="opts"><label><input type="radio" name="q7" value="0">80% 由它决定</label><label><input type="radio" name="q7" value="1">原因和结果已被确认</label><label><input type="radio" name="q7" value="2">两个值较强地一起升降</label></div><div class="ex">相关不是原因，也不是百分比。（第5部分）</div></div><div class="q" data-a="1"><p>9. 下面那个“底下伸出一笔”的字母及其典型用途是？</p><div class="opts"><label><input type="radio" name="q8" value="0">x 艾克斯，乘号</label><label><input type="radio" name="q8" value="1">χ 卡伊，卡方</label><label><input type="radio" name="q8" value="2">ξ 克赛伊，期望值</label></div><div class="ex">一笔伸到线下方的字母是 χ。（第0部分插话、第6部分）</div></div><div class="q" data-a="2"><p>10. 若 σ² = 9，则标准差 σ 是？</p><div class="opts"><label><input type="radio" name="q9" value="0">9</label><label><input type="radio" name="q9" value="1">81</label><label><input type="radio" name="q9" value="2">3</label></div><div class="ex">σ = √9 = 3。σ² 是方差。（第7部分）</div></div><div class="btns"><button type="button" class="bt primary ex-grade">评分</button><button type="button" class="bt ex-reset">重新作答</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟！恭喜结业！从 α 到 ω，现在任何公式都能大声读出来了！</p></div></div></div><div class="verdict v-fail" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_sigh.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟… 没关系。我在做错的题旁边标了所在的部分。只要复习那一部分再回来就行。</p></div></div></div>
+<p class="tip">分数只在这个界面显示，不会保存。想做几次都可以。</p></section></div></main><section id="outro"><div class="wrap"><h2>总结——今天学到的内容</h2><div class="talk"><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>从三叉戟开始，到 24 个字母全部走完！以后请叫我“读法担当”而不是“形状担当”！</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>整理：从左往右，先括号内侧，相同的字母每次都要重新确认在该位置的含义。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_proud.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>大声读出 ω = 2πf 的那一刻最有成就感。</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_magic.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>恭喜结业。认得符号，就不会跳过；先确认领域，再理解含义。这两点就是这节特训的全部。</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟嘟… 我也通过这次特训学会了“不着急”。下一步我们去实战练习场，亲手拨动数字看看吧！</p></div></div></div><div class="workline"><a href="part06.html">← 第6部分</a> · 下一步：<a href="../practice/index.html">最后一章 · 实战练习场</a> — 用学过的符号亲手拨动数字的四个场景</div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">把本页出现的符号、术语、方法汇总在一处。可以搜索，点击条目查看相邻关系，并用“前往查看讲解”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">可连同出处一起下载知识索引文件。适用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及多页合并（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "parts/part07.html", "nodes": [{"id": "lab:term/variance", "type": "Term", "label": {"ko": "분산 σ²", "en": "Variance", "zh": "方差 σ²"}, "page": "parts/part07.html", "anchor": "#variance", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "평균에서 떨어진 거리를 제곱해 평균 낸 값. 제곱근이 표준편차 σ.", "zh": "偏离平均值的距离平方后的平均值。它的平方根就是标准差 σ。"}}, {"id": "lab:method/read-equation-outside-in", "type": "Method", "label": {"ko": "수식 한 줄 읽는 순서", "en": "Reading an equation", "zh": "读懂一行公式的顺序"}, "page": "parts/part07.html", "anchor": "#variance", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "왼쪽(구하는 값)부터, 오른쪽은 괄호 안쪽부터 바깥으로 읽는다.", "zh": "先看左边（要求的值），右边从括号内侧往外读。"}}, {"id": "lab:method/same-letter-two-roles", "type": "Method", "label": {"ko": "한 줄 안의 같은 글자 구별하기", "en": "Same letter, two roles", "zh": "分辨一行中的相同字母"}, "page": "parts/part07.html", "anchor": "#ai-output", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "AI 결과의 α처럼 같은 글자가 두 번 나오면 자리마다 뜻을 따로 확인한다.", "zh": "像 AI 结果里的 α 那样出现两次时，按位置分别确认含义。"}}, {"id": "lab:term/angular-velocity-formula", "type": "Term", "label": {"ko": "ω = 2πf", "en": "Angular velocity"}, "page": "parts/part07.html", "anchor": "#engineering", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "1초에 도는 각도 = 한 바퀴 각도 2π × 1초당 바퀴 수.", "zh": "每秒转过的角度 = 一圈的角度 2π × 每秒的圈数。"}}, {"id": "lab:term/production-function", "type": "Term", "label": {"ko": "생산함수", "en": "Production function", "zh": "生产函数"}, "page": "parts/part07.html", "anchor": "#economics", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "Y = K^α L^(1−α). α는 자본의 몫, 1 − α는 노동의 몫.", "zh": "Y = K^α L^(1−α)。α 是资本的份额，1 − α 是劳动的份额。"}}, {"id": "lab:method/check-superscripts", "type": "Method", "label": {"ko": "제곱·모자·첨자까지 확인하기", "en": "Check superscripts and hats", "zh": "检查平方、帽子和下标"}, "page": "parts/part07.html", "anchor": "#ai", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "σ와 σ², θ와 θ̂처럼 작은 표시 하나가 뜻과 값을 바꾼다.", "zh": "σ 与 σ²、θ 与 θ̂ 这样的小标记，会改变含义和数值。"}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation", "zh": "数学符号"}, "page": "parts/part07.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:method/read-equation-outside-in", "p": "lab:relatedTo", "o": "lab:term/variance", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/check-superscripts", "p": "lab:relatedTo", "o": "lab:term/variance", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/same-letter-two-roles", "p": "lab:relatedTo", "o": "lab:term/production-function", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/variance", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#variance", "confidence": "medium"}, {"s": "lab:method/read-equation-outside-in", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#variance", "confidence": "medium"}, {"s": "lab:method/same-letter-two-roles", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#ai-output", "confidence": "medium"}, {"s": "lab:term/angular-velocity-formula", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#engineering", "confidence": "medium"}, {"s": "lab:term/production-function", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#economics", "confidence": "medium"}, {"s": "lab:method/check-superscripts", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#ai", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "第7部分 · 结业特训 — 从头到尾读完一行公式", "number": "07", "series": "算盘宝的希腊字母特训", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/variance", "lab:method/read-equation-outside-in", "lab:method/same-letter-two-roles", "lab:term/angular-velocity-formula", "lab:term/production-function"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安尚善 (2026)。第7部分 · 结业特训 — 从头到尾读完一行公式。算盘宝的希腊字母特训。", "title_ko": "7부 · 수료 특강 — 수식 한 줄을 처음부터 끝까지 읽기", "series_ko": "주판봇의 그리스 문자 특강", "suggestedCitation_ko": "안상선 (2026). 7부 · 수료 특강 — 수식 한 줄을 처음부터 끝까지 읽기. 주판봇의 그리스 문자 특강.", "language": ["zh"], "translationOf": "part07.html"}</script>
+<footer>
+  <div class="wrap">
+    <p>文 · 安尚善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo 公司 CEO</p>
+    <p>出发点是 @eeanimation 的信息图「Greek Letters in STEM」，讲解、示例和练习题均为重新制作。图中的含义是各领域的惯例，同一符号在不同文档中可能有所不同。</p>
+    <p>角色名称、设定、插图 © 安尚善。广告费、销售额、零件数字均为练习用示例值。算盘宝的台词是角色演出，不构成投资或经营建议。</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"篇中 "+d+"道题已完成 · 答对的句子 "+r+"个";
+      });
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="此浏览器不支持语音朗读";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'部详细讲解</a>':' ('+p+'部中讲解）';
+      var lat=d.latin?' · 大写与英文大写字形相同 '+d.latin+'相同的形状':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · 英文 <code>'+d.en+'</code> · 英语读音 “'+d.say+'”<br>代表含义：'+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"道题 "+ok+"个正确"+(blank?" (未解答题 "+blank+"个)":"")+(ok>=need?" — 合格！":" — 请看解析后再挑战");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="../kg/kgx.zh.js"></script>
+</body>
+</html>

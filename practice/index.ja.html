@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "greek_letters_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>実戦演習室 | アバボットのギリシャ文字特別講義</title>
+<meta name="description" content="覚えたギリシャ文字で数字を直接動かす四つの場面：マーケティング部（α β ε）、品質管理室（κ）、実験室（λ ω）、統計室（μ σ）。ミッション12個を自動判定。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="実戦演習室 | アバボットのギリシャ文字特別講義">
+<meta property="og:description" content="覚えたギリシャ文字で数字を直接動かす四つの場面：マーケティング部（α β ε）、品質管理室（κ）、実験室（λ ω）、統計室（μ σ）。ミッション12個を自動判定。">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/practice/index.ja.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.review30{background:#fff;margin:14px 0;border-left:4px solid var(--gfp)}
+.review30 h4{margin:0 0 6px;color:var(--gfp);font-size:15px}
+.bridge{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f4f0ff;border:1px dashed #b9a6e8;font-size:16px}
+details.fold{margin:18px 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:block;margin:0 0 6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s;color:var(--muted)}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}
+.lk-row{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 14px}
+.lk{margin:0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;text-align:center;padding:6px 4px}
+.lk b{display:block;font:400 40px/1.2 "Noto Serif","Times New Roman",serif}
+.lk figcaption{font-size:12px;line-height:1.4;color:var(--muted)}
+.lk figcaption strong{color:var(--text)}
+@media (max-width:860px){.lk-row{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.lk-row{grid-template-columns:repeat(3,1fr)}}
+/* 실전 연습장 */
+.g-env{color:#0c7a3c}.g-dec{color:#1b5fc4}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pscene .sit{margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}
+.grp{border-radius:12px;padding:12px 14px}
+.grp h5{margin:0 0 8px;font-size:14px}
+.grp.env{background:#eaf7ef;border:1px solid #9fd1b1}.grp.env h5{color:#0c7a3c}
+.grp.dec{background:#eaf1fc;border:1px solid #a9c3ec}.grp.dec h5{color:#1b5fc4}
+.grp label{display:block;font-size:15px;margin:6px 0}
+.grp input[type=range]{width:100%;display:block;margin-top:4px}
+.grp select{display:block;margin-top:4px;font:inherit;padding:4px 6px;border-radius:6px}
+.grp label.chk{display:flex;gap:8px;align-items:center}
+.pscene .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pscene .kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.pscene .kpi b{display:block;font-size:20px}
+.pscene .kpi span{font-size:12px;color:var(--muted)}
+.pscene .kpi.good{border-color:#5fb882;background:#eaf7ef}.pscene .kpi.mid{border-color:#e4c46a;background:#fdf7e6}.pscene .kpi.bad{border-color:#e3a3a3;background:#fdeeee}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{margin:0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px}
+.gr svg{width:100%;height:auto;display:block}
+.gr .ax{stroke:#8a95a0;stroke-width:1}.gr .al{font-size:11px;fill:#5b6670}
+.gr .fit{stroke:#1b5fc4;stroke-width:2.5}.gr .ref{stroke:#8a95a0;stroke-width:1.5;stroke-dasharray:5 4}.gr .ref2{stroke:#0c7a3c;stroke-width:2;stroke-dasharray:6 4}
+.gr .dot{fill:#1b5fc4}.gr .hol{fill:#d9534f}.gr .off{opacity:.25}
+.gr .pos{fill:#7fb2ef}.gr .neg{fill:#f0a5a5}.gr .band{fill:#dfeafb}.gr .mu{stroke:#d9534f;stroke-width:2}
+.gcap{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.missions{list-style:none;padding:0;margin:12px 0}
+.missions li{border:1px dashed #c9d4e4;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.missions li small{display:block;color:var(--muted);font-size:13px}
+.missions li.pass{border-style:solid;border-color:#5fb882;background:#eaf7ef}
+.missions .st{font-weight:700;color:#0c7a3c}
+.back{font-size:14px}
+.wrapup{margin:40px 0 20px;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.wrapup h3{margin:0 0 8px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}.pscene .kpis{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}
+section.pscene{padding:0;border:0}
+.pscene[hidden]{display:none}
+section.wrapup{padding:16px 18px}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="実戦演習室 | アバボットのギリシャ文字特別講義">
+<meta name="dc.title" content="実戦演習室 | アバボットのギリシャ文字特別講義">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="アバボットのギリシャ文字講座">
+
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="目次"><div class="wrap"><a class="brand" href="../index.html">アバボットの<b>ギリシャ文字</b> <span>講座</span></a><div class="links"><a href="../index.html">目次</a><a href="../parts/part00.html">第0部</a><a href="../parts/part01.html">第1部</a><a href="../parts/part02.html">第2部</a><a href="../parts/part03.html">第3部</a><a href="../parts/part04.html">第4部</a><a href="../parts/part05.html">第5部</a><a href="../parts/part06.html">第6部</a><a href="../parts/part07.html">第7部</a><a href="../practice/index.html" class=on>練習場</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap">
+<div class="eyebrow">AHNBOAT LAB · アバボットのギリシャ文字特講 · 最後の章</div>
+<h1>実戦練習場<small>覚えた記号で数字を直接動かす四つの場面</small></h1>
+<p class="lead">特講で覚えた記号が、実際の仕事場でどう動くかを直接操作してみましょう。各場面で <b class="g-env">緑</b> は変えられない環境条件、<b class="g-dec">青</b> は自分が決める値です。各場面にミッションが三つあり、操作すると自動で判定されます。</p>
+<div class="btns"><span class="bt" id="total" aria-live="polite">ミッション 0 / 12 達成</span><a class="bt" href="../index.html">目次へ</a><a class="bt" href="../parts/part07.html">第7部 修了特講</a></div>
+</div></header>
+<main id="practice"><div class="wrap">
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="mk">① マーケティング部 · α β ε</button>
+  <button type="button" role="tab" data-tab="qc">② 品質管理室 · κ</button>
+  <button type="button" role="tab" data-tab="lab">③ 実験室 · λ ω</button>
+  <button type="button" role="tab" data-tab="st">④ 統計室 · μ σ</button>
+</div>
+
+<section class="pscene" id="mk" role="tabpanel">
+  <div class="box sit"><h4>状況</h4><p>11か月分の広告費（x）と売上（y）のデータがあります。直線 y = α + βx をデータに合わせ、外れた分 ε（= 実際 − 予測）を確かめます。9月は祝日のある月です。</p></div>
+  <div class="ctrl">
+    <div class="grp env"><h5>環境条件</h5><label class="chk"><input type="checkbox" id="mk-h" checked> 祝日の月（9月）を計算に含める</label></div>
+    <div class="grp dec"><h5>自分で決める</h5>
+      <label>切片 α = <b id="mk-av"></b><input type="range" id="mk-a" min="0" max="40" step="0.5" value="10"></label>
+      <label>傾き β = <b id="mk-bv"></b><input type="range" id="mk-b" min="0" max="6" step="0.1" value="2"></label></div>
+  </div>
+  <div class="kpis"></div>
+  <div class="graphs"><figure id="mk-g1" class="gr"></figure><figure id="mk-g2" class="gr"></figure></div>
+  <p class="gcap">左：点は実際のデータ、濃い線は自分の直線、点線は参考線。右：月ごとの外れた分 ε（上は +、下は −）。</p>
+  <div class="talk"></div>
+  <ol class="missions"></ol>
+  <p class="back">学んだ場所をもう一度：<a href="../parts/part01.html#beta">第1部 β（傾き）</a> · <a href="../parts/part02.html#epsilon">第2部 ε（誤差項）</a> · <a href="../parts/part07.html#ai-output">第7部 AI結果の読み方</a></p>
+</section>
+
+<section class="pscene" id="qc" role="tabpanel" hidden>
+  <div class="box sit"><h4>状況</h4><p>二人の検査員が製品100個をそれぞれ合格・不合格と判定しました。一致率 p_o だけを見ず、偶然一致する分 p_e を引いたカッパ κ で、基準がどれくらい合っているかを確かめます。</p></div>
+  <div class="ctrl">
+    <div class="grp env"><h5>環境条件</h5>
+      <label>検査員Aの合格率 = <b id="qc-pav"></b><input type="range" id="qc-pa" min="0.1" max="0.95" step="0.05" value="0.5"></label>
+      <label>検査員Bの合格率 = <b id="qc-pbv"></b><input type="range" id="qc-pb" min="0.1" max="0.95" step="0.05" value="0.5"></label></div>
+    <div class="grp dec"><h5>自分で決める</h5>
+      <label>二人の判定が一致した製品数 = <b id="qc-agv"></b> / 100<input type="range" id="qc-ag" min="0" max="100" step="1" value="70"></label></div>
+  </div>
+  <div class="kpis"></div>
+  <div class="graphs"><figure id="qc-g1" class="gr"></figure><figure id="qc-g2" class="gr"></figure></div>
+  <p class="gcap">左：実際の一致率と偶然の一致率。右：今の条件で一致率に応じて κ がどう変わるか（点が今の位置）。</p>
+  <div class="talk"></div>
+  <ol class="missions"></ol>
+  <p class="tip">ここでは単純に合格率と一致件数を別々に決めています。実際のデータでは二つの値が結びついているため、すべての組み合わせが可能なわけではありません。</p>
+  <p class="back">復習: <a href="../parts/part03.html#kappa">第3部 κ(カッパ)</a></p>
+</section>
+
+<section class="pscene" id="lab" role="tabpanel" hidden>
+  <div class="box sit"><h4>状況</h4><p>音叉とスピーカーで音の波長を測る実験です。振動数 f を変えると、波長 λ = v ÷ f と角速度 ω = 2πf がどう変わるかを見ましょう。</p></div>
+  <div class="ctrl">
+    <div class="grp env"><h5>環境条件</h5><label>音が伝わる場所<select id="lab-m"><option value="340">空気(約340 m/s)</option><option value="1480">水(約1480 m/s)</option></select></label></div>
+    <div class="grp dec"><h5>自分で決める</h5><label>振動数 f = <b id="lab-fv"></b> Hz<input type="range" id="lab-f" min="50" max="2000" step="10" value="500"></label></div>
+  </div>
+  <div class="kpis"></div>
+  <div class="graphs"><figure id="lab-g1" class="gr"></figure><figure id="lab-g2" class="gr"></figure></div>
+  <p class="gcap">左: 0~4 m 区間の音波の形。右: 振動数と波長の関係(空気は濃い線、水は点線、点が現在位置)。</p>
+  <div class="talk"></div>
+  <ol class="missions"></ol>
+  <p class="back">復習: <a href="../parts/part03.html#lambda">第3部 λ(波長)</a> · <a href="../parts/part06.html#omega">第6部 ω(角速度)</a> · <a href="../parts/part07.html#engineering">第7部 ω = 2πf</a></p>
+</section>
+
+<section class="pscene" id="st" role="tabpanel" hidden>
+  <div class="box sit"><h4>状況</h4><p>5人の点数をまとめる統計室です。値を動かして、平均 μ、分散 σ²、標準偏差 σ がどう変わるかを見ましょう。</p></div>
+  <div class="ctrl">
+    <div class="grp env"><h5>環境条件</h5><label class="chk"><input type="checkbox" id="st-n1"> 標本とみなして N − 1 で割る</label></div>
+    <div class="grp dec"><h5>自分で決める</h5>
+      <label>x1 = <b id="st-v0"></b><input type="range" class="st-x" min="0" max="12" step="1" value="2"></label>
+      <label>x2 = <b id="st-v1"></b><input type="range" class="st-x" min="0" max="12" step="1" value="4"></label>
+      <label>x3 = <b id="st-v2"></b><input type="range" class="st-x" min="0" max="12" step="1" value="6"></label>
+      <label>x4 = <b id="st-v3"></b><input type="range" class="st-x" min="0" max="12" step="1" value="4"></label>
+      <label>x5 = <b id="st-v4"></b><input type="range" class="st-x" min="0" max="12" step="1" value="4"></label>
+      <button type="button" class="bt" id="st-plus">すべて +2</button></div>
+  </div>
+  <div class="kpis"></div>
+  <div class="graphs"><figure id="st-g1" class="gr"></figure><figure id="st-g2" class="gr"></figure></div>
+  <p class="gcap">左: 5つの値の位置。縦線は平均 μ、網かけは μ ± σ。右: 各値が平均から離れた距離の二乗 (x − μ)²。</p>
+  <div class="talk"></div>
+  <ol class="missions"></ol>
+  <p class="back">復習: <a href="../parts/part05.html#sigma">第5部 σとΣ</a> · <a href="../parts/part07.html#variance">第7部 σ² の式の読み方</a> · <a href="../parts/part04.html#nu">第4部 自由度 ν</a></p>
+</section>
+
+<section class="wrapup">
+  <h3>4つの場面が共通に問うこと</h3>
+  <p>マーケティング部の β、品質管理室の κ、実験室の λ、統計室の σ は、どれも「数字1つで要約した値」です。要約値は便利ですが、何を捨てて要約したか(飛び抜けた月、偶然の一致分、音が伝わる場所、ばらつき)を一緒に見ないと誤読しやすくなります。数字を見たら「この記号は何を要約し、何を落としたのか」をもう一度問いかけてください。</p>
+  <p class="tip">すべての数字は教育用の例示値です。実際の業務判断や経営・投資の助言ではなく、モデルは現実を単純化したものです。記録はこの画面の中だけで保持され、保存はされません。</p>
+</section>
+</div></main>
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てくる記号、用語、方法を1か所にまとめました。検索でき、項目を押すと隣接関係が見られ、「解説を見る」で本文に戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典つきのファイルとしてダウンロードできます。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice/index.html", "nodes": [{"id": "lab:method/summary-hides", "type": "Method", "label": {"ko": "요약값이 빠뜨린 것 묻기", "en": "Ask what a summary leaves out", "ja": "要約値が落としたものを問う"}, "page": "practice/index.html", "anchor": "#practice", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "β·κ·λ·σ 같은 요약값은 튀는 값, 우연, 조건, 퍼짐 중 무엇을 빼고 요약했는지 함께 본다.", "ja": "β・κ・λ・σ のような要約値は、飛び抜けた値・偶然・条件・ばらつきのどれを捨てて要約したのかを合わせて見る。"}}, {"id": "lab:term/cohens-kappa", "type": "Term", "label": {"ko": "코헨의 카파", "en": "Cohen's kappa", "ja": "コーエンのカッパ"}, "page": "practice/index.html", "anchor": "#qc", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "우연을 뺀 일치도.", "ja": "偶然を除いた一致度。"}}, {"id": "lab:term/wavelength", "type": "Term", "label": {"ko": "파장", "en": "Wavelength", "ja": "波長"}, "page": "practice/index.html", "anchor": "#lab", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "빠르기 ÷ 진동수.", "ja": "速さ ÷ 振動数。"}}, {"id": "lab:term/standard-deviation", "type": "Term", "label": {"ko": "표준편차", "en": "Standard deviation", "ja": "標準偏差"}, "page": "practice/index.html", "anchor": "#st", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "평균에서 평균적으로 떨어진 정도.", "ja": "平均から平均的に離れた程度。"}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation", "ja": "数学記号"}, "page": "practice/index.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:method/summary-hides", "p": "lab:relatedTo", "o": "lab:term/standard-deviation", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/summary-hides", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#practice", "confidence": "medium"}, {"s": "lab:term/cohens-kappa", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#qc", "confidence": "medium"}, {"s": "lab:term/wavelength", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#lab", "confidence": "medium"}, {"s": "lab:term/standard-deviation", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#st", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "実戦演習室 | アバボットのギリシャ文字特別講義", "number": "99", "series": "アバボットのギリシャ文字講座", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/summary-hides", "lab:term/cohens-kappa", "lab:term/wavelength", "lab:term/standard-deviation"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 実戦演習室 | アバボットのギリシャ文字特別講義. アバボットのギリシャ文字特別講義.", "title_ko": "실전 연습장 | 주판봇의 그리스 문자 특강", "series_ko": "주판봇의 그리스 문자 특강", "suggestedCitation_ko": "안상선 (2026). 실전 연습장 | 주판봇의 그리스 문자 특강. 주판봇의 그리스 문자 특강.", "language": ["ja"], "translationOf": "index.html"}</script>
+<footer>
+  <div class="wrap">
+    <p>文 · 安相善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · 株式会社M-Robo 代表</p>
+    <p>出発点は @eeanimation のインフォグラフィック「Greek Letters in STEM」で、解説・例・練習問題は新たに作りました。図の中の意味は分野の慣習であり、同じ記号でも文書によって異なることがあります。</p>
+    <p>キャラクターの名前・設定・絵 © Ahn Sangsun。広告費・売上・部品の数字は練習用の例示値です。アバボットのせりふはキャラクターの演出であり、投資・経営の助言ではありません。</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"文中 "+d+"問解いた · 正解の文 "+r+"問";
+      });
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="このブラウザは音声読み上げに対応していません";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'部で詳しく</a>':' ('+p+'部で扱う予定）';
+      var lat=d.latin?' · 大文字は英字の '+d.latin+'と同じ形':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · 英語 <code>'+d.en+'</code> · 英語圏の読み “'+d.say+'”<br>代表的な意味: '+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"問中 "+ok+"問正解"+(blank?" (未解答 "+blank+"問)":"")+(ok>=need?" — 合格！":" — 解説を見てもう一度挑戦しよう");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+var PRE="../";
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function r2(v){return Math.round(v*100)/100}
+function fmt(v,d){return (Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
+var NAMES={doc:"博士",asst:"助手のハル",fly:"ショウジョウバエ研究員",robo:"アバボット",sia:"インターンのシア",moa:"インターンのモア"};
+function say(who,mood,text){
+  return '<div class="say" data-who="'+who+'"><img class="who" src="'+PRE+'assets/chars/'+who+'_'+mood+'.webp" alt="'+NAMES[who]+'" width="96" height="96"><div class="bub"><div class="name">'+NAMES[who]+'</div><p>'+text+'</p></div></div>';
+}
+function tile(label,val,cls){return '<div class="kpi '+(cls||"")+'"><b>'+val+'</b><span>'+label+'</span></div>'}
+function svg(w,h,inner){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" preserveAspectRatio="xMidYMid meet">'+inner+'</svg>'}
+function axes(W,H,P,xl,yl){
+  return '<line x1="'+P+'" y1="'+(H-P)+'" x2="'+(W-8)+'" y2="'+(H-P)+'" class="ax"/><line x1="'+P+'" y1="8" x2="'+P+'" y2="'+(H-P)+'" class="ax"/>'+
+   '<text x="'+(W-8)+'" y="'+(H-P+16)+'" class="al" text-anchor="end">'+xl+'</text><text x="'+(P+4)+'" y="16" class="al">'+yl+'</text>';
+}
+/* ---------- 미션 공통 ---------- */
+function Missions(root,list){
+  this.root=root;this.list=list;this.done={};this.touched=false;
+  var h="";list.forEach(function(m,i){h+='<li data-m="'+i+'"><span class="st">○</span> <b>ミッション '+(i+1)+'</b> '+m.t+'<small>'+m.hint+'</small></li>'});
+  root.innerHTML=h;
+}
+Missions.prototype.check=function(st){
+  if(!this.touched)return;
+  var self=this;
+  this.list.forEach(function(m,i){
+    if(!self.done[i]&&m.ok(st)){self.done[i]=true;var li=$('[data-m="'+i+'"]',self.root);li.classList.add("pass");li.querySelector(".st").textContent="✔";}
+  });
+};
+Missions.prototype.count=function(){return Object.keys(this.done).length};
+
+/* ---------- 장면 1: 마케팅팀 (α β ε) ---------- */
+var MK={x:[5,6,7,8,9,10,11,12,13,14,15],noise:[1,-1,2,0,-2,1,-1,0,12,-1,1],holiday:8};
+MK.y=MK.x.map(function(x,i){return 20+3*x+MK.noise[i]});
+function mkCalc(a,b,inc){
+  var e=[],sum=0,n=0,maxI=-1,maxV=-1;
+  MK.x.forEach(function(x,i){
+    var ei=MK.y[i]-(a+b*x);e.push(ei);
+    if(!inc&&i===MK.holiday)return;
+    sum+=Math.abs(ei);n++;
+    if(Math.abs(ei)>maxV){maxV=Math.abs(ei);maxI=i}
+  });
+  return {e:e,mae:sum/n,maxI:maxI,maxV:maxV,pred:a+b*16};
+}
+function sceneMK(){
+  var root=$("#mk"),A=$("#mk-a",root),B=$("#mk-b",root),H=$("#mk-h",root);
+  var ms=new Missions($(".missions",root),[
+    {t:"盆の月を含んだまま平均 |ε| を 2.2 以下にする",hint:"直線が点の真ん中を通るように α と β を動かします。",ok:function(s){return s.inc&&s.mae<=2.2}},
+    {t:"β を 0 にして(水平線)平均 |ε| がどれだけ大きくなるか見る",hint:"傾きを無視すると、どの α でも誤差が大きく残ります。",ok:function(s){return s.b===0&&s.mae>=5}},
+    {t:"盆の月を除いても β が 2.7~3.3、平均 |ε| が 1.2 以下か確認する",hint:"飛び抜けた月を1つ除いても結論(傾き約3)は保たれますか?",ok:function(s){return !s.inc&&s.b>=2.7&&s.b<=3.3&&s.mae<=1.2}}
+  ]);
+  function draw(){
+    var a=+A.value,b=+B.value,inc=H.checked,c=mkCalc(a,b,inc);
+    $("#mk-av",root).textContent=a;$("#mk-bv",root).textContent=b;
+    var g=c.mae<=2.2?"good":c.mae<=4?"mid":"bad";
+    $(".kpis",root).innerHTML=tile("平均 |ε|(ずれの大きさ)",fmt(c.mae,2),g)+tile("最も大きくずれた月",(c.maxI+1)+"月 ("+fmt(c.maxV,1)+")",c.maxV>8?"bad":"mid")+
+      tile("広告費16のときの予測売上",fmt(c.pred,1),"")+tile("判定",g==="good"?"よく当たる":g==="mid"?"普通":"大きくずれる",g);
+    var W=360,Hh=220,P=30;
+    function sx(x){return P+(x-4)/(16-4)*(W-P-10)}function sy(y){return Hh-P-(y-20)/(80-20)*(Hh-P-10)}
+    var pts="";MK.x.forEach(function(x,i){var off=!inc&&i===MK.holiday;pts+='<circle cx="'+sx(x)+'" cy="'+sy(MK.y[i])+'" r="5" class="'+(i===MK.holiday?"hol":"dot")+(off?" off":"")+'"/>'});
+    var line='<line x1="'+sx(4)+'" y1="'+sy(a+b*4)+'" x2="'+sx(16)+'" y2="'+sy(a+b*16)+'" class="fit"/>';
+    var best='<line x1="'+sx(4)+'" y1="'+sy(32)+'" x2="'+sx(16)+'" y2="'+sy(68)+'" class="ref"/>';
+    $("#mk-g1",root).innerHTML=svg(W,Hh,'<defs><clipPath id="mkc"><rect x="'+P+'" y="8" width="'+(W-P-8)+'" height="'+(Hh-P-8)+'"/></clipPath></defs>'+axes(W,Hh,P,"広告費 x","売上 y")+'<g clip-path="url(#mkc)">'+best+line+'</g>'+pts);
+    var bw=(W-P-10)/11,bars="",mid=(Hh-P)/2+14,mxe=Math.max(12,Math.max.apply(null,c.e.map(Math.abs))),k=(mid-34)/mxe;
+    c.e.forEach(function(ei,i){var hgt=ei*k;var off=!inc&&i===MK.holiday;
+      bars+='<rect x="'+(P+i*bw+2)+'" y="'+(hgt>0?mid-hgt:mid)+'" width="'+(bw-4)+'" height="'+Math.abs(hgt)+'" class="'+(ei>=0?"pos":"neg")+(off?" off":"")+'"/>'+'<text x="'+(P+i*bw+bw/2)+'" y="'+(Hh-P+14)+'" class="al" text-anchor="middle">'+(i+1)+'</text>'});
+    $("#mk-g2",root).innerHTML=svg(W,Hh,'<line x1="'+P+'" y1="'+mid+'" x2="'+(W-8)+'" y2="'+mid+'" class="ax"/><text x="'+(P+4)+'" y="14" class="al">ε = 実際 − 予測(月ごと、最も大きいもの '+fmt(mxe,1)+')</text>'+bars);
+    var t="";
+    t+=say("doc",g==="good"?"verdict":"think",g==="good"?"直線が点の間をよく通っています。このくらいなら「広告費1あたり売上約 "+fmt(b,1)+"」と言ってもよさそうです。":"まだずれた分(ε)が大きいです。直線は点の真ん中を通っているか見てみましょう。");
+    t+=say("asst","report","平均 |ε| = "+fmt(c.mae,2)+"、最も大きくずれた月は "+(c.maxI+1)+"月です。");
+    t+=say("fly",inc&&c.maxI===MK.holiday?"point":"magnify",inc&&c.maxI===MK.holiday?"9月の ε が1人だけ飛び出しています。消す前に9月に何があったか確認しましょう(盆でしたね)。":"飛び抜けた月を除いても β が似ているか、それが本当の確認です。");
+    t+=say("robo",b>4?"coin":"happy",b>4?"ピピッ! β をもっと上げれば売上がぐんぐん伸びるよ!":"ピピッ! 今度はゆっくり合わせてみるね。");
+    $(".talk",root).innerHTML=t;
+    ms.check({a:a,b:b,inc:inc,mae:c.mae});
+    scoreAll();
+  }
+  [A,B,H].forEach(function(el){el.addEventListener("input",function(){ms.touched=true;draw()});el.addEventListener("change",function(){ms.touched=true;draw()})});
+  root._ms=ms;draw();
+}
+
+/* ---------- 장면 2: 품질관리실 (κ) ---------- */
+function kappa(po,pA,pB){var pe=pA*pB+(1-pA)*(1-pB);return {pe:pe,k:(po-pe)/(1-pe)}}
+function sceneQC(){
+  var root=$("#qc"),PA=$("#qc-pa",root),PB=$("#qc-pb",root),AG=$("#qc-ag",root);
+  var seen={};
+  var ms=new Missions($(".missions",root),[
+    {t:"κ を 0.6 以上にする",hint:"2人の検査員が半々で合格を出すとしたら、一致の件数はどれだけ必要でしょうか?",ok:function(s){return s.k>=0.6}},
+    {t:"一致率 80% 以上なのに κ が 0.3 より低いケースを探す",hint:"2人がほとんど全員に合格を出すなら、偶然の一致はどれだけ大きくなるでしょうか?",ok:function(s){return s.po>=0.8&&s.k<0.3}},
+    {t:"合格の割合が 0.5 のときと 0.9 のとき、両方で κ 0.6 以上にしてみる",hint:"合格の割合が高いほど、κ 0.6 を超えるために必要な一致件数が増えます。",ok:function(s){return seen.a&&seen.b}}
+  ]);
+  function draw(){
+    var pA=+PA.value,pB=+PB.value,po=+AG.value/100,c=kappa(po,pA,pB);
+    $("#qc-pav",root).textContent=pA;$("#qc-pbv",root).textContent=pB;$("#qc-agv",root).textContent=AG.value;
+    if(Math.abs(pA-0.5)<0.001&&Math.abs(pB-0.5)<0.001&&c.k>=0.6)seen.a=1;
+    if(Math.abs(pA-0.9)<0.001&&Math.abs(pB-0.9)<0.001&&c.k>=0.6)seen.b=1;
+    var g=c.k>=0.6?"good":c.k>=0.4?"mid":"bad";
+    $(".kpis",root).innerHTML=tile("実際の一致率 p_o",fmt(po,2),"")+tile("偶然の一致 p_e",fmt(c.pe,3),c.pe>0.7?"bad":"")+tile("カッパ κ",fmt(c.k,3),g)+tile("判定",g==="good"?"基準がよく合っている":g==="mid"?"普通":"偶然とあまり差がない",g);
+    var W=360,Hh=220,P=30,bh=Hh-P-20;
+    var b1='<rect x="70" y="'+(Hh-P-po*bh)+'" width="70" height="'+(po*bh)+'" class="pos"/><rect x="180" y="'+(Hh-P-c.pe*bh)+'" width="70" height="'+(c.pe*bh)+'" class="neg"/>'+
+      '<text x="105" y="'+(Hh-P+16)+'" class="al" text-anchor="middle">実際 p_o</text><text x="215" y="'+(Hh-P+16)+'" class="al" text-anchor="middle">偶然 p_e</text>'+
+      '<text x="105" y="'+(Hh-P-po*bh-6)+'" class="al" text-anchor="middle">'+fmt(po,2)+'</text><text x="215" y="'+(Hh-P-c.pe*bh-6)+'" class="al" text-anchor="middle">'+fmt(c.pe,2)+'</text>';
+    $("#qc-g1",root).innerHTML=svg(W,Hh,axes(W,Hh,P,"","割合 (0~1)")+b1);
+    function sx(v){return P+v*(W-P-10)}function sy(k){return Hh-P-((k+1)/2)*(Hh-P-10)}
+    var path="";for(var v=0;v<=1.0001;v+=0.02){var kk=(v-c.pe)/(1-c.pe);path+=(v===0?"M":"L")+sx(v)+" "+sy(Math.max(-1,kk))+" ";}
+    $("#qc-g2",root).innerHTML=svg(W,Hh,axes(W,Hh,P,"実際の一致率 p_o","κ (−1 ~ 1)")+'<line x1="'+P+'" y1="'+sy(0.6)+'" x2="'+(W-8)+'" y2="'+sy(0.6)+'" class="ref"/><text x="'+(W-10)+'" y="'+(sy(0.6)-4)+'" class="al" text-anchor="end">κ = 0.6</text><path d="'+path+'" class="fit" fill="none"/><circle cx="'+sx(po)+'" cy="'+sy(Math.max(-1,c.k))+'" r="6" class="hol"/>');
+    var t="";
+    t+=say("doc",g==="good"?"verdict":"think",g==="good"?"偶然を除いても、よく合っています。2人の基準は似ていると言えます。":"一致率だけ見ると良さそうでも、偶然を除くとどうでしょう? κ も一緒に見ましょう。");
+    t+=say("asst","report","p_o = "+fmt(po,2)+", p_e = "+fmt(c.pe,2)+", κ = "+fmt(c.k,2)+"です。");
+    t+=say("fly",c.pe>0.7?"point":"coffee",c.pe>0.7?"2人ともほとんど全員に合格を出しているね。コインの代わりに「全員合格」と言っても、これだけは当たるよ。":"コインを投げて判定しても、p_e の分だけは当たります。それを除いて見てください。");
+    t+=say("robo",po>=0.8&&c.k<0.4?"coin":"happy",po>=0.8&&c.k<0.4?"ピピッ! 一致率 "+Math.round(po*100)+"%! 完璧な検査チームだね!":"ピピッ! カッパから計算したよ。今回は急がなかったね?");
+    $(".talk",root).innerHTML=t;
+    ms.check({po:po,k:c.k});
+    scoreAll();
+  }
+  [PA,PB,AG].forEach(function(el){el.addEventListener("input",function(){ms.touched=true;draw()})});
+  root._ms=ms;draw();
+}
+
+/* ---------- 장면 3: 실험실 (λ ω) ---------- */
+function sceneLAB(){
+  var root=$("#lab"),F=$("#lab-f",root),M=$("#lab-m",root),hist=[];
+  var ms=new Missions($(".missions",root),[
+    {t:"空気中で波長 λ を 1 m(±0.02 m)にする",hint:"λ = v ÷ f。空気中の音の速さは約 340 m/s です。",ok:function(s){return s.v===340&&Math.abs(s.l-1)<=0.02}},
+    {t:"同じ媒質で振動数をちょうど2倍にし、λ が半分になるのを見る",hint:"ある振動数を選んでから、その2倍に移してみてください。",ok:function(){for(var i=0;i<hist.length;i++)for(var j=0;j<hist.length;j++){if(hist[i].v===hist[j].v&&hist[j].f===2*hist[i].f)return true}return false}},
+    {t:"水中に変えても λ = 1 m を作れるか確認する",hint:"水中の音は約 1480 m/s でずっと速いです。振動数はいくらにすればよいでしょう?",ok:function(s){return s.v===1480&&Math.abs(s.l-1)<=0.02}}
+  ]);
+  function draw(){
+    var f=+F.value,v=+M.value,l=v/f,T=1000/f,w=2*Math.PI*f;
+    $("#lab-fv",root).textContent=f;
+    hist.push({f:f,v:v});if(hist.length>400)hist.shift();
+    var g=Math.abs(l-1)<=0.02?"good":(l>0.5&&l<2)?"mid":"";
+    $(".kpis",root).innerHTML=tile("波長 λ = v ÷ f",fmt(l,3)+" m",g)+tile("1回の振動にかかる時間",fmt(T,2)+" ms","")+tile("角速度 ω = 2πf",fmt(w,0)+" rad/s","")+tile("判定",g==="good"?"λ ≈ 1 m":"λ = "+fmt(l,2)+" m",g);
+    var W=360,Hh=220,P=30,span=4,path="";
+    function sx(x){return P+x/span*(W-P-10)}
+    for(var i=0;i<=360;i++){var x=i/360*span;var y=Math.sin(2*Math.PI*x/l);path+=(i?"L":"M")+fmt(sx(x),1)+" "+fmt(110-y*55,1)+" ";}
+    var mark=l<=span?'<line x1="'+sx(0.25*l)+'" y1="40" x2="'+sx(1.25*l)+'" y2="40" class="ref"/><text x="'+sx(0.75*l)+'" y="34" class="al" text-anchor="middle">λ = '+fmt(l,2)+' m</text>':'<text x="'+(W/2)+'" y="34" class="al" text-anchor="middle">λ が 4 m より長いです</text>';
+    $("#lab-g1",root).innerHTML=svg(W,Hh,axes(W,Hh,P,"距離 0 ~ 4 m","")+'<path d="'+path+'" class="fit" fill="none"/>'+mark);
+    function fx(fr){return P+(fr-50)/(2000-50)*(W-P-10)}function ly(L){return Hh-P-Math.min(L,8)/8*(Hh-P-10)}
+    var c1="",c2="";for(var fr=50;fr<=2000;fr+=10){c1+=(fr===50?"M":"L")+fmt(fx(fr),1)+" "+fmt(ly(340/fr),1)+" ";c2+=(fr===50?"M":"L")+fmt(fx(fr),1)+" "+fmt(ly(1480/fr),1)+" ";}
+    $("#lab-g2",root).innerHTML=svg(W,Hh,axes(W,Hh,P,"振動数 f (Hz)","")+'<text x="'+(W-10)+'" y="16" class="al" text-anchor="end">縦軸: 波長 λ (m、8 m まで)</text>'+'<path d="'+c1+'" class="fit" fill="none"/><path d="'+c2+'" class="ref2" fill="none"/><text x="'+(fx(300)+6)+'" y="'+(ly(340/300)-6)+'" class="al">空気</text><text x="'+(fx(600)+6)+'" y="'+(ly(1480/600)-6)+'" class="al">水</text><circle cx="'+fx(f)+'" cy="'+ly(l)+'" r="6" class="hol"/>');
+    var t="";
+    t+=say("doc",g==="good"?"verdict":"think",g==="good"?"ちょうど 1 m です。λ = v ÷ f がそのまま成り立っていますね。":"振動数を変えると波長は逆向きに動きます。反比例を目で確かめてみましょう。");
+    t+=say("asst","report","f = "+f+" Hz, v = "+v+" m/s → λ = "+fmt(l,3)+" m, ω ≈ "+fmt(w,0)+" rad/s です。");
+    t+=say("fly",v===1480?"magnify":"coffee",v===1480?"水中では音が4倍以上速いです。同じ振動数なら波長もそれだけ長くなります。":"単位を見てください。m/s を Hz で割ると m が残ります。だから λ は長さです。");
+    t+=say("robo",f>=1500?"coin":"happy",f>=1500?"ピピッ! 振動数を上げるほど波長も大きくなるはず!":"ピピッ! 振動数2倍なら波長は… 半分! 合ってる?");
+    $(".talk",root).innerHTML=t;
+    ms.check({f:f,v:v,l:l});
+    scoreAll();
+  }
+  [F,M].forEach(function(el){el.addEventListener("input",function(){ms.touched=true;draw()});el.addEventListener("change",function(){ms.touched=true;draw()})});
+  root._ms=ms;draw();
+}
+
+/* ---------- 장면 4: 통계실 (μ σ) ---------- */
+function sceneST(){
+  var root=$("#st"),S=$$(".st-x",root),N1=$("#st-n1",root),PLUS=$("#st-plus",root);
+  var plusSeen=false,lastSig=null;
+  var ms=new Missions($(".missions",root),[
+    {t:"標準偏差 σ を 0 にする",hint:"すべての値が平均と同じなら、平均からの距離はすべて 0 です。",ok:function(s){return s.sig<1e-9}},
+    {t:"平均 μ を 5 にしたまま σ を 3 以上にする",hint:"平均が同じでも、ばらつきはいくらでも変えられます(第5部)。",ok:function(s){return Math.abs(s.mu-5)<1e-9&&s.sig>=3}},
+    {t:"「すべて +2」を押しても σ が変わらないか確認する",hint:"すべての値を同じだけ動かすと、平均は変わりますがばらつきは?",ok:function(){return plusSeen}}
+  ]);
+  function stats(){
+    var x=S.map(function(s){return +s.value}),n=x.length,mu=x.reduce(function(a,b){return a+b},0)/n;
+    var ss=x.reduce(function(a,b){return a+(b-mu)*(b-mu)},0),dv=N1.checked?n-1:n,v=ss/dv;
+    return {x:x,mu:mu,v:v,sig:Math.sqrt(v),ss:ss,far:Math.max.apply(null,x.map(function(b){return Math.abs(b-mu)}))};
+  }
+  function draw(){
+    var s=stats();
+    S.forEach(function(el,i){$("#st-v"+i,root).textContent=el.value});
+    PLUS.disabled=s.x.some(function(v){return v>10});
+    var g=s.sig<=1?"good":s.sig<=2.5?"mid":"bad";
+    $(".kpis",root).innerHTML=tile("平均 μ",fmt(s.mu,2),"")+tile("分散 σ²"+(N1.checked?" (N−1)":""),fmt(s.v,2),"")+tile("標準偏差 σ",fmt(s.sig,2),g)+tile("判定",g==="good"?"よく集まっている":g==="mid"?"普通に散らばっている":"大きく散らばっている",g);
+    var W=360,Hh=220,P=30;function sx(v){return P+v/12*(W-P-14)}
+    var band='<rect x="'+sx(Math.max(0,s.mu-s.sig))+'" y="40" width="'+Math.max(0,sx(Math.min(12,s.mu+s.sig))-sx(Math.max(0,s.mu-s.sig)))+'" height="120" class="band"/>';
+    var dots="";var cnt={};s.x.forEach(function(v){cnt[v]=(cnt[v]||0)+1;dots+='<circle cx="'+sx(v)+'" cy="'+(150-cnt[v]*18)+'" r="7" class="dot"/>'});
+    var ticks="";for(var t0=0;t0<=12;t0+=2)ticks+='<text x="'+sx(t0)+'" y="'+(Hh-P+16)+'" class="al" text-anchor="middle">'+t0+'</text>';
+    $("#st-g1",root).innerHTML=svg(W,Hh,axes(W,Hh,P,"","")+ticks+band+'<line x1="'+sx(s.mu)+'" y1="30" x2="'+sx(s.mu)+'" y2="'+(Hh-P)+'" class="mu"/><text x="'+sx(s.mu)+'" y="24" class="al" text-anchor="middle">μ = '+fmt(s.mu,2)+'</text>'+dots+'<text x="'+(W-10)+'" y="56" class="al" text-anchor="end">網かけ: μ ± σ</text>');
+    var bw=(W-P-10)/5,bars="",mx=Math.max(1,Math.max.apply(null,s.x.map(function(v){return (v-s.mu)*(v-s.mu)})));
+    s.x.forEach(function(v,i){var q=(v-s.mu)*(v-s.mu),hh=q/mx*(Hh-P-40);bars+='<rect x="'+(P+i*bw+6)+'" y="'+(Hh-P-hh)+'" width="'+(bw-12)+'" height="'+hh+'" class="pos"/><text x="'+(P+i*bw+bw/2)+'" y="'+(Hh-P-hh-5)+'" class="al" text-anchor="middle">'+fmt(q,1)+'</text><text x="'+(P+i*bw+bw/2)+'" y="'+(Hh-P+16)+'" class="al" text-anchor="middle">x'+(i+1)+'</text>'});
+    $("#st-g2",root).innerHTML=svg(W,Hh,axes(W,Hh,P,"","(x − μ)²")+bars+'<text x="'+(W-10)+'" y="30" class="al" text-anchor="end">Σ = '+fmt(s.ss,1)+'</text>');
+    var t="";
+    t+=say("doc",g==="good"?"verdict":"think",g==="good"?"値が平均の近くによく集まっています。":"平均は "+fmt(s.mu,1)+"ですが、値はかなり散らばっています。平均だけで判断してはいけませんね?");
+    t+=say("sia","explain","σ² = Σ(x − μ)² ÷ "+(N1.checked?"(N − 1)":"N")+" = "+fmt(s.ss,1)+" ÷ "+(N1.checked?4:5)+" = "+fmt(s.v,2)+", σ = "+fmt(s.sig,2)+"です。");
+    t+=say("fly","magnify",N1.checked?"標本とみなすときは N − 1 で割るので、σ が少し大きくなります。第4部の自由度 ν を覚えていますか?":"平均から最も遠い値は "+fmt(s.far,1)+"だけ離れています。σ はそれより小さいですよね?");
+    t+=say("robo",s.sig>=3?"coin":"happy",s.sig>=3?"ピピッ! 平均が同じだから、2つのデータは同じだよ!":"ピピッ! σ² と σ、今度は混ざらなかったよ!");
+    $(".talk",root).innerHTML=t;
+    if(lastSig!==null&&root._plus){if(Math.abs(lastSig-s.sig)<1e-9)plusSeen=true;root._plus=false;}
+    lastSig=s.sig;
+    ms.check({mu:s.mu,sig:s.sig});
+    scoreAll();
+  }
+  S.concat([N1]).forEach(function(el){el.addEventListener("input",function(){ms.touched=true;draw()});el.addEventListener("change",function(){ms.touched=true;draw()})});
+  PLUS.addEventListener("click",function(){ms.touched=true;var before=stats().sig;lastSig=before;root._plus=true;S.forEach(function(el){el.value=Math.min(12,+el.value+2)});draw()});
+  root._ms=ms;draw();
+}
+
+/* ---------- 탭·전체 점수 ---------- */
+var IDS=["mk","qc","lab","st"];
+function scoreAll(){
+  var n=0;IDS.forEach(function(id){var r=document.getElementById(id);if(r&&r._ms)n+=r._ms.count()});
+  var el=$("#total");if(el)el.textContent="ミッション "+n+" / 12 クリア";
+}
+function show(id){
+  IDS.forEach(function(k){$("#"+k).hidden=(k!==id);var b=$('[data-tab="'+k+'"]');b.classList.toggle("on",k===id);b.setAttribute("aria-selected",k===id?"true":"false")});
+}
+$$("[data-tab]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.tab);try{history.replaceState(null,"","#"+b.dataset.tab)}catch(e){}})});
+sceneMK();sceneQC();sceneLAB();sceneST();
+var h=(location.hash||"").replace("#","");show(IDS.indexOf(h)>=0?h:"mk");
+window.__practice={mkCalc:mkCalc,kappa:kappa};
+})();
+
+</script>
+<script src="../kg/kgx.ja.js"></script>
+</body>
+</html>

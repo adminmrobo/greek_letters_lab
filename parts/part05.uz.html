@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "part05.html", "en": "part05.en.html", "zh": "part05.zh.html", "ja": "part05.ja.html", "uz": "part05.uz.html", "ru": "part05.ru.html", "vi": "part05.vi.html"}, "cur": "uz", "auto": true, "key": "greek_letters_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5-qism · ρ σ τ υ — ro·sigma·tau·upsilon | AbaBot ning yunon harflari darsi</title>
+<meta name="description" content="Yunon harflari ρ σ τ υ ni birinchi marta ko‘rayotganlar uchun dars. Zichlik va korrelyatsiya koeffitsienti, yig‘indi belgisi va o‘rtacha chetlanish, moment va soliq stavkasi, u·v·ν·υ o‘xshashligi kichik raqamli misollar va formulani o‘qish orqali o‘rgatiladi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5-qism · ρ σ τ υ — ro·sigma·tau·upsilon | AbaBot ning yunon harflari darsi">
+<meta property="og:description" content="Yunon harflari ρ σ τ υ ni birinchi marta ko‘rayotganlar uchun dars. Zichlik va korrelyatsiya koeffitsienti, yig‘indi belgisi va o‘rtacha chetlanish, moment va soliq stavkasi, u·v·ν·υ o‘xshashligi kichik raqamli misollar va formulani o‘qish orqali o‘rgatiladi.">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/parts/part05.uz.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.review30{background:#fff;margin:14px 0;border-left:4px solid var(--gfp)}
+.review30 h4{margin:0 0 6px;color:var(--gfp);font-size:15px}
+.bridge{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f4f0ff;border:1px dashed #b9a6e8;font-size:16px}
+details.fold{margin:18px 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:block;margin:0 0 6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s;color:var(--muted)}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}
+.lk-row{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 14px}
+.lk{margin:0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;text-align:center;padding:6px 4px}
+.lk b{display:block;font:400 40px/1.2 "Noto Serif","Times New Roman",serif}
+.lk figcaption{font-size:12px;line-height:1.4;color:var(--muted)}
+.lk figcaption strong{color:var(--text)}
+@media (max-width:860px){.lk-row{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.lk-row{grid-template-columns:repeat(3,1fr)}}
+/* 실전 연습장 */
+.g-env{color:#0c7a3c}.g-dec{color:#1b5fc4}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pscene .sit{margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}
+.grp{border-radius:12px;padding:12px 14px}
+.grp h5{margin:0 0 8px;font-size:14px}
+.grp.env{background:#eaf7ef;border:1px solid #9fd1b1}.grp.env h5{color:#0c7a3c}
+.grp.dec{background:#eaf1fc;border:1px solid #a9c3ec}.grp.dec h5{color:#1b5fc4}
+.grp label{display:block;font-size:15px;margin:6px 0}
+.grp input[type=range]{width:100%;display:block;margin-top:4px}
+.grp select{display:block;margin-top:4px;font:inherit;padding:4px 6px;border-radius:6px}
+.grp label.chk{display:flex;gap:8px;align-items:center}
+.pscene .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pscene .kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.pscene .kpi b{display:block;font-size:20px}
+.pscene .kpi span{font-size:12px;color:var(--muted)}
+.pscene .kpi.good{border-color:#5fb882;background:#eaf7ef}.pscene .kpi.mid{border-color:#e4c46a;background:#fdf7e6}.pscene .kpi.bad{border-color:#e3a3a3;background:#fdeeee}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{margin:0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px}
+.gr svg{width:100%;height:auto;display:block}
+.gr .ax{stroke:#8a95a0;stroke-width:1}.gr .al{font-size:11px;fill:#5b6670}
+.gr .fit{stroke:#1b5fc4;stroke-width:2.5}.gr .ref{stroke:#8a95a0;stroke-width:1.5;stroke-dasharray:5 4}.gr .ref2{stroke:#0c7a3c;stroke-width:2;stroke-dasharray:6 4}
+.gr .dot{fill:#1b5fc4}.gr .hol{fill:#d9534f}.gr .off{opacity:.25}
+.gr .pos{fill:#7fb2ef}.gr .neg{fill:#f0a5a5}.gr .band{fill:#dfeafb}.gr .mu{stroke:#d9534f;stroke-width:2}
+.gcap{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.missions{list-style:none;padding:0;margin:12px 0}
+.missions li{border:1px dashed #c9d4e4;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.missions li small{display:block;color:var(--muted);font-size:13px}
+.missions li.pass{border-style:solid;border-color:#5fb882;background:#eaf7ef}
+.missions .st{font-weight:700;color:#0c7a3c}
+.back{font-size:14px}
+.wrapup{margin:40px 0 20px;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.wrapup h3{margin:0 0 8px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}.pscene .kpis{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}
+section.pscene{padding:0;border:0}
+.pscene[hidden]{display:none}
+section.wrapup{padding:16px 18px}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="5-qism · ρ σ τ υ — ro·sigma·tau·upsilon | AbaBot ning yunon harflari darsi">
+<meta name="dc.title" content="5-qism · ρ σ τ υ — ro·sigma·tau·upsilon | AbaBot ning yunon harflari darsi">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AbaBot yunoniy alifbo maxsus kursi">
+
+<link rel="alternate" hreflang="ko" href="part05.html"><link rel="alternate" hreflang="en" href="part05.en.html"><link rel="alternate" hreflang="zh-CN" href="part05.zh.html"><link rel="alternate" hreflang="ja" href="part05.ja.html"><link rel="alternate" hreflang="uz" href="part05.uz.html"><link rel="alternate" hreflang="ru" href="part05.ru.html"><link rel="alternate" hreflang="vi" href="part05.vi.html"><link rel="alternate" hreflang="x-default" href="part05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="Mundarija"><div class="wrap"><a class="brand" href="../index.html">AbaBot <b>yunoniy alifbo</b> <span>maxsus kursi</span></a><div class="links"><a href="../index.html">Mundarija</a><a href="../parts/part00.html">0-qism</a><a href="../parts/part01.html">1-qism</a><a href="../parts/part02.html">2-qism</a><a href="../parts/part03.html">3-qism</a><a href="../parts/part04.html">4-qism</a><a href="../parts/part05.html" class="on">5-qism</a><a href="../parts/part06.html">6-qism</a><a href="../parts/part07.html">7-qism</a><a href="../practice/index.html">Mashq</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover has-art gimg"><img class="art" src="../assets/img/cover_part05.webp" alt="AbaBot eshik menteshasi tomonini itarib qiynalmoqda, Haru dastak tomonini ko‘rsatmoqda, Sia ball kartochkalarini bir qatorda tekis yoki sochilgan holda terib qo‘ymoqda, Moa bir xil metall bloklarni tarozida tortmoqda — piksel san’at." width="1600" height="900" fetchpriority="high"><div class="ov" aria-hidden="true"><i style="left:12.8%;top:15.6%;--fs:5">ρ</i><i style="left:22.2%;top:15.6%;--fs:5">σ</i><i style="left:31.3%;top:15.6%;--fs:5">τ</i><i style="left:40.5%;top:15.6%;--fs:5">υ</i></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · AbaBot yunoniy alifbo maxsus kursi</div><h1>5-qism · ρ σ τ υ<small>ro·sigma·tau·upsilon — σ va Σ, statistikaning asosiy qahramoni</small></h1><p class="lead">O'n yettinchidan yigirmanchigacha bo'lgan harflarni o'rganasiz. Zichlik va korrelyatsiya koeffitsiyenti uchun ρ, yig'indi Σ va standart og'ish σ bilan birga sigma, aylantiruvchi kuch va soliq stavkasi uchun τ, hamda deyarli ishlatilmaydigan υ. Oxirgi bosqichda o'xshash harflar bir qatorda solishtiriladi.</p><div class="btns"><a class="bt primary" href="#rho">▶ 1-bosqichdan</a><a class="bt" href="../index.html">Mundarijaga</a><a class="bt" href="#exam">✎ Qisqa test</a></div></div><div class="log" aria-label="Laboratoriya suhbati"><div class="lab">[LOG] 특강실 · 오후 2시</div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip! 5-qism. ρ σ τ υ. Nihoyat σ! Statistika natijalari jadvalining doimiy qahramoni.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="Stajyor Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Sia</div><p>O‘rtacha chetlanish σ va yig‘indi Σ bir xil harf ekani hali ham ajablantiradi.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_think.webp" alt="Stajyor Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Moa</div><p>ρ va p, υ va v… bugun ham o‘xshash harflar ko‘p. Oxirida bir qatorga qo‘yib ko‘ramiz!</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_smile.webp" alt="Yordamchi Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Yordamchi Haru</div><p>Men τ (moment) ekanman. Eshik dastagi nega menteshaning qarama-qarshi tomonida ekanini bilmoqchi edim.</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_front.webp" alt="Doktor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doktor</div><p>Bugun “korrelyatsiya sababni anglatmaydi” degan gapni esda tutib ketaman.</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>Birinchi marta kelganlar uchun — bu sahifani 3 qatorda</h2>
+<div class="first3"><div class="box"><h3>Nima</h3><p>Yunon alifbosining o'n yettinchidan yigirmanchigacha bo'lgan ρ σ τ υ harflari nomi, shakli va odatda qanday ma'noda ishlatilishini o'rganing.</p></div><div class="box"><h3>Nega muhim</h3><p>σ (o‘rtacha chetlanish) va ρ (korrelyatsiya koeffitsienti) deyarli barcha statistik hisobotlarda bor. Noto‘g‘ri o‘qilsa “tarqoqlik” va “bog‘liqlik” haqida adashish mumkin.</p></div><div class="box"><h3>Ishda</h3><p>“σ = 1.6”, “ρ = 0.8”, “Σx = 12” ni ko‘rib, ularning ma’nosini va nimaga ehtiyot bo‘lish kerakligini darhol ayta olasiz.</p></div></div>
+<p>Formula yoki kodni bilmasangiz ham boʻladi. Har harf <b>vaziyat → soʻzlar bilan tushuntirish → shakl → maʼno → kichik raqamli misol</b> tartibida boradi. Tushunmagan joyda toʻxtasangiz ham boʻladi — hamma belgi oldida bir muddat turadi.</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">30 soniyali takrorlash — oldingi bo'limlardan kerak bo'ladigan ikki narsa</h3><div class="tblwrap"><table class="mini"><tr><td><b>O'rtacha μ</b></td><td>Hammasini qo‘shib sonига bo‘lingan qiymat (3-qism). Bugun σ “o‘rtachadan qanchalik chetlanganini” o‘lchaydi.</td></tr><tr><td><b>Π = hammasini ko‘paytirish</b></td><td>4-qismdagi katta pi. Bugungi Σ uning juftligi: “hammasini qo‘shish”.</td></tr><tr><td><b>Birlik bilan ajrating</b></td><td>Bir xil harf birlik va soha bilan ma’no oladi (3 va 4-qismlar). ρ g/cm³ bilan zichlik, birliksiz bo‘lsa korrelyatsiya koeffitsienti.</td></tr></table></div><p style="margin:8px 0 0;font-size:15px">4-qismni hali ko‘rmagan bo‘lsangiz, avval <a href="part04.html">4-qism ν ξ ο π</a>ni o‘qing.</p></div>
+<details><summary>Bu sahifadagi ingliz atamalari izohi</summary><div class="in"><dl class="abbr"><dt>rho · sigma · tau · upsilon</dt><dd>Ro · sigma · tau · upsilon — ingliz tilidagi nomlari</dd><dt>density</dt><dd>Zichlik. Bir xil hajmda qanchalik og‘ir</dd><dt>correlation</dt><dd>Korrelyatsiya. Ikki qiymatning birga o‘sishi-kamayishi darajasi. Sabab-oqibat (kauzal) emas</dd><dt>standard deviation</dt><dd>O‘rtacha chetlanish. Qiymatlar o‘rtachadan o‘rtacha qanchalik chetda</dd><dt>torque</dt><dd>Moment. Aylantiruvchi kuch kattaligi = kuch × aylanish markazigacha masofa</dd><dt>Six Sigma</dt><dd>Olti sigma. Nuqsonlarni juda kam qilishga intiladigan sifat boshqaruvi usulining nomi</dd></dl></div></details></div></section><section id="cast"><div class="wrap"><h2>Qahramonlar</h2><p class="sub">Bitta oʻqituvchi, uchta tinglovchi, ikkita kuzatuvchi.</p><div class="cast"><div class="c"><img src="../assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>AbaBot</b><span>Bugungi oʻqituvchi. Tushuntirishi tez va oʻziga ishongan, lekin ba'zan juda shoshiladi.</span></div></div><div class="c"><img src="../assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>Yordamchi Haru</b><span>Muhandislik va fizika maʼnosini soʻraydigan rol. Formula qutisidagi savollarni ham Haru beradi.</span></div></div><div class="c"><img src="../assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>Stajyor Sia</b><span>Statistika va iqtisod maʼnosini soʻraydigan rol. Yozuvlarni yaxshi tartibga soladi.</span></div></div><div class="c"><img src="../assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>Stajyor Moa</b><span>Chalkashtiradigan shakllarni ko'rsatuvchi yordamchi. Chuvalchang hikoyasidan keyin o'xshash harflarni topishga ishonchi ortdi.</span></div></div><div class="c"><img src="../assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>Doktor</b><span>Orqada kuzatuvchi. Tushuntirish tez boʻlsa toʻxtatadi va natijani tekshiruvchi savol beradi.</span></div></div><div class="c"><img src="../assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>Meva pashshasi tadqiqotchisi</b><span>Shubhalanuvchi. &quot;Bu rostdanmi?&quot; — uning odati.</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>Katta rasm — hozir qaerdamiz</h2><p class="mapline">Oldingi: <b>4-qism</b> → hozir: <b>5-qism · ρ σ τ υ</b> → keyingi: <b>6-qism · φ χ ψ ω</b></p><ol class="route-list"><li class="rp"><a href="part00.html">0-qism · Kirish</a><small>Nega bitta harf ishlatiladi, 24 harfning toʻliq jadvali</small></li><li class="rp"><a href="part01.html">1-qism · α β γ δ</a><small>Bosh va kichik harflar ikkalasi ishlatiladigan holatlar</small></li><li class="rp"><a href="part02.html">2-qism · ε ζ η θ</a><small>Xato hadi, samaradorlik, parametr</small></li><li class="rp"><a href="part03.html">3-qism · ι κ λ μ</a><small>Bitta λ bir necha maʼnoga boʻlinadigan misol</small></li><li class="rp"><a href="part04.html">4-qism · ν ξ ο π</a><small>Lotin harflariga oʻxshab chalkashtiradigan harflar</small></li><li class="rp on"><a href="part05.html">5-qism · ρ σ τ υ</a><small>σ va Σ, standart chetlanish va yigʻindi belgisi</small></li><li class="rp"><a href="part06.html">6-qism · φ χ ψ ω</a><small>χ² taqsimoti, ω va Ω</small></li><li class="rp"><a href="part07.html">7-qism · Bitirish kursi</a><small>σ² = Σ(x − μ)² / N ni ovoz chiqarib oʻqish + yakuniy test</small></li><li class="rp"><a href="../practice/index.html">Oxirgi bob · Amaliy mashq xonasi</a><small>Oʻrgangan belgilar bilan raqamlarni oʻzingiz boshqaradigan toʻrt sahna</small></li></ol></div></section><main id="parts"><div class="wrap"><article class="card level" id="rho">
+<div class="ch"><span class="bigg">Ρ <i>ρ</i></span><div><h3>Ro <small>rho</small></h3><span class="cmd">Kundalik: material og‘irligi · ikki son bog‘liqligi</span></div><span class="cnum">1/4-bosqich</span></div><div class="cbody">
+<p class="sayline">O‘qilishi: <b>ro</b> · lotin <code>rho</code> · ingliz talaffuzi “ro”</p>
+<div class="rhythm"><div class="box sit"><h4>① Vaziyat</h4><p>Omborda bir xil shakldagi ikki metall blok topdingiz, biri ancha og‘ir. Marketing hisobotida esa “reklama xarajati va savdo ρ = 0.8” deb yozilgan. Ikkalasi ham ρ — ma’nosi bir xilmi?</p></div><div class="box pri"><h4>② Soʻzlar bilan tushuntirish</h4><p>Fizikada ρ — “bir xil hajmda qanchalik og‘ir” (zichlik), statistikada ρ — “ikki qiymat qanchalik birga o‘zgaradi” (korrelyatsiya koeffitsienti). Zichlikka g/cm³ kabi birlik yoziladi, korrelyatsiya koeffitsienti birliksiz va −1 bilan 1 orasida bo‘ladi.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ρ</b><figcaption>Bosh</figcaption></figure><figure><b>ρ</b><figcaption>Kichik</figcaption></figure></div><div><h4>③ Shakl — Moa ko'rsatadi</h4><p>Katta Ρ lotin P ga o‘xshaydi, shuning uchun belgi sifatida deyarli ishlatilmaydi.</p><p>Kichik ρ lotin p ga o‘xshaydi, lekin dumaloq tanadan to‘g‘ridan-to‘g‘ri pastga tushadi. p esa chiziq ustidan boshlanadi.</p><p class="cf">Adashadigan juftliklar</p><ul><li><b class="gg">p</b> lotin p — statistikadagi p-qiymat lotin p</li><li><b class="gg">ϱ</b> egri ro — xuddi shu harfning boshqa shakli</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Sohalar bo‘yicha ma’nolar — bir xil belgi, boshqa ma’no <span class="fh">(4 xil · bosib oching)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Kim soʻraydi</th><th>Soha</th><th>Maʼno</th><th>Misol</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Fizika · material</td><td>Zichlik (massa ÷ hajm)</td><td class="ex">Suv ρ = 1 g/cm³</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Elektr</td><td>Solishtirma qarshilik (elektr o‘tkazish qiyinligi)</td><td class="ex">Mis ρ kichik</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Statistika</td><td>Populyatsiyaning korrelyatsiya koeffitsienti (namunada r)</td><td class="ex">ρ = 0.8</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Iqtisod</td><td>Diskont stavkasi, vaqt bo‘yicha avtokorrelyatsiya</td><td class="ex">ρ = 0.9</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Nega bu belgilarni ishlatamiz</h4><ol><li>Turli o‘lchamdagi buyumlar qaysi material og‘irroq ekanini solishtirmoqchisiz.</li><li>Faqat og‘irlikni solishtirsangiz, katta buyum doim og‘irdek ko‘rinadi.</li><li>Og‘irlikni hajmga bo‘lgan zichlik ρ bilan solishtirsak, o‘lchamga qaramay materiallarni taqqoslash mumkin.</li></ol><p class="easy">Oddiy aytganda zichlik ρ — “bir xil o‘lchamdagi bo‘lakning og‘irligi”.</p></div>
+<div class="mathbox"><h4>Matematik formulalardan qiynaladigan yordamchi o'rniga so'raydi</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Yordamchi Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Yordamchi Haru</div><p>Blokning og‘irligini o‘lcha, materialni bilib bo‘ladimi? Hajm nega kerak?</p></div></div><p><b>Maktab matematikasi bo‘yicha:</b> nisbat va foiz, fanda zichlik (o‘rta maktab)</p><table><tr><th>belgi/bo'lak</th><th>o'qilishi</th><th>Maʼno</th></tr><tr><td class="gg">ρ</td><td>Ro</td><td>Zichlik</td></tr><tr><td class="gg">m</td><td>Em</td><td>Massa (g)</td></tr><tr><td class="gg">V</td><td>ve</td><td>Hajm (sm³)</td></tr></table><p><b>Raqamlarda bir marta ko'ring</b></p><div class="calc">Blok A: 200 g, hajm 25 sm³ → ρ = 200 ÷ 25 = 8 g/sm³ (temirga yaqin, ~7.9)<br>Blok B: 67.5 g, hajm 25 sm³ → ρ = 67.5 ÷ 25 = 2.7 g/sm³ (alyuminga o‘xshash)<br>Suv: 1 g/sm³ → zichlik 1 dan katta bo‘lsa suvda cho‘kadi</div><p>Raqamlar mashq uchun misol qiymatlar. 25 sm³ bo‘lsa ham og‘irligi taxminan 3 barobar farq qiladi — chunki material boshqa.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Yordamchi Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Yordamchi Haru</div><p>Hajmga bo‘lib materiallarni taqqoslash mumkin ekan. 2-qismdagi samaradorlik η, 1-qismdagi deformatsiya γ kabi — “bo‘lib adolatli solishtirish”!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Formulani ovoz chiqarib o'qing <span>— belgilarni birma-bir bosing yoki ▶ ni bosing</span></div><div class="rtoks"><button type="button" class="rt" data-r="로"><span class="sym">ρ</span><span class="rd">ro</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">teng</span></button><button type="button" class="rt" data-r="엠"><span class="sym">m</span><span class="rd">em</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">/</span><span class="rd">bo‘lish</span></button><button type="button" class="rt" data-r="브이"><span class="sym">V</span><span class="rd">ve</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Ketma-ket o'qish</button><button type="button" class="bt rb-say" data-full="로 는 엠 나누기 브이">🔊 Ovoz bilan eshitish</button><span class="rb-full" hidden>“ro teng em bo‘lingan ve”</span></div></div>
+<details class="fold" open><summary class="h4">Suhbat sahnasi <span class="fh">— Doktor shoshiladi, hamma birgalikda tekshiradi (ochish uchun bosing)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doktor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doktor</div><p>Reklama xarajati va savdo o‘rtasida ρ = 0.8. Reklamani ikki baravar qilsak, savdo ham ikki baravar bo‘ladimi?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_coin.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip! 0.8 — juda kuchli bog‘liqlik! Reklama ikki baravar, savdo ikki baravar!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="Meva pashshasi tadqiqotchisi" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Meva pashshasi tadqiqotchisi</div><p>Rostdanmi? Bu birga o‘zgarishini bildiradi, reklama sabab ekaniga dalil emas va ikki baravar oshadi degani ham emas. Ikkalasi bayram oldida birga oshgan bo‘lishi ham mumkin.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="Stajyor Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Sia</div><p>To‘g‘ri. Korrelyatsiya koeffitsienti — “birga o‘zgarish darajasi”. Sabab-oqibat yoki qancha oshishini 1-qismdagi β yoki alohida tajriba bilan tekshirish kerak.</p></div></div></div></details>
+<div class="workline">Izoh: “ρ = 0.8” — “ikki qiymat ancha kuchli birga o‘zgaradi” degani. Sabab-oqibat va qancha oshishini aytmaydi.</div>
+<p class="tip">Bu yerda korrelyatsiya koeffitsientining hisoblash formulasi berilmadi. −1 teskari, 0 bog‘liqsiz, 1 bir xil o‘zgaradi — shuni esda tuting.</p>
+<div class="quiz"><div class="q"><p>Tekshiruv savoli · Hajmi 10 sm³, og‘irligi 27 g bo‘lgan blokning zichligi ρ nechaga teng?</p><div class="opts"><button type="button" data-ok="0">0.37 g/cm³</button><button type="button" data-ok="1">2.7 g/cm³</button><button type="button" data-ok="0">270 g/cm³</button></div><div class="why">ρ = 27 ÷ 10 = 2.7 g/sm³. 0.37 — bo‘lish tartibini teskari qilingandagi qiymat.</div></div></div>
+</div></article><article class="card level" id="sigma">
+<div class="ch"><span class="bigg">Σ <i>σ</i></span><div><h3>Sigma <small>sigma</small></h3><span class="cmd">Kundalik: baholar jadvali · sifat nazorati</span></div><span class="cnum">2-bosqich / 4</span></div><div class="cbody">
+<p class="sayline">O‘qilishi: <b>sigma</b> · lotin <code>sigma</code> · ingliz talaffuzi “sigma”</p>
+<div class="rhythm"><div class="box sit"><h4>① Vaziyat</h4><p>Ikki sinfning o‘rtacha bahosi 70 ball. Lekin bir sinf deyarli bir xil, boshqasi notekis. Bu farqni bitta raqam bilan ayta olasizmi?</p></div><div class="box pri"><h4>② Soʻzlar bilan tushuntirish</h4><p>O‘rtacha bilan “qanchalik tarqoqligini” bilib bo‘lmaydi. Shuning uchun har bir qiymatning o‘rtachadan masofasini yig‘ib “o‘rtacha chetlanish” alohida o‘lchanadi. Bu qiymat o‘rtacha chetlanish σ. Hisoblashdagi “hammasini qo‘shish” katta Σ bilan yoziladi.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Σ</b><figcaption>Bosh</figcaption></figure><figure><b>σ</b><figcaption>Kichik</figcaption></figure></div><div><h4>③ Shakl — Moa ko'rsatadi</h4><p>Katta Σ — M ni yotqizilgan shakli. Lotin harflarida yo‘q, shuning uchun “hammasini qo‘shish” belgisi sifatida ishlatiladi.</p><p>Kichik σ — doira o‘ng yuqorisidan qisqa dum chiqqan. So‘z oxirida ς shaklini oladi, lekin formulalarda deyarli yo‘q.</p><p class="cf">Adashadigan juftliklar</p><ul><li><b class="gg">E</b> lotin E — Σ dan farqli, o‘ng tomoni ochiq emas, gorizontal chizig‘i uchta</li><li><b class="gg">6</b> raqam 6 — dumi yuqoriga chiqadi</li><li><b class="gg">ο</b> omikron — dumi yo‘q (4-qism)</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Soha boʻyicha maʼno — bir belgi, boshqa maʼno <span class="fh">(3 ta · ochish uchun bosing)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Kim soʻraydi</th><th>Soha</th><th>Maʼno</th><th>Misol</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Statistika</td><td>σ: o‘rtacha chetlanish, σ²: dispersiya, Σ: hammasini qo‘shish</td><td class="ex">σ = 1</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Muhandislik·materialshunoslik</td><td>σ: kuchlanish (kesimga ta’sir qiluvchi kuch zichligi)</td><td class="ex">σ = 200 MPa</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Biznes</td><td>Olti sigma (sifat nazorati usuli nomi)</td><td class="ex">6σ</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Nega bu belgilarni ishlatamiz</h4><ol><li>Bir xil o‘rtachaga ega ikki ma’lumotning “notekisligi”ni solishtirmoqchisiz.</li><li>Eng katta va eng kichik qiymatlar farqiga qarasangiz, bitta chetdagi qiymat ham butunlay buzib yuboradi.</li><li>Har bir qiymatning o‘rtachadan masofasi bir xil yig‘iladi va bitta σ bilan aytiladi. Bu “yig‘ish” uchun Σ ishlatiladi.</li></ol><p class="easy">Oddiy aytganda σ — “o‘rtachadan o‘rtacha qanchalik chetda”.</p></div>
+<div class="mathbox"><h4>Matematik formulalardan qiynaladigan yordamchi o'rniga so'raydi</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Yordamchi Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Yordamchi Haru</div><p>O‘rtacha bir xil, lekin σ har xil bo‘lishi mumkinmi? Ko‘rsating.</p></div></div><p><b>Maktab matematikasi bo‘yicha:</b> o‘rtacha, kvadrat va kvadrat ildiz (o‘rta maktab)</p><table><tr><th>belgi/bo'lak</th><th>o'qilishi</th><th>Maʼno</th></tr><tr><td class="gg">Σ</td><td>Sigma</td><td>Hammasini qo‘shish</td></tr><tr><td class="gg">μ</td><td>mu</td><td>o'rtacha</td></tr><tr><td class="gg">σ</td><td>Sigma</td><td>Standart og‘ish</td></tr></table><p><b>Raqamlarda bir marta ko'ring</b></p><div class="calc">A ma’lumot: 3, 5 → μ = 4, masofalar 1, 1 → σ = 1<br>B ma’lumot: 1, 7 → μ = 4, masofalar 3, 3 → σ = 3<br>Σ mashq: 3 + 5 = Σ(3, 5) = 8</div><p>Ikkala ma’lumotning o‘rtachasi 4, lekin B uch barobar tarqoq. Aniq hisoblash (masofalar kvadratini o‘rtacha va kvadrat ildiz) — 7-qismdagi yakuniy darsda bir qator formula bilan o‘qiymiz.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Yordamchi Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Yordamchi Haru</div><p>O‘rtacha bir xil bo‘lsa ham σ farq qiladi! Faqat o‘rtachaga qarab “ikki sinf bir xil” demaslik kerak ekan.</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Formulani ovoz chiqarib o'qing <span>— belgilarni birma-bir bosing yoki ▶ ni bosing</span></div><div class="rtoks"><button type="button" class="rt" data-r="시그마"><span class="sym">Σ</span><span class="rd">sigma</span></button><button type="button" class="rt" data-r="삼, 오"><span class="sym">(3, 5)</span><span class="rd">uch, besh</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">teng</span></button><button type="button" class="rt" data-r="팔"><span class="sym">8</span><span class="rd">sakkiz</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Ketma-ket o'qish</button><button type="button" class="bt rb-say" data-full="시그마 삼, 오 는 팔">🔊 Ovoz bilan eshitish</button><span class="rb-full" hidden>“sigma uch, besh teng sakkiz”</span></div></div>
+<details class="fold" open><summary class="h4">Suhbat sahnasi <span class="fh">— Doktor shoshiladi, hamma birgalikda tekshiradi (ochish uchun bosing)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doktor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doktor</div><p>Natijalar jadvalida ‘Σx = 12’ yozilgan. Bot, o‘qib berasizmi?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip! ‘Bu ix — o‘n ikki’! Lotin E ga o‘xshaydi-ku!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="Meva pashshasi tadqiqotchisi" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Meva pashshasi tadqiqotchisi</div><p>Rostdanmi? O‘ng tomoni yopiq uchburchak-ku. E emas, Σ!</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="Stajyor Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Moa</div><p>Tayyor. ‘Σx = 12’ — ‘sigma iks teng o‘n ikki’, ya’ni x larni hammasini qo‘shsak 12 chiqadi.</p></div></div></div></details>
+<div class="workline">Izoh: “o‘rtacha 70, σ = 5” — “ballar asosan 70 atrofida to‘plangan”, “o‘rtacha 70, σ = 20” — “ballar keng tarqalgan” degani.</div>
+<p class="tip">Bu yerda faqat ikki qiymatli oddiy hol ko‘rildi.</p>
+<div class="quiz"><div class="q"><p>Tekshiruv savoli · Σ(2, 4, 6) qiymati nechaga teng?</p><div class="opts"><button type="button" data-ok="0">48</button><button type="button" data-ok="0">4</button><button type="button" data-ok="1">12</button></div><div class="why">Σ — hammasini qo‘shish: 2 + 4 + 6 = 12. 48 — hammasini ko‘paytirish (Π) natijasi, 4 esa o‘rtacha.</div></div></div>
+</div></article><article class="card level" id="tau">
+<div class="ch"><span class="bigg">Τ <i>τ</i></span><div><h3>Tau <small>tau</small></h3><span class="cmd">Kundalik: eshik dastagi · soliq</span></div><span class="cnum">3-bosqich / 4</span></div><div class="cbody">
+<p class="sayline">O‘qilishi: <b>tau</b> · lotin <code>tau</code> · ingliz talaffuzi “tau”</p>
+<div class="rhythm"><div class="box sit"><h4>① Vaziyat</h4><p>Eshik dastagi nega menteshaning qarama-qarshi tomonida? Menteshaga yaqin joyni itarish nega shunchalik qiyin?</p></div><div class="box pri"><h4>② Soʻzlar bilan tushuntirish</h4><p>Narsani aylantirganda kuchning kattaligi emas, aylanish markazidan qanchalik uzoqda itarilayotgani ham muhim. Shuning uchun kuch × masofa “aylantiruvchi kuch” sifatida alohida o‘lchanadi va τ deb yoziladi.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Τ</b><figcaption>Bosh</figcaption></figure><figure><b>τ</b><figcaption>Kichik</figcaption></figure></div><div><h4>③ Shakl — Moa ko'rsatadi</h4><p>Katta Τ lotin T ga o‘xshash, shuning uchun belgi sifatida deyarli ishlatilmaydi.</p><p>Kichik τ lotin t ga o‘xshaydi, lekin vertikal chizig‘i yuqoriga chiqmaydi, gorizontal chizig‘i chapga uzun cho‘ziladi.</p><p class="cf">Adashadigan juftliklar</p><ul><li><b class="gg">t</b> lotin t — vaqt uchun ishlatiladigan harf. Vertikal chizig‘i gorizontal chiziqdan yuqoriga chiqadi</li><li><b class="gg">r</b> lotin r — qo‘lda yozilganda chalkashadi</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Soha boʻyicha maʼno — bir belgi, boshqa maʼno <span class="fh">(3 ta · ochish uchun bosing)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Kim soʻraydi</th><th>Soha</th><th>Maʼno</th><th>Misol</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Fizika</td><td>Moment (aylantiruvchi kuch = kuch × masofa)</td><td class="ex">τ = 8 N·m</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Muhandislik</td><td>Vaqt doimiysi (maqsadning taxminan 63% ga yetish vaqti)</td><td class="ex">τ = 2 s</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">Sia</td><td>Iqtisod</td><td>Soliq stavkasi</td><td class="ex">τ = 0.1 (10%)</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Nega bu belgilarni ishlatamiz</h4><ol><li>Bir xil kuch bilan itarsangiz ham, qayerda itarganingizga qarab eshik oson ochiladi yoki ochilmaydi.</li><li>Faqat kuch (N) yozsangiz, bu farqni tushuntirib bo‘lmaydi.</li><li>Kuchni markazgacha masofaga ko‘paytirib τ bilan “aylantirish ta’sirini” o‘lchaymiz.</li></ol><p class="easy">Oddiy aytganda τ — “richagdan qanchalik yaxshi foydalanilgan”.</p></div>
+<div class="mathbox"><h4>Matematik formulalardan qiynaladigan yordamchi o'rniga so'raydi</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="Yordamchi Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Yordamchi Haru</div><p>Masofa qisqa bo‘lsa nega shunchalik qiyin? Raqamlar bilan ko‘rsating.</p></div></div><p><b>Maktab matematikasi bo‘yicha:</b> richag qonuni (o‘rta maktab fizikasi), teskari mutanosiblik</p><table><tr><th>belgi/bo'lak</th><th>o'qilishi</th><th>Maʼno</th></tr><tr><td class="gg">τ</td><td>Tau</td><td>Moment (N·m)</td></tr><tr><td class="gg">F</td><td>ef</td><td>Itaruvchi kuch (N)</td></tr><tr><td class="gg">r</td><td>er</td><td>Mentegadan itarilgan nuqtagacha masofa (m)</td></tr></table><p><b>Raqamlarda bir marta ko'ring</b></p><div class="calc">Dastakda (0.8 m) 10 N bilan itarsak τ = 10 × 0.8 = 8 N·m<br>Menteshaga yaqin (0.1 m) bir xil 8 N·m uchun F = 8 ÷ 0.1 = 80 N<br>Masofa 8 barobar kamaysa, kuch 8 barobar ortadi</div><p>Raqamlar mashq uchun misol qiymatlar. Bir xil τ uchun masofa va kuch teskari mutanosib. Shuning uchun dastak mentedan eng uzoqda o‘rnatiladi.</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="Yordamchi Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Yordamchi Haru</div><p>Menteshaga yaqin joyni itarsangiz sakkiz barobar ko‘p kuch kerak ekan. Dastak nega aynan o‘sha yerda ekani sababi bor!</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Formulani ovoz chiqarib o'qing <span>— belgilarni birma-bir bosing yoki ▶ ni bosing</span></div><div class="rtoks"><button type="button" class="rt" data-r="타우"><span class="sym">τ</span><span class="rd">tau</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">teng</span></button><button type="button" class="rt" data-r="에프"><span class="sym">F</span><span class="rd">ef</span></button><button type="button" class="rt" data-r="곱하기"><span class="sym">×</span><span class="rd">ko‘paytirish</span></button><button type="button" class="rt" data-r="알"><span class="sym">r</span><span class="rd">er</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Ketma-ket o'qish</button><button type="button" class="bt rb-say" data-full="타우 는 에프 곱하기 알">🔊 Ovoz bilan eshitish</button><span class="rb-full" hidden>“tau teng ef ko‘paytirish er”</span></div></div>
+<details class="fold" open><summary class="h4">Suhbat sahnasi <span class="fh">— Doktor shoshiladi, hamma birgalikda tekshiradi (ochish uchun bosing)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doktor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doktor</div><p>Iqtisodiy hujjatda “τ = 0.1” yozilgan. Moment 0.1 degani-mi?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip! Moment darsini yangi o‘rgandik, demak moment 0.1 N·m!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_arms.webp" alt="Meva pashshasi tadqiqotchisi" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Meva pashshasi tadqiqotchisi</div><p>Iqtisodiy hujjatda eshik nega bor? Birlik ham yo‘q-ku.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="Stajyor Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Sia</div><p>Iqtisodiy modelda τ odatda soliq stavkasi. τ = 0.1 bo‘lsa soliq 10%.</p></div></div></div></details>
+<div class="workline">Izoh: muhandislik hujjatida τ bilan N·m bo‘lsa — moment, s bo‘lsa — vaqt doimiysi, iqtisodiy hujjatda 0 va 1 orasida bo‘lsa — soliq stavkasi bo‘lishi ehtimoli katta.</div>
+<div class="quiz"><div class="q"><p>Tekshiruv savoli · Mentedan 0.5 m uzoqlikdagi nuqtani 20 N bilan itarsak, moment τ nechaga teng?</p><div class="opts"><button type="button" data-ok="1">10 N·m</button><button type="button" data-ok="0">40 N·m</button><button type="button" data-ok="0">20.5 N·m</button></div><div class="why">τ = 20 × 0.5 = 10 N·m. 40 — bo‘lish natijasi, 20.5 — qo‘shish natijasi.</div></div></div>
+</div></article><article class="card level" id="upsilon">
+<div class="ch"><span class="bigg">Υ <i>υ</i></span><div><h3>Upsilon <small>upsilon</small></h3><span class="cmd">Kundalik: o‘xshash harflar bir qatorda</span></div><span class="cnum">4-bosqich / 4</span></div><div class="cbody">
+<p class="sayline">O‘qilishi: <b>upsilon</b> · lotin <code>upsilon</code> · ingliz talaffuzi “yupsilon”</p>
+<div class="rhythm"><div class="box sit"><h4>① Vaziyat</h4><p>u, υ, v, ν, μ… bosma matnda bu beshtasini bir zumda ajrata olasizmi?</p></div><div class="box pri"><h4>② Soʻzlar bilan tushuntirish</h4><p>υ formulalarda deyarli ishlatilmaydi. Lotin u, v va yunon ν ga juda o‘xshaydi. Shuning uchun bu bosqichda υ ni yodlashdan ko‘ra, o‘rgangan o‘xshash harflarni bir qatorga qo‘yib, farqini ko‘z o‘rganishi maqsad.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Υ</b><figcaption>Bosh</figcaption></figure><figure><b>υ</b><figcaption>Kichik</figcaption></figure></div><div><h4>③ Shakl — Moa ko'rsatadi</h4><p>Katta Υ lotin Y ga o‘xshash, shuning uchun belgi sifatida deyarli ishlatilmaydi.</p><p>Kichik υ — tagi dumaloq u shakli, o‘ng vertikal chizig‘i pastga tushmaydi.</p><p class="cf">Adashadigan juftliklar</p><ul><li><b class="gg">u</b> lotin u — o‘ng pastida qisqa dum bor</li><li><b class="gg">ν · v</b> nyu va lotin v — tagi o‘tkir</li><li><b class="gg">ε</b> epsilon — o‘qilishi (epsilon·upsilon) o‘xshash</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ Sohalar bo'yicha ma'nosi — bir belgi, boshqa ma'no <span class="fh">(2 ta · bosib ochish)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>Kim soʻraydi</th><th>Soha</th><th>Maʼno</th><th>Misol</th></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">Kundalik</td><td>Yunon alifbosi</td><td>Belgi sifatida kam</td><td class="ex">—</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Fizika</td><td>Elementar zarracha nomi (katta Υ bilan yoziladi)</td><td class="ex">Υ zarrachasi</td></tr></table></div></details>
+<h4 class="h4">⑤ O‘xshash harflar bir qatorda — katta qilib ko‘ring</h4><div class="lk-row"><figure class="lk"><b>u</b><figcaption><strong>Lotin u</strong><br>o‘ng pastida qisqa dum</figcaption></figure><figure class="lk"><b>υ</b><figcaption><strong>Upsilon</strong><br>dumaloq tagi, dum yo‘q</figcaption></figure><figure class="lk"><b>v</b><figcaption><strong>Lotin v</strong><br>o‘tkir tagi, to‘g‘ri chiziq</figcaption></figure><figure class="lk"><b>ν</b><figcaption><strong>Nyu</strong><br>o‘tkir tagi, chap chizig‘i biroz egilgan</figcaption></figure><figure class="lk"><b>μ</b><figcaption><strong>Mu</strong><br>u shakli + chap vertikal chizig‘i chiziqdan pastga</figcaption></figure><figure class="lk"><b>p</b><figcaption><strong>Lotin p</strong><br>vertikal chizig‘i chiziq ustidan boshlanadi</figcaption></figure><figure class="lk"><b>ρ</b><figcaption><strong>Ro</strong><br>dumaloq tanadan to‘g‘ridan-to‘g‘ri pastga</figcaption></figure><figure class="lk"><b>w</b><figcaption><strong>Lotin w</strong><br>ikkita o‘tkir tag</figcaption></figure><figure class="lk"><b>ω</b><figcaption><strong>Omega</strong><br>ikkita dumaloq tag (6-qism)</figcaption></figure></div>
+<details class="fold" open><summary class="h4">Suhbat sahnasi <span class="fh">— Doktor shoshiladi, hamma birgalikda tekshiradi (ochish uchun bosing)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doktor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doktor</div><p>O‘xshash harfga duch kelganda avval nimaga qaraysiz?</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip! Shaklni katta qilib ko‘rsangiz hammasi ko‘rinadi!</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="Meva pashshasi tadqiqotchisi" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Meva pashshasi tadqiqotchisi</div><p>Chop etilishi yomon bo‘lsa, kattalashtirish ham yordam bermaydi. Avval birlik va hujjat sohasi.</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="Stajyor Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Moa</div><p>Tayyor. ① birlik ② hujjatdagi belgilar izohi ③ hali ham aniq bo‘lmasa shaklni kattalashtirish. Shakl — oxirgi tekshiruv.</p></div></div></div></details>
+<div class="workline">Izoh: υ ga duch kelish kam. Dumaloq u shaklidagi harfni ko‘rsangiz avval lotin u yoki v, yunon ν yoki μ ehtimolini tekshiring.</div>
+<div class="quiz"><div class="q"><p>Tekshiruv testi · Ikkita dumaloq uchli yunon harfi qaysi?</p><div class="opts"><button type="button" data-ok="0">w (lotin)</button><button type="button" data-ok="0">υ (ipsilon)</button><button type="button" data-ok="1">ω (omega)</button></div><div class="why">ω ikkita dumaloq uchga ega, lotin w esa ikkita o‘tkir uchga ega. υ bitta dumaloq uchga ega.</div></div></div>
+</div></article><section class="ai-sec" id="ai"><div class="ai"><h3>🔍 AI hukm burchagi — bu javobga ishonsa bo'ladimi?</h3><p class="aiq">Savol: «Do‘kondagi harorat va muzqaymoq sotuvi o‘rtasidagi ρ 0,9 ekan. Demak, faqat haroratni bilib, sotuvni aniq bilsa bo‘ladimi?»</p><p class="aia">AI javobi: «Ha. ρ = 0,9 sotuvning 90% harorat bilan belgilanishini bildiradi, shuning uchun harorat bilan sotuvni deyarli aniq bilish mumkin.»</p><div class="talk"><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip! 90%? Demak, deyarli hammasini topasiz!</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="Doktor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doktor</div><p>ρ = 0,9 haqiqatan ham «90% belgilanadi» degani bo‘ladimi?</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="Stajyor Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Sia</div><p>Yo‘q. ρ — birga o‘zgarish darajasi, «necha foiz belgilanadi» degan qiymat emas. Tushuntirilgan ulushni aytish uchun odatda ρ ni kvadratga oshirib, 0,81 deb ko‘riladi, lekin bu ham sabab degani emas.</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="Meva pashshasi tadqiqotchisi" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Meva pashshasi tadqiqotchisi</div><p>0,9 raqamini 90% ga aylantirganda ma’no o‘zgaradi. Shu tarjimadan shubhalaning.</p></div></div></div><p><b>Uchta tekshiruv savoli</b></p><ol><li>ρ ni foizga aylantirmadingizmi? (ρ — ulush emas)</li><li>«belgilanadi», «sabab» kabi so‘zlar qo‘shilmadimi?</li><li>Ma’lumot doirasidan tashqarini (qish yoki yoz ekstremal harorati) aytmayapsizmi?</li></ol></div></section><section class="exam" id="exam" data-pass="4"><div class="eh"><img src="../assets/chars/192/robo_calc.webp" alt="AbaBot" class="exam-who"><div><h3>AbaBot 5-bo‘lim tezkor testi</h3><p>Bip! Besh savol. σ bilan Σ ni chalkashtirmang!</p></div></div>
+<div class="q" data-a="1"><p>1. «ρ σ τ υ» harflari ketma-ket qanday o‘qiladi?</p><div class="opts"><label><input type="radio" name="q0" value="0">pi · o · ti · yu</label><label><input type="radio" name="q0" value="1">ro · sigma · tau · ipsilon</label><label><input type="radio" name="q0" value="2">ro · sigma · tau · epsilon</label></div><div class="ex">O‘n yettinchidan yigirmanchigacha harflar: ro, sigma, tau, ipsilon. υ (ipsilon) va ε (epsilon) boshqa harflar.</div></div><div class="q" data-a="0"><p>2. Og‘irligi 160 g, hajmi 20 cm³ bo‘lgan bloкning zichligi ρ?</p><div class="opts"><label><input type="radio" name="q1" value="0">8 g/cm³</label><label><input type="radio" name="q1" value="1">0.125 g/cm³</label><label><input type="radio" name="q1" value="2">180 g/cm³</label></div><div class="ex">ρ = 160 ÷ 20 = 8 g/cm³.</div></div><div class="q" data-a="0"><p>3. 2 va 8 ma’lumotlarining o‘rtacha μ va standart og‘ishi σ?</p><div class="opts"><label><input type="radio" name="q2" value="0">μ = 5, σ = 3</label><label><input type="radio" name="q2" value="1">μ = 5, σ = 6</label><label><input type="radio" name="q2" value="2">μ = 10, σ = 3</label></div><div class="ex">μ = (2 + 8) ÷ 2 = 5; ikkala qiymat o‘rtachadan 3 ga uzoqda, shuning uchun σ = 3.</div></div><div class="q" data-a="2"><p>4. Pargardan 0,4 m masofada 25 N kuch bilan itarilganda moment τ?</p><div class="opts"><label><input type="radio" name="q3" value="0">62.5 N·m</label><label><input type="radio" name="q3" value="1">25.4 N·m</label><label><input type="radio" name="q3" value="2">10 N·m</label></div><div class="ex">τ = 25 × 0.4 = 10 N·m.</div></div><div class="q" data-a="1"><p>5. «Reklama xarajati va sotuv ρ = 0,8» ni to‘g‘ri izohlang.</p><div class="opts"><label><input type="radio" name="q4" value="0">Reklama xarajati sotuvning 80% ini belgilaydi</label><label><input type="radio" name="q4" value="1">Ikki qiymat ancha kuchli birga ko‘tarilib-tushadi</label><label><input type="radio" name="q4" value="2">Reklama xarajatini ikki baravar qilsak, sotuv ham ikki baravar bo‘ladi</label></div><div class="ex">Korrelyatsiya koeffitsienti birga o‘zgarish darajasini bildiradi. Foizga aylantirish yoki sabab-natija deb o‘qish noto‘g‘ri.</div></div><div class="btns"><button type="button" class="bt primary ex-grade">Tekshirish</button><button type="button" class="bt ex-reset">Qayta yechish</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip! To‘g‘ri. Korrelyatsiya va sababni ajratish — bugun mendan ham ehtiyotkorsiz!</p></div></div></div><div class="verdict v-fail" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_sigh.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip… Xafa bo‘lmang. σ va ρ statistikaning asosi, boshida ko‘pchilik uzoq o‘ylaydi. Izohni ko‘rib, qayta urinib ko‘ring!</p></div></div></div>
+<p class="tip">Ball faqat shu ekranda ko'rinadi va saqlanmaydi. Istalgancha qayta yechishingiz mumkin.</p></section></div></main><section id="outro"><div class="wrap"><h2>Xulosa — bugun nimani o'rgandik</h2><div class="talk"><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="Stajyor Moa" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Moa</div><p>u υ v ν μ, p ρ, w ω! Bir qatorga qo‘ysak, farq aniq ko‘rinadi.</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="Stajyor Sia" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Stajyor Sia</div><p>Xulosa: ρ — zichlik yoki korrelyatsiya (sabab emas), σ — tarqoqlik, Σ — hammasini qo‘shish, τ — moment yoki soliq stavkasi.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_proud.webp" alt="Yordamchi Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Yordamchi Haru</div><p>Dastak nega menteşeniнг narigi tomonida bo‘lishi — raqamlarda aniq ko‘rinadi.</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_magic.webp" alt="Doktor" width="96" height="96" loading="lazy"><div class="bub"><div class="name">Doktor</div><p>Bugungi ikki gap: «Birga harakatlanish sabab degani emas», «O‘rtacha teng bo‘lsa ham tarqoqlik farq qilishi mumkin».</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="AbaBot" width="96" height="96" loading="lazy"><div class="bub"><div class="name">AbaBot</div><p>Bip… Keyingi 6-bo‘lim: φ χ ψ ω. Oxirgi to‘rt harf! Moaning uch shoxli nayzasi ham qaytadi.</p></div></div></div><div class="workline"><a href="part04.html">← 4-bo‘lim</a> · Keyingi: <a href="part06.html">6-bo‘lim · φ χ ψ ω</a> — χ² taqsimoti, ω va Ω</div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi belgilar, atamalar va usullar bir joyga jamlangan. Qidiring, bandni bosib qoʻshnilarini koʻring, "Matnga qaytish" orqali asosiy matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX · RIS), Protégé (Turtle), Neo4j · Gephi (CSV), bir necha sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "parts/part05.html", "nodes": [{"id": "lab:symbol/rho", "type": "Concept", "label": {"ko": "ρ 로", "en": "Rho", "uz": "ρ ro"}, "page": "parts/part05.html", "anchor": "#rho", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열일곱째 글자. 밀도, 비저항, 상관계수(모집단), 경제의 할인율로 쓴다.", "uz": "Yunon alifbosining o‘n yettinchi harfi. Zichlik, solishtirma qarshilik, populyatsiya korrelyatsiyasi, iqtisodda diskont stavkasi sifatida ishlatiladi."}}, {"id": "lab:symbol/sigma", "type": "Concept", "label": {"ko": "σ·Σ 시그마", "en": "Sigma", "uz": "σ·Σ sigma"}, "page": "parts/part05.html", "anchor": "#sigma", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열여덟째 글자. 소문자는 표준편차·응력, 대문자 Σ는 모두 더하기.", "uz": "Yunon alifbosining o‘n sakkizinchi harfi. Kichik harf standart og‘ish va kuchlanishni, bosh Σ esa yig‘indini bildiradi."}}, {"id": "lab:symbol/tau", "type": "Concept", "label": {"ko": "τ 타우", "en": "Tau", "uz": "τ tau"}, "page": "parts/part05.html", "anchor": "#tau", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열아홉째 글자. 토크, 시간 상수, 경제의 세율로 쓴다.", "uz": "Yunon alifbosining o‘n to‘qqizinchi harfi. Moment, vaqt doimiysi, iqtisodda soliq stavkasi sifatida ishlatiladi."}}, {"id": "lab:symbol/upsilon", "type": "Concept", "label": {"ko": "υ 입실론", "en": "Upsilon", "uz": "υ ipsilon"}, "page": "parts/part05.html", "anchor": "#upsilon", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 스무째 글자. u·v·ν와 닮아 기호로 드물다.", "uz": "Yunon alifbosining yigirmanchi harfi. u, v, ν ga o‘xshaydi, shu sababli belgi sifatida kam ishlatiladi."}}, {"id": "lab:term/density", "type": "Term", "label": {"ko": "밀도", "en": "Density", "uz": "Zichlik"}, "page": "parts/part05.html", "anchor": "#rho", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "질량 ÷ 부피. 물은 1 g/cm³.", "uz": "Massa ÷ hajm. Suv uchun 1 g/cm³."}}, {"id": "lab:term/correlation", "type": "Term", "label": {"ko": "상관계수", "en": "Correlation coefficient", "uz": "Korrelyatsiya koeffitsienti"}, "page": "parts/part05.html", "anchor": "#rho", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "두 값이 함께 오르내리는 정도. −1~1, 원인과 결과를 뜻하지 않는다.", "uz": "Ikki qiymatning birga o‘zgarish darajasi. −1 dan 1 gacha; sabab-natijani bildirmaydi."}}, {"id": "lab:term/standard-deviation", "type": "Term", "label": {"ko": "표준편차", "en": "Standard deviation", "uz": "Standart og‘ish"}, "page": "parts/part05.html", "anchor": "#sigma", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "값들이 평균에서 평균적으로 떨어진 정도.", "uz": "Qiymatlarning o‘rtachadan o‘rtacha uzoqlik darajasi."}}, {"id": "lab:term/summation", "type": "Term", "label": {"ko": "합 기호 Σ", "en": "Summation", "uz": "Yig‘indi belgisi Σ"}, "page": "parts/part05.html", "anchor": "#sigma", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "여러 값을 모두 더하라는 기호. 곱 기호 Π와 짝.", "uz": "Bir nechta qiymatni hammasini qo‘shishni bildiradi. Ko‘paytma belgisi Π bilan juft."}}, {"id": "lab:term/torque", "type": "Term", "label": {"ko": "토크", "en": "Torque", "uz": "Moment"}, "page": "parts/part05.html", "anchor": "#tau", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "힘 × 돌리는 중심까지의 거리.", "uz": "Kuch × aylanish markazigacha masofa."}}, {"id": "lab:method/correlation-not-cause", "type": "Method", "label": {"ko": "상관을 원인으로 읽지 않기", "en": "Don't read correlation as causation", "uz": "Korrelyatsiyani sabab deb o‘qimang"}, "page": "parts/part05.html", "anchor": "#ai", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "상관계수를 %나 원인·비례로 바꿔 말하지 않는다.", "uz": "Korrelyatsiya koeffitsientini foiz yoki sabab-natija/proporsiya deb aytmang."}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation", "uz": "Matematik belgilar"}, "page": "parts/part05.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:term/density", "p": "lab:broader", "o": "lab:symbol/rho", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/correlation", "p": "lab:broader", "o": "lab:symbol/rho", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/standard-deviation", "p": "lab:broader", "o": "lab:symbol/sigma", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/summation", "p": "lab:broader", "o": "lab:symbol/sigma", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/torque", "p": "lab:broader", "o": "lab:symbol/tau", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/correlation-not-cause", "p": "lab:relatedTo", "o": "lab:term/correlation", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:symbol/rho", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#rho", "confidence": "medium"}, {"s": "lab:symbol/sigma", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#sigma", "confidence": "medium"}, {"s": "lab:symbol/tau", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#tau", "confidence": "medium"}, {"s": "lab:symbol/upsilon", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#upsilon", "confidence": "medium"}, {"s": "lab:method/correlation-not-cause", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#ai", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "5-bo‘lim · ρ σ τ υ — ro·sigma·tau·ipsilon", "number": "05", "series": "AbaBot yunoniy alifbo maxsus kursi", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:symbol/rho", "lab:symbol/sigma", "lab:symbol/tau", "lab:symbol/upsilon", "lab:term/density"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 5-bo‘lim · ρ σ τ υ — ro·sigma·tau·ipsilon. AbaBot yunon harflari maxsus darsi.", "title_ko": "5부 · ρ σ τ υ — 로·시그마·타우·입실론", "series_ko": "주판봇의 그리스 문자 특강", "suggestedCitation_ko": "안상선 (2026). 5부 · ρ σ τ υ — 로·시그마·타우·입실론. 주판봇의 그리스 문자 특강.", "language": ["uz"], "translationOf": "part05.html"}</script>
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Boshlangʻich manba — @eeanimation infografikasi «Greek Letters in STEM». Tushuntirish, misollar va mashqlar yangidan yaratilgan. Rasmdagi maʼno soha odatlariga asoslangan, bir xil belgi hujjatdan hujjatga farq qilishi mumkin.</p>
+    <p>Qahramon nomlari, sozlamalari va rasmlar © Ahn Sangsun. Reklama xarajatlari, savdo va qism raqamlari — mashq uchun namunaviy qiymatlar. AbaBot replikalari qahramon uslubi boʻlib, investitsiya yoki boshqaruv tavsiyasi emas.</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"savolda "+d+"ta yechdingiz · toʻgʻri javob "+r+"ta";
+      });
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="Bu brauzer ovozli oʻqishni qoʻllamaydi";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'qismda batafsil</a>':' ('+p+'qismda koʻriladi)';
+      var lat=d.latin?' · bosh harf lotin '+d.latin+'ga oʻxshash shakl':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · ingliz <code>'+d.en+'</code> · ingliz talaffuzi “'+d.say+'”<br>asosiy maʼno: '+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"savol "+ok+"ta toʻgʻri"+(blank?" (yechilmagan "+blank+"ta)":"")+(ok>=need?" — o'tdingiz!":" — izohni koʻrib, qayta urinib koʻring");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="../kg/kgx.uz.js"></script>
+</body>
+</html>

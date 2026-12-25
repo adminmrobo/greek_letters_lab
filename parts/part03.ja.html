@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "part03.html", "en": "part03.en.html", "zh": "part03.zh.html", "ja": "part03.ja.html", "uz": "part03.uz.html", "ru": "part03.ru.html", "vi": "part03.vi.html"}, "cur": "ja", "auto": true, "key": "greek_letters_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第3部・ι κ λ μ — ヨータ・カッパ・ラムダ・ミュー | アバボットのギリシャ文字特講</title>
+<meta name="description" content="ギリシャ文字 ι κ λ μ を初めて見る方のための特講。番号リスト、カッパの一致度、波長・平均発生回数・固有値に分かれる λ、平均とマイクロ単位の μ を、小さな数字の例と選ぶ練習で学びます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="第3部・ι κ λ μ — ヨータ・カッパ・ラムダ・ミュー | アバボットのギリシャ文字特講">
+<meta property="og:description" content="ギリシャ文字 ι κ λ μ を初めて見る方のための特講。番号リスト、カッパの一致度、波長・平均発生回数・固有値に分かれる λ、平均とマイクロ単位の μ を、小さな数字の例と選ぶ練習で学びます。">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/parts/part03.ja.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.review30{background:#fff;margin:14px 0;border-left:4px solid var(--gfp)}
+.review30 h4{margin:0 0 6px;color:var(--gfp);font-size:15px}
+.bridge{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f4f0ff;border:1px dashed #b9a6e8;font-size:16px}
+details.fold{margin:18px 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:block;margin:0 0 6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s;color:var(--muted)}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}
+.lk-row{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 14px}
+.lk{margin:0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;text-align:center;padding:6px 4px}
+.lk b{display:block;font:400 40px/1.2 "Noto Serif","Times New Roman",serif}
+.lk figcaption{font-size:12px;line-height:1.4;color:var(--muted)}
+.lk figcaption strong{color:var(--text)}
+@media (max-width:860px){.lk-row{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.lk-row{grid-template-columns:repeat(3,1fr)}}
+/* 실전 연습장 */
+.g-env{color:#0c7a3c}.g-dec{color:#1b5fc4}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pscene .sit{margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}
+.grp{border-radius:12px;padding:12px 14px}
+.grp h5{margin:0 0 8px;font-size:14px}
+.grp.env{background:#eaf7ef;border:1px solid #9fd1b1}.grp.env h5{color:#0c7a3c}
+.grp.dec{background:#eaf1fc;border:1px solid #a9c3ec}.grp.dec h5{color:#1b5fc4}
+.grp label{display:block;font-size:15px;margin:6px 0}
+.grp input[type=range]{width:100%;display:block;margin-top:4px}
+.grp select{display:block;margin-top:4px;font:inherit;padding:4px 6px;border-radius:6px}
+.grp label.chk{display:flex;gap:8px;align-items:center}
+.pscene .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pscene .kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.pscene .kpi b{display:block;font-size:20px}
+.pscene .kpi span{font-size:12px;color:var(--muted)}
+.pscene .kpi.good{border-color:#5fb882;background:#eaf7ef}.pscene .kpi.mid{border-color:#e4c46a;background:#fdf7e6}.pscene .kpi.bad{border-color:#e3a3a3;background:#fdeeee}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{margin:0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px}
+.gr svg{width:100%;height:auto;display:block}
+.gr .ax{stroke:#8a95a0;stroke-width:1}.gr .al{font-size:11px;fill:#5b6670}
+.gr .fit{stroke:#1b5fc4;stroke-width:2.5}.gr .ref{stroke:#8a95a0;stroke-width:1.5;stroke-dasharray:5 4}.gr .ref2{stroke:#0c7a3c;stroke-width:2;stroke-dasharray:6 4}
+.gr .dot{fill:#1b5fc4}.gr .hol{fill:#d9534f}.gr .off{opacity:.25}
+.gr .pos{fill:#7fb2ef}.gr .neg{fill:#f0a5a5}.gr .band{fill:#dfeafb}.gr .mu{stroke:#d9534f;stroke-width:2}
+.gcap{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.missions{list-style:none;padding:0;margin:12px 0}
+.missions li{border:1px dashed #c9d4e4;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.missions li small{display:block;color:var(--muted);font-size:13px}
+.missions li.pass{border-style:solid;border-color:#5fb882;background:#eaf7ef}
+.missions .st{font-weight:700;color:#0c7a3c}
+.back{font-size:14px}
+.wrapup{margin:40px 0 20px;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.wrapup h3{margin:0 0 8px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}.pscene .kpis{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}
+section.pscene{padding:0;border:0}
+.pscene[hidden]{display:none}
+section.wrapup{padding:16px 18px}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="第3部・ι κ λ μ — ヨータ・カッパ・ラムダ・ミュー | アバボットのギリシャ文字特講">
+<meta name="dc.title" content="第3部・ι κ λ μ — ヨータ・カッパ・ラムダ・ミュー | アバボットのギリシャ文字特講">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="アバボットのギリシャ文字講座">
+
+<link rel="alternate" hreflang="ko" href="part03.html"><link rel="alternate" hreflang="en" href="part03.en.html"><link rel="alternate" hreflang="zh-CN" href="part03.zh.html"><link rel="alternate" hreflang="ja" href="part03.ja.html"><link rel="alternate" hreflang="uz" href="part03.uz.html"><link rel="alternate" hreflang="ru" href="part03.ru.html"><link rel="alternate" hreflang="vi" href="part03.vi.html"><link rel="alternate" hreflang="x-default" href="part03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="目次"><div class="wrap"><a class="brand" href="../index.html">アバボットの<b>ギリシャ文字</b> <span>講座</span></a><div class="links"><a href="../index.html">目次</a><a href="../parts/part00.html">0部</a><a href="../parts/part01.html">1部</a><a href="../parts/part02.html">2部</a><a href="../parts/part03.html" class="on">3部</a><a href="../parts/part04.html">4部</a><a href="../parts/part05.html">5部</a><a href="../parts/part06.html">6部</a><a href="../parts/part07.html">7部</a><a href="../practice/index.html">練習帳</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover has-art gimg"><img class="art" src="../assets/img/cover_part03.webp" alt="空に浮かぶ大きな空のタイルから光の筋が四方に伸び、カードを比べるアバボット、音叉を持つハル、電話と砂時計の前のシア、顕微鏡をのぞくモアへと続くピクセルアート。" width="1600" height="900" fetchpriority="high"><div class="ov" aria-hidden="true"><i style="left:49.3%;top:19.6%;--fs:10">λ</i></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · アバボットのギリシャ文字講座</div><h1>第3部 · ι κ λ μ<small>イオタ・カッパ・ラムダ・ミュー — λ ひとつが複数の意味に分かれる日</small></h1><p class="lead">아홉째부터 열두째 글자를 배워요. 가장 작은 글자 ι, 우연을 빼고 재는 κ, 분야마다 뜻이 갈리는 λ, 평균과 &#x27;백만분의 1&#x27;을 함께 맡은 μ입니다. λ 단계에서는 문장을 보고 어떤 λ인지 직접 골라 봐요.</p><div class="btns"><a class="bt primary" href="#iota">▶ 段階1から</a><a class="bt" href="../index.html">目次へ</a><a class="bt" href="#exam">✎ 小テスト</a></div></div><div class="log" aria-label="研究室の会話"><div class="lab">[LOG] 講座室 · 午後2時</div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ！第3部。ι κ λ μ。今日の主役は λ だよ。意味がいくつもあって面白い！</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_think.webp" alt="インターンのモア" width="96" height="96" loading="lazy"><div class="bub"><div class="name">インターンのモア</div><p>大文字 Λ は韓国語の「ㅅ」に似ています。これはすぐに覚えられましたね。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_smile.webp" alt="インターンのシア" width="96" height="96" loading="lazy"><div class="bub"><div class="name">インターンのシア</div><p>統計で μ は平均ですよね？ 2部の θ と <span class="hat">θ</span> とどうつながるのか気になります。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_smile.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>私は μm（マイクロメートル）です。実験室で毎日使うのに、読み方がいつも混乱していました。</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_front.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>今日は「同じ記号、違う意味」に一番多く出会う日です。まず文脈を見る練習をします。</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>初めての方へ — このページを3行で</h2>
+<div class="first3"><div class="box"><h3>何を</h3><p>그리스 문자 아홉째~열두째 글자 ι κ λ μ의 이름, 모양, 자주 쓰는 뜻을 익혀요.</p></div><div class="box"><h3>なぜ大切か</h3><p>λ と μ は物理・統計・工学・経済のどれでも使われるので、意味を取り違えると文全体を誤解します。κ は「どれくらい一致しているか」を問うときによく出てきます。</p></div><div class="box"><h3>仕事では</h3><p>「λ = 12件/時間」「κ = 0.6」「大きさ 2 μm」を見て、どんな意味か、数字が妥当かをすぐに判断できるようになります。</p></div></div>
+<p>数式やコードが分からなくても大丈夫です。字ごとに <b>状況 → 言葉で解いた原理 → 形 → 意味 → 小さな数の例</b> の順で進みます。詰まったところで止まっても構いません。最初は誰もが記号の前で長く立ち止まります。</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">30秒の復習 — 2部で使う二つのこと</h3><div class="tblwrap"><table class="mini"><tr><td><b>θ と <span class="hat">θ</span></b></td><td>θ は知りたい真の値、<span class="hat">θ</span> はデータから推測した値です。μ の段階でも同じような組（μ と x̄）が出てきます。</td></tr><tr><td><b>同じ文字、違う分野</b></td><td>ζ は工学では減衰比、数学ではゼータ関数でした。今日の λ は四つもこうした分かれ方をします。</td></tr></table></div><p style="margin:8px 0 0;font-size:15px">2部をまだ見ていない方は、先に <a href="part02.html">2部 ε ζ η θ</a> を読んでもよいでしょう。</p></div>
+<details><summary>このページに出てくる英語の名前の説明</summary><div class="in"><dl class="abbr"><dt>iota · kappa · lambda · mu</dt><dd>イオタ・カッパ・ラムダ・ミューの英語の名前</dd><dt>not one iota</dt><dd>「not one iota」→「少しも〜ない」という英語の表現</dd><dt>Cohen&#x27;s kappa</dt><dd>コーエンのカッパ。二人の判断が偶然以上にどれくらい一致しているか</dd><dt>wavelength</dt><dd>波長。波一つ（山から次の山まで）の長さ</dd><dt>Poisson</dt><dd>ポアソン分布。一定時間に出来事が何回起こるかを扱う。λ はその平均回数</dd><dt>eigenvalue</dt><dd>固有値。ある変換が特定の方向を何倍に伸ばすか</dd><dt>micro (μ)</dt><dd>マイクロ。百万分の1。μm はマイクロメートル、μs はマイクロ秒</dd></dl></div></details></div></section><section id="cast"><div class="wrap"><h2>登場人物</h2><p class="sub">講師ひとり、受講生3人、見学者2人です。</p><div class="cast"><div class="c"><img src="../assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>アバボット</b><span>今日の講師。λ の話になると、うきうきして話すのが速くなります。</span></div></div><div class="c"><img src="../assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>助手 ハル</b><span>工学・物理の意味を質問する役。数式の箱の質問もハルが担当します。</span></div></div><div class="c"><img src="../assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>インターン シア</b><span>統計・経済の意味を質問する役。整理が得意です。</span></div></div><div class="c"><img src="../assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>インターンのモア</b><span>紛らわしい形を指摘する役。ハングルに似た文字を見つけるのが得意です。</span></div></div><div class="c"><img src="../assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>博士</b><span>後ろで聞く見学者。説明が速いと止めて、結果を確かめる質問を投げかけます。</span></div></div><div class="c"><img src="../assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>ショウジョウバエ研究員</b><span>疑い担当。「それ、本当？」が口ぐせです。</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>大きな流れ — いまどのあたりか</h2><p class="mapline">前：<b>2部</b> → 今：<b>3部 · ι κ λ μ</b> → 次：<b>4部 · ν ξ ο π</b></p><ol class="route-list"><li class="rp"><a href="part00.html">0部 · オリエンテーション</a><small>なぜ文字ひとつで書くのか、24字の全体表</small></li><li class="rp"><a href="part01.html">1部 · α β γ δ</a><small>大文字と小文字が両方使われる場合</small></li><li class="rp"><a href="part02.html">2部 · ε ζ η θ</a><small>誤差項、効率、母数</small></li><li class="rp on"><a href="part03.html">3部 · ι κ λ μ</a><small>λ ひとつが複数の意味に分かれる例</small></li><li class="rp"><a href="part04.html">4部 · ν ξ ο π</a><small>英字に似ていて混同しやすい文字</small></li><li class="rp"><a href="part05.html">5部 · ρ σ τ υ</a><small>σ と Σ、標準偏差と総和の記号</small></li><li class="rp"><a href="part06.html">6部 · φ χ ψ ω</a><small>χ²分布、ω と Ω</small></li><li class="rp"><a href="part07.html">7部 · 修了講座</a><small>σ² = Σ(x − μ)² / N を声に出して読む + 修了試験</small></li><li class="rp"><a href="../practice/index.html">最後の章 · 実践演習室</a><small>学んだ記号で数字を実際に動かしてみる4つの場面</small></li></ol></div></section><main id="parts"><div class="wrap"><article class="card level" id="iota">
+<div class="ch"><span class="bigg">Ι <i>ι</i></span><div><h3>イオタ <small>iota</small></h3><span class="cmd">日常：英語の表現・番号リスト</span></div><span class="cnum">ステップ 1/4</span></div><div class="cbody">
+<p class="sayline">読み方：<b>イオタ</b>・英語 <code>iota</code>・英語圏の発音「アイオター」</p>
+<div class="rhythm"><div class="box sit"><h4>① 状況</h4><p>英語の記事で「not one iota」という言葉を見かけました。ギリシャ文字の名前がなぜ文に入っているのでしょうか？</p></div><div class="box pri"><h4>② 言葉で解いた原理</h4><p>ι はギリシャ文字の中で一番小さい文字です。そのため英語では「ほんの少し」という意味で使われます。数式では英字の i とあまりに似ているので記号としてはまれで、使うときは「1からnまでの番号リスト」のような特別な約束とともに使います。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ι</b><figcaption>Capital</figcaption></figure><figure><b>ι</b><figcaption>Small</figcaption></figure></div><div><h4>③ Shape — Moa points it out</h4><p>大文字 Ι は英字の I とまったく同じ形なので、記号としてはほとんど使いません。</p><p>小文字 ι は上に点がない短い縦線で、下の端が右へ少し曲がっています。</p><p class="cf">Look-alike pairs</p><ul><li><b class="gg">i</b> 英字の i — 上に点があります</li><li><b class="gg">1 · l</b> 数字の 1、英字の l — 背が高いです</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 分野ごとの意味 — 同じ記号、違う意味 <span class="fh">(3種類 · 押して開く)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>質問した人</th><th>分野</th><th>意味</th><th>例</th></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">モア</td><td>日常の英語</td><td>「ほんの少し」（not one iota = 少しも〜ない）</td><td class="ex">not one iota</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>プログラミング</td><td>APL などの言語で「1からnまでの番号リスト」を作る記号</td><td class="ex">ι5 → 1 2 3 4 5</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">シア</td><td>数学</td><td>包含関係を表す関数名として時々使う</td><td class="ex">まれ</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Why do we use these symbols?</h4><ol><li>1, 2, 3, …, 100 のように番号リストを毎回長く書かなければなりません。</li><li>「…」で省略すると、どこから始まりどこで終わるのかがあいまいです。</li><li>「1からnまで」を ι n と一つにまとめると短く正確になります。ただしこの約束は一部の分野でしか通じません。</li></ol><p class="easy">簡単に言えば、ι n は「番号札1番からn番まで」です。</p></div>
+<div class="mathbox"><h4>Haru, the assistant who struggles with math formulas, asks on everyone's behalf.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>番号リスト ι 10 をすべて足すといくつになりますか？ 一つずつ足さないといけませんか？</p></div></div><p><b>学校の数学で見ると：</b>等差数列の和（1 + 2 + … + n = n(n + 1) ÷ 2）</p><table><tr><th>Symbol parts</th><th>Reading</th><th>意味</th></tr><tr><td class="gg">ι 10</td><td>イオタ十</td><td>1, 2, 3, …, 10</td></tr><tr><td class="gg">n</td><td>エヌ</td><td>最後の番号</td></tr><tr><td class="gg">n(n + 1) ÷ 2</td><td>エヌ掛けるエヌプラスワン割る二</td><td>1からnまでの和</td></tr></table><p><b>Try it with numbers</b></p><div class="calc">ι 5 = 1, 2, 3, 4, 5 → 和 = 15（= 5 × 6 ÷ 2）<br>ι 10 = 1, 2, …, 10 → 和 = 10 × 11 ÷ 2 = 55<br>平均 = 55 ÷ 10 = 5.5</div><p>1と10、2と9のように端から組にすると、どれも11になり、そのような組が5つあるので 11 × 5 = 55 です。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>組を作れば一つずつ足さなくていいんですね！ ι 100 の和は 100 × 101 ÷ 2 = 5050 です。</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Read one formula line aloud <span>— press each symbol one at a time, or press ▶</span></div><div class="rtoks"><button type="button" class="rt" data-r="요타"><span class="sym">ι</span><span class="rd">イオタ</span></button><button type="button" class="rt" data-r="십"><span class="sym">10</span><span class="rd">十</span></button><button type="button" class="rt" data-r="의 합"><span class="sym">の和</span><span class="rd">の和</span></button><button type="button" class="rt" data-r="은"><span class="sym">=</span><span class="rd">は</span></button><button type="button" class="rt" data-r="오십오"><span class="sym">55</span><span class="rd">五十五</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Read in order</button><button type="button" class="bt rb-say" data-full="요타 십 의 합 은 오십오">🔊 Listen with sound</button><span class="rb-full" hidden>「イオタ 十 の和 は 五十五」</span></div></div>
+<details class="fold" open><summary class="h4">Step dialogue <span class="fh">— scene where Abbabot rushes and everyone checks together (click to expand)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>数式に「ι」のように見える文字があったら、イオタと読めばいいのでしょうか？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ！点のない i は、絶対にイオタ！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><div class="name">ショウジョウバエ研究員</div><p>それ本当？ フォントによっては英字の i の点が小さく見えることもあるし、トルコ語には点のない i（ı）もあるよ。</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="インターンのモア" width="96" height="96" loading="lazy"><div class="bub"><div class="name">インターンのモア</div><p>整理しました。本当に点がないか拡大して確認し、文書の記号説明を見ます。ι は珍しい文字なので、英字の i である可能性のほうが高いです。</p></div></div></div></details>
+<div class="workline">解釈：数式で ι に出会ったら、まれな場合だと考えます。文書が「1からnまでの番号」と別に約束しているかを確認します。</div>
+<p class="tip">ここでは ι の使い方のうち「番号リスト」一つだけを数字で見ました。</p>
+<div class="quiz"><div class="q"><p>確認クイズ・ι 4 が「1から 4 までの番号リスト」なら、その和は？</p><div class="opts"><button type="button" data-ok="0">4</button><button type="button" data-ok="1">10</button><button type="button" data-ok="0">16</button></div><div class="why">1 + 2 + 3 + 4 = 10。公式では 4 × 5 ÷ 2 = 10 です。</div></div></div>
+</div></article><article class="card level" id="kappa">
+<div class="ch"><span class="bigg">Κ <i>κ</i></span><div><h3>カッパ <small>kappa</small></h3><span class="cmd">日常：二人の判定を比べる</span></div><span class="cnum">Step 2/4</span></div><div class="cbody">
+<p class="sayline">読み方：<b>カッパ</b>・英語 <code>kappa</code>・英語圏の発音「キャッパ」</p>
+<div class="rhythm"><div class="box sit"><h4>① 状況</h4><p>二人の検査員が製品100個をそれぞれ「合格・不合格」と判定したところ、80個で判定が一致しました。一致率80%なら、二人の基準はよく合っていると言えるでしょうか？</p></div><div class="box pri"><h4>② 言葉で解いた原理</h4><p>何の基準もなくコインを投げて判定しても、一部は偶然一致します。そこで「偶然一致する分」を引き、残りの部分でどれだけ余分に一致したかを別に測ります。その値を κ と書きます。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Κ</b><figcaption>Capital</figcaption></figure><figure><b>κ</b><figcaption>Small</figcaption></figure></div><div><h4>③ Shape — Moa points it out</h4><p>大文字 Κ は英字の K とまったく同じ形なので、記号としてはほとんど使いません。</p><p>小文字 κ は英字の k に似ていますが、左の縦線が上に伸びず、他の小文字と高さが同じです。</p><p class="cf">Look-alike pairs</p><ul><li><b class="gg">k</b> 英字の k — 左の縦線が上に伸びます</li><li><b class="gg">ϰ</b> 崩し書きのカッパ — 同じ文字の別の形</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 分野ごとの意味 — 同じ記号、違う意味 <span class="fh">（2種類・押して開く）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>質問した人</th><th>分野</th><th>意味</th><th>例</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">シア</td><td>統計</td><td>コーエンのカッパ — 偶然を除いた一致度</td><td class="ex">κ = 0.6</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>Engineering/physics</td><td>熱伝導率（k とも書く）、曲率（曲がり具合 = 1 ÷ 半径）</td><td class="ex">半径100 m のカーブ → κ = 0.01</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Why do we use these symbols?</h4><ol><li>二人の判定がどれくらい同じかを数字で言いたいとき。</li><li>単純な一致率は偶然当たった分も含むので、基準がなくても高く出ることがあります。</li><li>偶然当たる割合を引き、残りのうち実際により多く当たった割合を κ で測ります。</li></ol><p class="easy">簡単に言えば、κ は「運で当たった分を引いた一致度」です。</p></div>
+<div class="mathbox"><h4>Haru, the assistant who struggles with math formulas, asks on everyone's behalf.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>80%も一致したのに、なぜ κ は 0.8 ではないのですか？ 偶然はどう計算するのですか？</p></div></div><p><b>学校の数学で見ると：</b>確率の掛け算（中学校の確率 — 二つのことが別々に起こるとき、同時に起こる確率）</p><table><tr><th>Symbol parts</th><th>Reading</th><th>意味</th></tr><tr><td class="gg">p_o</td><td>ピーオー</td><td>実際の一致率</td></tr><tr><td class="gg">p_e</td><td>ピーイー</td><td>偶然一致する割合</td></tr><tr><td class="gg">κ</td><td>カッパ</td><td>(p_o − p_e) ÷ (1 − p_e)</td></tr></table><p><b>Try it with numbers</b></p><div class="calc">実際の一致率 p_o = 80 ÷ 100 = 0.8<br>二人とも半分は合格、半分は不合格を付けるなら<br>偶然の一致 p_e = (0.5 × 0.5) + (0.5 × 0.5) = 0.5<br>κ = (0.8 − 0.5) ÷ (1 − 0.5) = 0.3 ÷ 0.5 = 0.6</div><p>数字は練習用の例示値です。コインを投げても半分（0.5）は当たるので、その上に余分に当たった分（0.3）を、残りの余地（0.5）と比べた値が κ です。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>80%から運で当たった50%を引くと0.6なんですね。数字がかなり小さくなりました！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Read one formula line aloud <span>— press each symbol one at a time, or press ▶</span></div><div class="rtoks"><button type="button" class="rt" data-r="카파"><span class="sym">κ</span><span class="rd">カッパ</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">equals</span></button><button type="button" class="rt" data-r="영점삼"><span class="sym">0.3</span><span class="rd">零点三</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">÷</span><span class="rd">divided by</span></button><button type="button" class="rt" data-r="영점오"><span class="sym">0.5</span><span class="rd">零点五</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">equals</span></button><button type="button" class="rt" data-r="영점육"><span class="sym">0.6</span><span class="rd">零点六</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Read in order</button><button type="button" class="bt rb-say" data-full="카파 는 영점삼 나누기 영점오 는 영점육">🔊 Listen with sound</button><span class="rb-full" hidden>「カッパ は 零点三 割る 零点五 は 零点六」</span></div></div>
+<details class="fold" open><summary class="h4">Step dialogue <span class="fh">— scene where Abbabot rushes and everyone checks together (click to expand)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>一致率80%という報告を受けたら、すぐに「基準がよく合っている」と言ってよいでしょうか？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ！80%なら非常によく一致している。合格！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><div class="name">ショウジョウバエ研究員</div><p>それ本当？ コインを投げて判定しても50%は当たるよ。まず偶然を引いてみて。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="インターンのシア" width="96" height="96" loading="lazy"><div class="bub"><div class="name">インターンのシア</div><p>計算すると κ = 0.6 です。一致はしていますが、80%という数字が与える印象よりは低いです。</p></div></div></div></details>
+<div class="workline">解釈：「κ = 0.6」は「偶然を引いても、かなり一致している」という意味です。どこから十分かは分野によって基準が違うので、報告書の基準も合わせて確認します。</div>
+<p class="tip">ここでは二人が合格・不合格を半々ずつ付けると単純化しました。実際には、それぞれが付けた割合から p_e を計算します。</p>
+<div class="quiz"><div class="q"><p>確認クイズ・実際の一致率 0.9、偶然の一致 0.5 のとき κ は？</p><div class="opts"><button type="button" data-ok="0">0.9</button><button type="button" data-ok="0">0.4</button><button type="button" data-ok="1">0.8</button></div><div class="why">κ = (0.9 − 0.5) ÷ (1 − 0.5) = 0.4 ÷ 0.5 = 0.8。0.4 は割る前の値です。</div></div></div>
+</div></article><article class="card level" id="lambda">
+<div class="ch"><span class="bigg">Λ <i>λ</i></span><div><h3>ラムダ <small>lambda</small></h3><span class="cmd">日常：光・音・コールセンター・データ分析</span></div><span class="cnum">Step 3/4</span></div><div class="cbody">
+<p class="sayline">読み方：<b>ラムダ</b>・英語 <code>lambda</code>・英語圏の発音「ラムダ」</p>
+<div class="rhythm"><div class="box sit"><h4>① 状況</h4><p>物理の本には「λ = 500 nm」、コールセンターの報告書には「λ = 12件/時間」、データ分析の結果には「λ₁ = 3.2」があります。3つとも同じλでしょうか？</p></div><div class="box pri"><h4>② 言葉で解いた原理</h4><p>λは分野ごとに昔から別々に使われてきたので、分野によって意味がまったく違います。だからλを見たら「数字の後ろの単位」と「文書の分野」をまず確認しましょう。単位がnmなら長さ、「件/時間」なら回数です。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Λ</b><figcaption>Capital</figcaption></figure><figure><b>λ</b><figcaption>Small</figcaption></figure></div><div><h4>③ Shape — Moa points it out</h4><p>大文字のΛは、ハングルの「ㅅ」やVを逆さにした形です。英語にない形なので大文字としても使います。</p><p>小文字λは、長い画が右下に下がり、真ん中から短い脚が左下に伸びます。</p><p class="cf">Look-alike pairs</p><ul><li><b class="gg">ㅅ</b> ハングルのシオッ — 大文字のΛに似ています</li><li><b class="gg">y</b> 英字yを逆さに立てたような形に見えます</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 分野別の意味——同じ記号、違う意味 <span class="fh">(5つ・押して開く)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>質問した人</th><th>分野</th><th>意味</th><th>例</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>物理</td><td>波長（波1回分の長さ）</td><td class="ex">λ = 500 nm（緑色光の近く）</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">シア</td><td>統計</td><td>ポアソン分布の平均発生数</td><td class="ex">λ = 12件/時間</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">シア</td><td>線形代数・データ分析</td><td>固有値（ある方向を何倍に伸ばすか）</td><td class="ex">λ₁ = 3.2</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">シア</td><td>Economics</td><td>ラグランジュ乗数（予算を1増やしたとき目標が増える量）</td><td class="ex">λ = 0.5</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>プログラミング</td><td>ラムダ関数（名前なしで書く短い関数）</td><td class="ex">ラムダ関数</td></tr></table></div></details>
+<div class="sorter"><h4>🧩 λの見分け練習——この文のλはどんな意味でしょう？</h4><ol><li class="so-it"><p>1. レーザーポインターの光はλ = 650 nmです。</p><div class="so-b"><button type="button" data-ok="1">波長</button><button type="button" data-ok="0">平均発生数</button><button type="button" data-ok="0">固有値</button><button type="button" data-ok="0">ラグランジュ乗数</button></div><div class="so-why">単位がnm（ナノメートル）——長さなので波長です。</div></li><li class="so-it"><p>2. この交差点の事故は1か月にλ = 2件ほど起きます。</p><div class="so-b"><button type="button" data-ok="0">波長</button><button type="button" data-ok="1">平均発生数</button><button type="button" data-ok="0">固有値</button><button type="button" data-ok="0">ラグランジュ乗数</button></div><div class="so-why">「1か月に何件」——一定期間の平均回数です。</div></li><li class="so-it"><p>3. 主成分分析の結果、最初のλが最も大きく、その方向の情報が最も多いです。</p><div class="so-b"><button type="button" data-ok="0">波長</button><button type="button" data-ok="0">平均発生数</button><button type="button" data-ok="1">固有値</button><button type="button" data-ok="0">ラグランジュ乗数</button></div><div class="so-why">主成分分析で方向ごとにつく値は固有値です。</div></li><li class="so-it"><p>4. 予算制約を1万ウォン増やすと、満足度はλだけ増えます。</p><div class="so-b"><button type="button" data-ok="0">波長</button><button type="button" data-ok="0">平均発生数</button><button type="button" data-ok="0">固有値</button><button type="button" data-ok="1">ラグランジュ乗数</button></div><div class="so-why">制約を少し緩めたとき目標が増える量はラグランジュ乗数です。</div></li><li class="so-it"><p>5. 音叉の音のλは約0.8 mです。</p><div class="so-b"><button type="button" data-ok="1">波長</button><button type="button" data-ok="0">平均発生数</button><button type="button" data-ok="0">固有値</button><button type="button" data-ok="0">ラグランジュ乗数</button></div><div class="so-why">単位がm——長さなので波長です。</div></li></ol><div class="so-score" aria-live="polite"></div></div>
+<div class="two">
+<div class="why"><h4>Why do we use these symbols?</h4><ol><li>分野ごとにλへ違う意味をつけて使ってきました。</li><li>意味を一つに覚えると、他の分野の文書で文全体を誤読します。</li><li>λの意味は暗記せず、単位と分野を見て選ぶ習慣をつけましょう。</li></ol><p class="easy">簡単に言えば、λは「分野ごとに違う人が使う同じ名札」です。</p></div>
+<div class="mathbox"><h4>Haru, the assistant who struggles with math formulas, asks on everyone's behalf.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>波長λはどう求めますか？ 音が高くなるとλはどうなりますか？</p></div></div><p><b>学校の数学で見ると：</b>反比例（中学校——片方が2倍になると、もう片方は半分）</p><table><tr><th>Symbol parts</th><th>Reading</th><th>意味</th></tr><tr><td class="gg">v</td><td>ブイ</td><td>音の速さ（空気中で約340 m/s）</td></tr><tr><td class="gg">f</td><td>エフ</td><td>振動数（1秒に何回震えるか、Hz）</td></tr><tr><td class="gg">λ</td><td>ラムダ</td><td>波長 = v ÷ f</td></tr></table><p><b>Try it with numbers</b></p><div class="calc">振動数340 Hz → λ = 340 ÷ 340 = 1 m<br>振動数680 Hz → λ = 340 ÷ 680 = 0.5 m<br>振動数170 Hz → λ = 340 ÷ 170 = 2 m</div><p>音が高くなると（振動数が2倍）波長は半分になります。速さが同じなので、振動数と波長は反比例です。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>高い音は短い波、低い音は長い波なんですね。反比例のとおりです！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Read one formula line aloud <span>— press each symbol one at a time, or press ▶</span></div><div class="rtoks"><button type="button" class="rt" data-r="람다"><span class="sym">λ</span><span class="rd">ラムダ</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">equals</span></button><button type="button" class="rt" data-r="브이"><span class="sym">v</span><span class="rd">ブイ</span></button><button type="button" class="rt" data-r="나누기"><span class="sym">/</span><span class="rd">わる</span></button><button type="button" class="rt" data-r="에프"><span class="sym">f</span><span class="rd">エフ</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Read in order</button><button type="button" class="bt rb-say" data-full="람다 는 브이 나누기 에프">🔊 Listen with sound</button><span class="rb-full" hidden>「ラムダ は ブイ わる エフ」</span></div></div>
+<details class="fold" open><summary class="h4">Step dialogue <span class="fh">— scene where Abbabot rushes and everyone checks together (click to expand)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>コールセンターの報告書の「λ = 12」を見て、「波長が12」と読んでいいでしょうか？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ！λは波長だよ！物理の時間に習った！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_arms.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><div class="name">ショウジョウバエ研究員</div><p>コールセンターに波なんてないでしょ。後ろに「件/時間」がついてるじゃない。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="インターンのシア" width="96" height="96" loading="lazy"><div class="bub"><div class="name">インターンのシア</div><p>そのとおりです。単位が「件/時間」なので、1時間に平均12件かかってくるというポアソンのλです。</p></div></div></div></details>
+<div class="workline">解釈：λを見たら①数字の後ろの単位②文書の分野の順に見ます。nm・mなら波長、件/時間なら平均回数、行列・主成分が出てくれば固有値です。</div>
+<p class="tip">ここでは波長だけ数値で計算しました。ポアソンのλと固有値は統計・線形代数の授業で扱います。</p>
+<div class="quiz"><div class="q"><p>確認クイズ・音の速さ340 m/s、振動数85 Hzのとき、波長λは？</p><div class="opts"><button type="button" data-ok="1">4 m</button><button type="button" data-ok="0">0.25 m</button><button type="button" data-ok="0">425 m</button></div><div class="why">λ = 340 ÷ 85 = 4 m. 0.25は割る順番を逆にした値です。</div></div></div>
+</div></article><article class="card level" id="mu">
+<div class="ch"><span class="bigg">Μ <i>μ</i></span><div><h3>ミュー <small>mu</small></h3><span class="cmd">日常：実験室の測定・統計の平均</span></div><span class="cnum">Step 4/4</span></div><div class="cbody">
+<p class="sayline">読み方：<b>ミュー</b>・英語 <code>mu</code>・英語圏の発音「ミュー」</p>
+<div class="rhythm"><div class="box sit"><h4>① 状況</h4><p>実験報告書に「粒子の大きさ 2 μm」と書かれています。2 mmとはどれくらい違うでしょうか？ そして統計の文書のμは、これと同じμでしょうか？</p></div><div class="box pri"><h4>② 言葉で解いた原理</h4><p>μ는 두 가지 일을 맡아요. 단위 앞에 붙으면 &#x27;백만분의 1&#x27;을 뜻하고(μm, μs), 수식 안에 혼자 있으면 보통 &#x27;모집단의 평균(참값 평균)&#x27;을 뜻해요. 2부의 θ처럼 참값 μ와 자료로 구한 평균 x̄(엑스 바)를 구별해요.</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Μ</b><figcaption>Capital</figcaption></figure><figure><b>μ</b><figcaption>Small</figcaption></figure></div><div><h4>③ Shape — Moa points it out</h4><p>大文字Μは英字のMとまったく同じ形なので、記号としてはほとんど使われません。</p><p>小文字μは英字uに似ていますが、左の縦画が行の下まで長く伸びています。</p><p class="cf">Look-alike pairs</p><ul><li><b class="gg">u</b> 英字u——行の下まで伸びません。μが打てないときはumのようにuで代用することもあります</li><li><b class="gg">m</b> ミリ（m）とマイクロ（μ）は1000倍違います</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 分野ごとの意味 — 同じ記号、違う意味 <span class="fh">(3種類 · 押して開く)</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>質問した人</th><th>分野</th><th>意味</th><th>例</th></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>単位</td><td>마이크로 = 백만분의 1</td><td class="ex">1 μm = 0.001 mm</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">シア</td><td>統計</td><td>母平均（真の平均）。データから求めた平均はx̄</td><td class="ex">μ = 170 cm</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>物理</td><td>摩擦係数、透磁率</td><td class="ex">μ = 0.3</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>Why do we use these symbols?</h4><ol><li>髪の毛の太さや細胞の大きさのような非常に小さな長さをmmで書くと、0が多すぎます。</li><li>0.002 mmのように書くと、0の数を数え間違えやすいです。</li><li>&#x27;백만분의 1&#x27;을 μ 한 글자로 줄여 2 μm처럼 써요. 수식 속 μ(평균)와는 위치로 구별해요.</li></ol><p class="easy">簡単に言えば、単位の前のμは「とても細かい目盛り」です。</p></div>
+<div class="mathbox"><h4>Haru, the assistant who struggles with math formulas, asks on everyone's behalf.</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>μm、mm、m…0が何個か、いつも迷います。一度に整理できますか？</p></div></div><p><b>学校の数学で見ると：</b>指数と10の累乗（10⁻³ = 0.001、10⁻⁶ = 0.000001）</p><table><tr><th>Symbol parts</th><th>Reading</th><th>意味</th></tr><tr><td class="gg">m</td><td>メートル</td><td>基準の長さ</td></tr><tr><td class="gg">mm</td><td>ミリメートル</td><td>1 mの千分の1（10⁻³ m）</td></tr><tr><td class="gg">μm</td><td>マイクロメートル</td><td>1 m의 백만분의 1 (10⁻⁶ m) = 1 mm의 천분의 1</td></tr></table><p><b>Try it with numbers</b></p><div class="calc">1 mm = 1000 μm<br>2 μm = 2 ÷ 1000 = 0.002 mm<br>0.07 mm = 0.07 × 1000 = 70 μm<br>2 mm ÷ 2 μm = 2000 ÷ 2 = 1000倍</div><p>2 μmと2 mmは1000倍違います。髪の毛の太さは普通数十μmくらいなので、2 μmは髪の毛よりずっと細いです。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>mmからμmへは数字に1000をかければいいんですね。逆にするなら1000で割ると！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">Read one formula line aloud <span>— press each symbol one at a time, or press ▶</span></div><div class="rtoks"><button type="button" class="rt" data-r="이"><span class="sym">2</span><span class="rd">に</span></button><button type="button" class="rt" data-r="마이크로미터"><span class="sym">μm</span><span class="rd">マイクロメートル</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">equals</span></button><button type="button" class="rt" data-r="영점영영이"><span class="sym">0.002</span><span class="rd">ゼロ点ゼロゼロニ</span></button><button type="button" class="rt" data-r="밀리미터"><span class="sym">mm</span><span class="rd">ミリメートル</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ Read in order</button><button type="button" class="bt rb-say" data-full="이 마이크로미터 는 영점영영이 밀리미터">🔊 Listen with sound</button><span class="rb-full" hidden>「これ マイクロメートル は ゼロ点ゼロゼロニ ミリメートル」</span></div></div>
+<details class="fold" open><summary class="h4">Step dialogue <span class="fh">— scene where Abbabot rushes and everyone checks together (click to expand)</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>報告書を写し取るときμが化けて「2 m」と見えたらどうしますか？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ！2 mの粒子！すごく大きい！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><div class="name">ショウジョウバエ研究員</div><p>本当？ 顕微鏡で見る粒子が2 mのはずないでしょ。まず文字化けしていないか確認して。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>원본 파일을 열어 보니 2 μm였어요. 글자가 깨지면 백만 배 차이가 나니, 단위는 꼭 원본으로 확인해요.</p></div></div></div></details>
+<div class="workline">해석: 단위 앞의 μ는 &#x27;백만분의 1&#x27;, 수식 속 μ는 보통 &#x27;참값 평균&#x27;이에요. 숫자가 상식과 너무 다르면 μ가 깨지거나 m으로 잘못 옮겨졌는지 먼저 봐요.</div>
+<div class="quiz"><div class="q"><p>確認クイズ・0.5 mmは何μmでしょう？</p><div class="opts"><button type="button" data-ok="0">0.0005 μm</button><button type="button" data-ok="0">5000 μm</button><button type="button" data-ok="1">500 μm</button></div><div class="why">mm → μmは1000をかけます。0.5 × 1000 = 500 μm.</div></div></div>
+</div></article><section class="ai-sec" id="ai"><div class="ai"><h3>🔍 AI judgment corner — can you trust this answer as is?</h3><p class="aiq">質問：「うちのコールセンター報告書にλ = 12と書いてあるの。どういう意味？」</p><p class="aia">AIの答え：「λは波長を意味します。波長が12 nmの紫外線領域の光です。」</p><div class="talk"><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ！紫外線！AIが単位まで付けてくれた！</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>報告書にnmという単位はありましたか？ AIが付け足した単位かどうか確認してみましょう。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="インターンのシア" width="96" height="96" loading="lazy"><div class="bub"><div class="name">インターンのシア</div><p>報告書には「λ = 12（件/時間）」と書かれています。コールセンターの文書なので、1時間に平均12件かかってくるポアソンのλです。</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><div class="name">ショウジョウバエ研究員</div><p>文書にない単位をAIが作り出しました。質問には分野と単位を一緒に書いて渡す必要があります。</p></div></div></div><p><b>Three checking questions</b></p><ol><li>文書の分野は？（コールセンター運営報告書）</li><li>数字の後ろの元の単位は？ AIが単位を新たに付けていないか？</li><li>その分野ではλをよくどんな意味で使うか？</li></ol></div></section><section class="exam" id="exam" data-pass="4"><div class="eh"><img src="../assets/chars/192/robo_calc.webp" alt="アバボット" class="exam-who"><div><h3>主判ボットの第3部の小テスト</h3><p>ピピッ！5問です。λの問題は単位から見ればいいよ！</p></div></div>
+<div class="q" data-a="1"><p>1. 「ι κ λ μ」を順番どおりに読んだものは？</p><div class="opts"><label><input type="radio" name="q0" value="0">アイ・ケイ・エル・エム</label><label><input type="radio" name="q0" value="1">ヨタ・カッパ・ラムダ・ミュー</label><label><input type="radio" name="q0" value="2">ヨタ・カッパ・ミュー・ラムダ</label></div><div class="ex">아홉째부터 열두째 글자는 요타, 카파, 람다, 뮤예요.</div></div><div class="q" data-a="0"><p>2. 実際の一致率0.7、偶然の一致0.5のとき、カッパκは？</p><div class="opts"><label><input type="radio" name="q1" value="0">0.4</label><label><input type="radio" name="q1" value="1">0.7</label><label><input type="radio" name="q1" value="2">0.2</label></div><div class="ex">κ = (0.7 − 0.5) ÷ (1 − 0.5) = 0.2 ÷ 0.5 = 0.4.</div></div><div class="q" data-a="0"><p>3. 音の速さ340 m/s、振動数170 Hzのとき、波長λは？</p><div class="opts"><label><input type="radio" name="q2" value="0">2 m</label><label><input type="radio" name="q2" value="1">0.5 m</label><label><input type="radio" name="q2" value="2">510 m</label></div><div class="ex">λ = 340 ÷ 170 = 2 m.</div></div><div class="q" data-a="2"><p>4. 3 mmは何μmでしょう？</p><div class="opts"><label><input type="radio" name="q3" value="0">0.003 μm</label><label><input type="radio" name="q3" value="1">300 μm</label><label><input type="radio" name="q3" value="2">3000 μm</label></div><div class="ex">mm → μmは1000をかけます。3 × 1000 = 3000 μm.</div></div><div class="q" data-a="1"><p>5. 「週末の店舗来店客 λ = 40人/時間」のλは？</p><div class="opts"><label><input type="radio" name="q4" value="0">波長</label><label><input type="radio" name="q4" value="1">平均発生数</label><label><input type="radio" name="q4" value="2">固有値</label></div><div class="ex">「人/時間」——一定時間の平均回数なので、ポアソンのλです。</div></div><div class="btns"><button type="button" class="bt primary ex-grade">Check answers</button><button type="button" class="bt ex-reset">Try again</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ！合格。λを5通りに読み分けるなんて、今日の受講生は私より速いですね！</p></div></div></div><div class="verdict v-fail" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_sigh.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ…大丈夫。λの見分け練習をもう一度して、もう一度解いてみてください。</p></div></div></div>
+<p class="tip">Scores are only shown on this screen and aren't saved. You can try as many times as you like.</p></section></div></main><section id="outro"><div class="wrap"><h2>Summary — what we learned today</h2><div class="talk"><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="インターンのモア" width="96" height="96" loading="lazy"><div class="bub"><div class="name">インターンのモア</div><p>Λはハングルのㅅ、μはuにしっぽ!今日も形で先に覚えました。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="インターンのシア" width="96" height="96" loading="lazy"><div class="bub"><div class="name">インターンのシア</div><p>정리: κ는 우연을 뺀 일치도, λ는 단위와 분야로 뜻을 고르고, μ는 평균 아니면 백만분의 1.</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_proud.webp" alt="助手のハル" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手のハル</div><p>μmとmmは1000倍の差！これで実験ノートに自信を持って書けます。</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_magic.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>今日の二つの文です。「同じ記号は単位と分野で見分ける」「数字が常識と違うなら、まず文字を疑う」。</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="アバボット" width="96" height="96" loading="lazy"><div class="bub"><div class="name">アバボット</div><p>ピピッ…λの話にまた盛り上がりましたね。次の第4部はν ξ ο π。英字に似た文字たちが集まってきます！</p></div></div></div><div class="workline"><a href="part02.html">← 第2部</a> · 次へ：<a href="part04.html">第4部 · ν ξ ο π</a> — 英字に似ていて紛らわしい文字</div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てくる記号、用語、方法を1か所にまとめました。検索でき、項目を押すと隣接関係が見られ、「解説を見る」で本文に戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典つきのファイルとしてダウンロードできます。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "parts/part03.html", "nodes": [{"id": "lab:symbol/iota", "type": "Concept", "label": {"ko": "ι 요타", "en": "Iota", "ja": "ι ヨタ"}, "page": "parts/part03.html", "anchor": "#iota", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 아홉째 글자. 가장 작은 글자라 '아주 조금'이라는 뜻의 영어 표현에 남았고, 기호로는 드물다.", "ja": "ギリシャ文字の9番目の文字。最も小さい文字なので、英語の「ちょっとも～ない」という表現に残っており、記号としてはまれです。"}}, {"id": "lab:symbol/kappa", "type": "Concept", "label": {"ko": "κ 카파", "en": "Kappa", "ja": "κ カッパ"}, "page": "parts/part03.html", "anchor": "#kappa", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열째 글자. 통계의 코헨 카파(일치도), 공학의 열전도율·곡률로 쓴다.", "ja": "ギリシャ文字の10番目の文字。統計のコーエンのカッパ（一致度）、工学の熱伝導率・曲率で使われます。"}}, {"id": "lab:symbol/lambda", "type": "Concept", "label": {"ko": "λ·Λ 람다", "en": "Lambda", "ja": "λ·Λ ラムダ"}, "page": "parts/part03.html", "anchor": "#lambda", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열한째 글자. 파장, 포아송 평균 발생 수, 고윳값, 라그랑주 승수 등 분야마다 뜻이 다르다."}}, {"id": "lab:symbol/mu", "type": "Concept", "label": {"ko": "μ 뮤", "en": "Mu", "ja": "μ ミュー"}, "page": "parts/part03.html", "anchor": "#mu", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열두째 글자. 단위 앞에서는 백만분의 1(마이크로), 수식에서는 모평균, 물리에서는 마찰계수로 쓴다."}}, {"id": "lab:term/cohens-kappa", "type": "Term", "label": {"ko": "코헨의 카파", "en": "Cohen's kappa", "ja": "コーエンのカッパ"}, "page": "parts/part03.html", "anchor": "#kappa", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "(실제 일치율 − 우연 일치율) ÷ (1 − 우연 일치율). 우연을 뺀 일치도.", "ja": "（実際の一致率 − 偶然の一致率）÷（1 − 偶然の一致率）。偶然を引いた一致度です。"}}, {"id": "lab:term/wavelength", "type": "Term", "label": {"ko": "파장", "en": "Wavelength", "ja": "波長"}, "page": "parts/part03.html", "anchor": "#lambda", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "파도 한 번의 길이. 빠르기 ÷ 진동수.", "ja": "波1回分の長さ。速さ ÷ 振動数。"}}, {"id": "lab:term/poisson-rate", "type": "Term", "label": {"ko": "포아송 평균 발생 수", "en": "Poisson rate", "ja": "ポアソンの平均発生数"}, "page": "parts/part03.html", "anchor": "#lambda", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "일정 시간 동안 일이 평균 몇 번 일어나는지.", "ja": "一定時間に事が平均して何回起こるか。"}}, {"id": "lab:term/micro", "type": "Term", "label": {"ko": "마이크로(μ)", "en": "Micro", "ja": "マイクロ（μ）"}, "page": "parts/part03.html", "anchor": "#mu", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "백만분의 1. 1 mm = 1000 μm."}}, {"id": "lab:method/unit-then-field", "type": "Method", "label": {"ko": "단위와 분야로 기호 뜻 고르기", "en": "Pick a symbol's meaning by unit and field", "ja": "単位と分野で記号の意味を選ぶ"}, "page": "parts/part03.html", "anchor": "#lambda", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "같은 기호의 뜻은 숫자 뒤의 단위와 문서의 분야를 보고 고른다.", "ja": "同じ記号の意味は、数字の後ろの単位と文書の分野を見て選ぶ。"}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation", "ja": "数学記号"}, "page": "parts/part03.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:term/cohens-kappa", "p": "lab:broader", "o": "lab:symbol/kappa", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/wavelength", "p": "lab:broader", "o": "lab:symbol/lambda", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/poisson-rate", "p": "lab:broader", "o": "lab:symbol/lambda", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/micro", "p": "lab:broader", "o": "lab:symbol/mu", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/unit-then-field", "p": "lab:relatedTo", "o": "lab:symbol/lambda", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:symbol/iota", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#iota", "confidence": "medium"}, {"s": "lab:symbol/kappa", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#kappa", "confidence": "medium"}, {"s": "lab:symbol/lambda", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#lambda", "confidence": "medium"}, {"s": "lab:symbol/mu", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#mu", "confidence": "medium"}, {"s": "lab:method/unit-then-field", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#lambda", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "第3部 · ι κ λ μ — ヨタ・カッパ・ラムダ・ミュー", "number": "03", "series": "アバボットのギリシャ文字講座", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:symbol/iota", "lab:symbol/kappa", "lab:symbol/lambda", "lab:symbol/mu", "lab:term/cohens-kappa"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "アン・サンソン（2026）。第3部 · ι κ λ μ — ヨタ・カッパ・ラムダ・ミュー. 主判ボットのギリシャ文字特講。", "title_ko": "3부 · ι κ λ μ — 요타·카파·람다·뮤", "series_ko": "주판봇의 그리스 문자 특강", "suggestedCitation_ko": "안상선 (2026). 3부 · ι κ λ μ — 요타·카파·람다·뮤. 주판봇의 그리스 문자 특강.", "language": ["ja"], "translationOf": "part03.html"}</script>
+<footer>
+  <div class="wrap">
+    <p>文 · 安相善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · 株式会社M-Robo 代表</p>
+    <p>出発点は @eeanimation のインフォグラフィック「Greek Letters in STEM」で、解説・例・練習問題は新たに作りました。図の中の意味は分野の慣習であり、同じ記号でも文書によって異なることがあります。</p>
+    <p>キャラクターの名前・設定・絵 © Ahn Sangsun。広告費・売上・部品の数字は練習用の例示値です。アバボットのせりふはキャラクターの演出であり、投資・経営の助言ではありません。</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"文中 "+d+"問解いた · 正解の文 "+r+"問";
+      });
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="このブラウザは音声読み上げに対応していません";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'部で詳しく</a>':' ('+p+'部で扱う予定）';
+      var lat=d.latin?' · 大文字は英字の '+d.latin+'と同じ形':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · 英語 <code>'+d.en+'</code> · 英語圏の読み “'+d.say+'”<br>代表的な意味: '+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"問中 "+ok+"問正解"+(blank?" (未解答 "+blank+"問)":"")+(ok>=need?" — 合格！":" — 解説を見てもう一度挑戦しよう");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="../kg/kgx.ja.js"></script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "part04.html", "en": "part04.en.html", "zh": "part04.zh.html", "ja": "part04.ja.html", "uz": "part04.uz.html", "ru": "part04.ru.html", "vi": "part04.vi.html"}, "cur": "zh", "auto": true, "key": "greek_letters_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第4部分 · ν ξ ο π —— 纽、克赛、欧米克戎、派 | 算盘宝的希腊字母特别讲座</title>
+<meta name="description" content="为第一次见到希腊字母 ν ξ ο π 的人准备的特别讲座。通过小数字示例和公式阅读学习自由度、随机变量与期望、大O表示法、圆周率与通胀率、乘号。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="第4部分 · ν ξ ο π —— 纽、克赛、欧米克戎、派 | 算盘宝的希腊字母特别讲座">
+<meta property="og:description" content="为第一次见到希腊字母 ν ξ ο π 的人准备的特别讲座。通过小数字示例和公式阅读学习自由度、随机变量与期望、大O表示法、圆周率与通胀率、乘号。">
+<meta property="og:image" content="https://adminmrobo.github.io/greek_letters_lab/assets/img/og.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/greek_letters_lab/parts/part04.zh.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif:ital,wght@1,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#2b2f45;
+  --accent:#1e55c8;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+nav.top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .brand b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{font-size:14px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--panel2);color:var(--text)}
+#prog{font-size:13px;color:var(--muted);white-space:nowrap}
+#prog b{color:var(--gfp)}
+#progbar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gfp);width:0;transition:width .3s}
+
+/* hero */
+header.hero{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--rule);overflow:hidden}
+header.hero::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%,transparent 9px,var(--rule) 10px,transparent 11px);background-size:28px 24px;
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%);mask:radial-gradient(circle at 70% 30%,#000 0,transparent 65%)}
+.cover{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--panel);aspect-ratio:16/9}
+.cover img.art{width:100%;height:100%;object-fit:cover;display:block}
+.cover .lineup{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);padding:0 10px 4%;
+  background:linear-gradient(180deg,#f7f9fc 0%,#eef3fb 60%,#e3ebf7 100%)}
+.cover .lineup .grid{position:absolute;left:4%;top:8%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.75}
+.cover .lineup .grid i{display:block;width:clamp(14px,3vw,34px);aspect-ratio:1;border:1px solid #c9d4e4;background:#fff;border-radius:3px}
+.cover .lineup .grid i.h{background:var(--gfp-soft);border-color:#9fd1b1}
+.cover .lineup img{height:clamp(40px,10vw,118px);width:auto;min-width:0}
+.cover .lineup img.sm{height:clamp(26px,6.5vw,78px)}
+.cover.has-art .lineup{display:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+h1 small{display:block;font-size:.42em;color:var(--muted);font-weight:500;margin-top:.4em}
+.lead{font-size:17px;color:#2a3843}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bt{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.bt:hover{background:var(--panel)}
+.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.bt.primary:hover{background:#0f6131}
+.bt.info{background:var(--info);border-color:var(--info);color:#fff}
+.bt[disabled]{opacity:.5;cursor:default}
+.log{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.log .lab{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+
+/* say */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img.who{width:64px;height:64px;flex:none;border-radius:12px;border:2px solid var(--cc,#999);background:#fff;object-fit:contain}
+.say .bub{border:1px solid var(--rule);border-left:4px solid var(--cc,#999);background:#fff;border-radius:10px;padding:6px 12px;min-width:0}
+.say .name{font-size:13px;color:var(--cc,#555);font-weight:700}
+.say p{margin:0}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.say[data-who=sia]{--cc:var(--c-sia)}.say[data-who=moa]{--cc:var(--c-moa)}.say[data-who^=x]{--cc:var(--c-x)}
+.say[data-who^=x] p{color:var(--muted);font-style:italic}
+.talk{margin:12px 0}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:0 0 .4em}
+.sub{color:var(--muted);margin-top:-6px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.first3 .box h3{margin:0 0 4px;font-size:17px}
+.first3 .box p{margin:0}
+details{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:12px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--muted)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:0 16px 14px}
+.abbr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.abbr dt{font-family:var(--mono);font-weight:600}
+.abbr dd{margin:0;color:#2a3843}
+.mini{border-collapse:collapse;width:100%;font-size:15px}.mini td,.mini th{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}.mini code{white-space:nowrap;font-size:14px}
+@media (max-width:560px){.mini code{white-space:normal}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+.cast .c img{width:72px;height:72px;object-fit:contain;flex:none}
+.cast .c b{display:block}
+.cast .c span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.cast h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+/* map */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route .team{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;position:relative}
+.route .team .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.route .team .who img{width:44px;height:44px;object-fit:contain}
+.route ol{margin:8px 0 10px;padding-left:20px}
+.route ol a{text-decoration:none}
+.route .exam-tag{display:flex;align-items:center;gap:8px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:6px 10px;font-size:14px}
+.route .exam-tag img{width:36px;height:36px;object-fit:contain}
+
+/* part */
+.level{padding-top:64px}
+.phead{display:flex;gap:16px;align-items:center}
+.hex{width:58px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.phead h2{margin:0}
+.phead .sub{margin:0}
+.duo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px 2px 3px;font-size:14px;background:#fff}
+.chip img{width:28px;height:28px;object-fit:contain}
+.scene{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:3/2;max-height:420px;width:100%;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene.none{display:none}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.rhythm .box h4{margin:0 0 4px;font-size:15px}
+.rhythm .box p{margin:0}
+.rhythm .sit{background:var(--eye-soft);border-color:#f0c6c3}
+.rhythm .sit h4{color:var(--eye)}
+.rhythm .pri{background:var(--amber-soft);border-color:#efd8ad}
+.rhythm .pri h4{color:var(--amber)}
+.mapline{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 10px;margin:8px 0}
+.mapline b{color:var(--accent)}
+.workline{background:var(--gfp-soft);border-left:4px solid var(--gfp);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+/* card */
+article.card{border:1px solid var(--rule);border-radius:14px;margin:64px 0 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+article.card>.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 6px}
+article.card h3{margin:0;font-size:20px}
+.cmd{font:600 14px var(--mono);background:var(--info-soft);color:var(--info);padding:2px 8px;border-radius:6px}
+.cnum{margin-left:auto;font-size:13px;color:var(--muted)}
+.cbody{padding:0 20px 20px}
+.desc{margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.why{border:1px solid #c7d6f3;background:var(--info-soft);border-radius:10px;padding:14px 16px}
+.why h4,.mathbox h4{margin:0 0 6px;font-size:15px}
+.why ol{margin:0;padding-left:20px}
+.why .easy{margin-top:6px;font-weight:500}
+.mathbox{border:1px solid #efd8ad;background:var(--amber-soft);border-radius:10px;padding:14px 16px}
+.mathbox h4{color:var(--amber)}
+.mathbox table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.mathbox td,.mathbox th{border-bottom:1px solid #ecd9b5;padding:4px 6px;text-align:left;vertical-align:top}
+.mathbox .calc{font-family:var(--mono);background:#fff;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.mathbox .say img.who{width:48px;height:48px}
+.ai{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.ai b{color:var(--stain)}
+.tip{font-size:15px;color:#2a3843;background:var(--panel);border-radius:8px;padding:8px 12px;margin:12px 0}
+.tip::before{content:"💡 "}
+
+/* stage viewer */
+.viewer{border:1px solid var(--rule);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.flow{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.flow button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.flow button.on{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.flow button.done{color:var(--gfp);border-color:#9fd1b1}
+.stage{padding:18px 16px 8px;min-height:150px;overflow-x:auto;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;
+  background-image:linear-gradient(rgba(22,33,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,43,.04) 1px,transparent 1px);background-size:24px 24px}
+.caption{padding:8px 16px 12px;font-size:15px;min-height:3.4em}
+.ctrl{display:flex;gap:6px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.ctrl .val{font-size:13px;color:var(--muted);margin-left:auto}
+.nd{display:flex;flex-direction:column;gap:4px;animation:pop .35s ease both}
+.nd .t{font:12px var(--mono);color:var(--muted)}
+.nd .t em{font-style:normal;color:var(--stain)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.arr{display:inline-grid;gap:3px;font:15px var(--mono)}
+.arr .c{min-width:38px;height:36px;padding:0 6px;display:grid;place-items:center;border:1.5px solid #9aa7b4;border-radius:5px;background:#fff;transition:background .3s,border-color .3s}
+.arr .c.h{background:var(--gfp-soft);border-color:var(--gfp);color:#0c4f27;font-weight:600}
+.arr .c.T{background:#e9f6ee;color:var(--gfp)}
+.arr .c.F{background:#f3f4f6;color:#8a95a0}
+.arr .c.n{background:var(--eye-soft);border-color:#e2a29f;color:var(--eye)}
+.arr .ix{font:11px var(--mono);color:#8a95a0;text-align:center;align-self:end;line-height:1}
+.arr .rx{font:11px var(--mono);color:#8a95a0;align-self:center;text-align:right;padding-right:2px}
+.planes{display:flex;gap:14px;flex-wrap:wrap}
+.planes .pl{display:flex;flex-direction:column;gap:2px}
+.planes .pl>span{font-size:12px;color:var(--stain)}
+.shape{font:11px var(--mono);color:var(--muted)}
+.valbox{font:600 18px var(--mono);border:1.5px solid var(--accent);border-radius:8px;padding:4px 12px;background:var(--info-soft);color:#173f94}
+.txtbox{font:14px var(--mono);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.lst{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.lst>div{border:1px dashed #b7c2cd;border-radius:8px;padding:6px}
+
+/* code */
+.codewrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:12px 0}
+.codebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.codebar .lab{font-size:13px;font-weight:700;margin-right:auto}
+pre.code{margin:0;padding:12px 14px;font-size:14px;line-height:1.65;background:#fbfcfd;overflow-x:auto;white-space:pre;tab-size:4;outline:none;min-height:3em}
+pre.code[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px #f2d48a}
+.outlab{font-size:13px;font-weight:700;padding:8px 12px 0;color:var(--gfp)}
+pre.out{margin:0;padding:6px 14px 12px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;color:#1f3a2a}
+pre.out.live{background:#fffdf5;color:#3b2f00}
+pre.out.err{color:var(--eye)}
+.runnote{font-size:13px;color:var(--muted);padding:6px 12px;border-top:1px dashed var(--rule)}
+.prompt{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:6px 0}
+
+/* part end */
+.pend{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pend>div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:#fff}
+.pend h3{margin:0 0 8px;font-size:18px}
+.pk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.pk.k0{background:var(--gfp)}.pk.k1{background:var(--info)}.pk.k2{background:var(--stain)}
+.quiz .q{margin:10px 0 14px}
+.quiz .q p{margin:0 0 6px;font-weight:500}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{appearance:none;text-align:left;font:inherit;font-size:15px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;margin-top:6px;font-size:14px;background:var(--panel);border:0}
+.quiz .q.answered .why{display:block}
+
+/* exam */
+.exam{margin-top:28px;border:2px solid var(--amber);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.exam .eh{display:flex;gap:16px;align-items:center}
+.exam .eh img{width:120px;height:120px;object-fit:contain;flex:none;transition:opacity .2s}
+.exam h3{margin:0;font-size:22px}
+.exam .q{border-top:1px dashed #ecd9b5;padding:10px 0}
+.exam .q p{margin:0 0 6px;font-weight:500}
+.exam .opts{display:flex;flex-wrap:wrap;gap:6px}
+.exam .opts label{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer;font-family:var(--mono);font-size:15px}
+.exam .opts input{margin-right:6px}
+.exam .opts label.ok{background:var(--gfp-soft);border-color:var(--gfp)}
+.exam .opts label.no{background:var(--eye-soft);border-color:var(--eye)}
+.exam .ex{display:none;font-size:14px;color:#2a3843;margin-top:4px}
+.exam.graded .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.verdict{display:none}
+.exam.graded .verdict{display:block}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.two,.rhythm,.pend,.first3{grid-template-columns:1fr}.cast,.route{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cast,.route{grid-template-columns:1fr}.say img.who{width:52px;height:52px}.wrap{padding:0 14px}
+  article.card>.ch,.cbody{padding-left:14px;padding-right:14px}.arr .c{min-width:32px;height:32px;font-size:14px}.exam .eh img{width:80px;height:80px}
+  nav.top .brand span{display:none}}
+
+/* ---- 그리스 문자 특강 전용 ---- */
+.gg,.bigg,.glyph-pair b,.gl-cell .g,.lt b,.rt .sym{font-family:"Noto Serif","Times New Roman",serif}
+nav.top .links a.soon{color:#a8b2bc;cursor:default}
+nav.top .links a.soon:hover{background:none;color:#a8b2bc}
+.cover.gl .lineup{background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 60%,#e9eff8 100%)}
+.cover.gl .glyphs{position:absolute;inset:0;pointer-events:none}
+.cover.gl .glyphs i{position:absolute;left:var(--x);top:var(--y);font:italic 400 calc(var(--s) * clamp(40px,9vw,110px))/1 "Noto Serif",serif;color:var(--info);opacity:.22;transform:translateX(-50%)}
+.cover.gl{aspect-ratio:16/6}
+@media (max-width:560px){.cover.gl{aspect-ratio:16/8}}
+.sayline{margin:4px 0 10px;font-size:16px}
+.sayline code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+article.card>.ch{align-items:center}
+article.card h3 small{font:400 15px var(--mono);color:var(--muted);margin-left:6px}
+.bigg{font-size:44px;line-height:1;color:var(--accent);min-width:88px}
+.bigg i{font-style:italic}
+.shapebox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.shapebox h4{margin:0 0 6px;font-size:15px;color:var(--c-moa)}
+.shapebox p{margin:0 0 4px}
+.shapebox .cf{font-weight:700;margin-top:8px}
+.shapebox ul{margin:2px 0 0;padding-left:20px}
+.shapebox ul .gg{font-size:20px;margin-right:4px}
+.glyph-pair{display:flex;gap:10px}
+.glyph-pair figure{margin:0;width:92px;height:104px;border:1.5px solid var(--rule);border-radius:10px;display:grid;place-items:center;align-content:center;background:var(--panel);
+  background-image:linear-gradient(transparent 62%,#c9d4e4 62%,#c9d4e4 63%,transparent 63%)}
+.glyph-pair b{font-size:58px;line-height:1.1;font-weight:400}
+.glyph-pair figcaption{font-size:12px;color:var(--muted)}
+.h4{margin:18px 0 6px;font-size:16px}
+.tblwrap{overflow-x:auto}
+.mini.mean td{font-size:15px}
+.mini.mean .ex{white-space:nowrap}
+.mini-who{width:26px;height:26px;vertical-align:middle;margin-right:4px;object-fit:contain}
+.mathbox .gg{font-size:18px}
+/* 읽기 */
+.readbox{border:1px solid #bfe0cb;background:var(--gfp-soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rb-h{font-weight:700;color:var(--gfp);font-size:15px}
+.rb-h span{font-weight:400;color:var(--muted);font-size:14px}
+.rtoks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{appearance:none;border:1.5px solid #9fd1b1;background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:54px;font:inherit}
+.rt .sym{font-size:24px;line-height:1.2}
+.rt .rd{font-size:13px;color:var(--gfp);visibility:hidden;white-space:nowrap}
+.rt.on{background:#dff2e6}
+.rt.on .rd{visibility:visible}
+.rb-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-full{font-size:15px;color:#0c4f27}
+/* 24자 표 */
+.gl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+.gl-cell{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;min-width:0}
+.gl-cell .no{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8a95a0}
+.gl-cell .g{font-size:26px;line-height:1.3}
+.gl-cell .g .l{margin-left:6px;color:var(--accent)}
+.gl-cell .k{font-size:13px;white-space:nowrap}
+.gl-cell .pt{font-size:11px;color:var(--muted)}
+.gl-cell.lat{background:#f3f4f6}
+.gl-cell.on{border-color:var(--gfp);box-shadow:0 0 0 2px #9fd1b1}
+.gl-info{border-top:1px solid var(--rule);min-height:4.2em}
+.gl-info b.big{font:400 30px "Noto Serif",serif;margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.gl-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.gl-grid{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}.gl-cell .g{font-size:22px}}
+/* 대문자 14 */
+.lt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:14px}
+.lt{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:4px 0;background:#fff;transition:opacity .3s,background .3s}
+.lt b{font-size:26px;font-weight:400;line-height:1.3}
+.lt small{font:12px var(--mono);color:var(--muted)}
+.lt-grid[data-mode=same] .lt.same{background:#f3f4f6;border-color:#8a95a0}
+.lt-grid[data-mode=same] .lt:not(.same){opacity:.25}
+.lt-grid[data-mode=diff] .lt:not(.same){background:var(--info-soft);border-color:var(--info)}
+.lt-grid[data-mode=diff] .lt.same{opacity:.25}
+@media (max-width:860px){.lt-grid{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:560px){.lt-grid{grid-template-columns:repeat(6,1fr);padding:10px}}
+/* 큰 그림 */
+.route-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.route-list .rp{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.route-list .rp.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--info-soft)}
+.route-list .rp small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.route-list .rp em{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.route-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.route-list{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:2px}
+a.pcard:hover{border-color:var(--accent)}
+.pcard.off{background:var(--panel);color:var(--muted)}
+.pcard .pn{font-size:14px;color:var(--muted)}
+.pcard .pt-t{font:400 22px "Noto Serif",serif;color:inherit}
+.pcard .pt-l{font-size:14px}
+.pcard small{color:var(--muted);font-size:13px;line-height:1.5}
+.pcard .pk{align-self:flex-start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+/* AI·시험 */
+.ai-sec{border:0;padding:64px 0 0}
+.ai h3{margin:0 0 6px;color:var(--stain)}
+.aiq{margin:4px 0;font-weight:500}
+.aia{margin:4px 0;background:#fff;border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:15px}
+section.exam{margin-top:64px;padding:20px}
+.exam .opts label{font-family:inherit}
+.exam .q.ok .ex,.exam .q.no .ex{display:block}
+.exam .eh p{margin:4px 0 0}
+.level{padding-top:0}
+article.card.level{scroll-margin-top:70px}
+@media (max-width:560px){.shapebox{grid-template-columns:1fr}.bigg{font-size:36px;min-width:70px}.mini.mean .ex{white-space:normal}}
+.exam .verdict,.exam.graded .verdict{display:none}
+.exam.graded.pass .v-pass,.exam.graded.fail .v-fail{display:block}
+.interlude{border-color:#e6c9a0;background:linear-gradient(180deg,#fffaf2,#fff 160px)}
+.mini.nick .big{font-size:28px;text-align:center}
+.cover.gimg{container-type:inline-size;background:#fff}
+.cover.gimg .ov{position:absolute;inset:0;pointer-events:none}
+.cover.gimg .ov i{position:absolute;transform:translate(-50%,-52%);font:400 calc(var(--fs) * 1cqw)/1 "Noto Serif","Times New Roman",serif;font-style:normal;color:#183a6e;text-shadow:0 0 .12em #fff,0 0 .3em #fff}
+figure.scene{margin:10px 0 14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+figure.scene img{width:100%;height:auto;display:block}
+figure.scene figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.hat{position:relative;display:inline-block}
+.hat::after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;border-left:.07em solid currentColor;border-top:.07em solid currentColor;transform:translateX(-50%) rotate(45deg)}
+.review30{background:#fff;margin:14px 0;border-left:4px solid var(--gfp)}
+.review30 h4{margin:0 0 6px;color:var(--gfp);font-size:15px}
+.bridge{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f4f0ff;border:1px dashed #b9a6e8;font-size:16px}
+details.fold{margin:18px 0 6px}
+details.fold>summary{cursor:pointer;list-style:none;display:block;margin:0 0 6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s;color:var(--muted)}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fh{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:561px){details.fold .fh{display:none}}
+.sorter{border:1px solid #c9d4e4;border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}
+.sorter h4{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.sorter ol{list-style:none;padding:0;margin:0}
+.so-it{padding:10px 0;border-top:1px solid var(--rule)}
+.so-it p{margin:0 0 6px}
+.so-b{display:flex;flex-wrap:wrap;gap:6px}
+.so-b button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.so-b button.ok{background:#dff2e6;border-color:var(--gfp);color:#0c4f27;font-weight:700}
+.so-b button.no{background:#fde8e8;border-color:#e3a3a3;text-decoration:line-through}
+.so-why{display:none;font-size:14px;color:var(--muted);margin-top:6px}
+.so-it.done .so-why{display:block}
+.so-score{font-size:14px;font-weight:700;color:var(--gfp);margin-top:6px}
+.lk-row{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0 14px}
+.lk{margin:0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;text-align:center;padding:6px 4px}
+.lk b{display:block;font:400 40px/1.2 "Noto Serif","Times New Roman",serif}
+.lk figcaption{font-size:12px;line-height:1.4;color:var(--muted)}
+.lk figcaption strong{color:var(--text)}
+@media (max-width:860px){.lk-row{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.lk-row{grid-template-columns:repeat(3,1fr)}}
+/* 실전 연습장 */
+.g-env{color:#0c7a3c}.g-dec{color:#1b5fc4}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pscene .sit{margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}
+.grp{border-radius:12px;padding:12px 14px}
+.grp h5{margin:0 0 8px;font-size:14px}
+.grp.env{background:#eaf7ef;border:1px solid #9fd1b1}.grp.env h5{color:#0c7a3c}
+.grp.dec{background:#eaf1fc;border:1px solid #a9c3ec}.grp.dec h5{color:#1b5fc4}
+.grp label{display:block;font-size:15px;margin:6px 0}
+.grp input[type=range]{width:100%;display:block;margin-top:4px}
+.grp select{display:block;margin-top:4px;font:inherit;padding:4px 6px;border-radius:6px}
+.grp label.chk{display:flex;gap:8px;align-items:center}
+.pscene .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pscene .kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.pscene .kpi b{display:block;font-size:20px}
+.pscene .kpi span{font-size:12px;color:var(--muted)}
+.pscene .kpi.good{border-color:#5fb882;background:#eaf7ef}.pscene .kpi.mid{border-color:#e4c46a;background:#fdf7e6}.pscene .kpi.bad{border-color:#e3a3a3;background:#fdeeee}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{margin:0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px}
+.gr svg{width:100%;height:auto;display:block}
+.gr .ax{stroke:#8a95a0;stroke-width:1}.gr .al{font-size:11px;fill:#5b6670}
+.gr .fit{stroke:#1b5fc4;stroke-width:2.5}.gr .ref{stroke:#8a95a0;stroke-width:1.5;stroke-dasharray:5 4}.gr .ref2{stroke:#0c7a3c;stroke-width:2;stroke-dasharray:6 4}
+.gr .dot{fill:#1b5fc4}.gr .hol{fill:#d9534f}.gr .off{opacity:.25}
+.gr .pos{fill:#7fb2ef}.gr .neg{fill:#f0a5a5}.gr .band{fill:#dfeafb}.gr .mu{stroke:#d9534f;stroke-width:2}
+.gcap{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.missions{list-style:none;padding:0;margin:12px 0}
+.missions li{border:1px dashed #c9d4e4;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.missions li small{display:block;color:var(--muted);font-size:13px}
+.missions li.pass{border-style:solid;border-color:#5fb882;background:#eaf7ef}
+.missions .st{font-weight:700;color:#0c7a3c}
+.back{font-size:14px}
+.wrapup{margin:40px 0 20px;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.wrapup h3{margin:0 0 8px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}.pscene .kpis{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}
+section.pscene{padding:0;border:0}
+.pscene[hidden]{display:none}
+section.wrapup{padding:16px 18px}
+
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="citation_title" content="第4部分 · ν ξ ο π —— 纽、克赛、欧米克戎、派 | 算盘宝的希腊字母特别讲座">
+<meta name="dc.title" content="第4部分 · ν ξ ο π —— 纽、克赛、欧米克戎、派 | 算盘宝的希腊字母特别讲座">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="算盘宝的希腊字母特训">
+
+<link rel="alternate" hreflang="ko" href="part04.html"><link rel="alternate" hreflang="en" href="part04.en.html"><link rel="alternate" hreflang="zh-CN" href="part04.zh.html"><link rel="alternate" hreflang="ja" href="part04.ja.html"><link rel="alternate" hreflang="uz" href="part04.uz.html"><link rel="alternate" hreflang="ru" href="part04.ru.html"><link rel="alternate" hreflang="vi" href="part04.vi.html"><link rel="alternate" hreflang="x-default" href="part04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="目录"><div class="wrap"><a class="brand" href="../index.html">算盘宝的<b>希腊字母</b> <span>特训</span></a><div class="links"><a href="../index.html">目录</a><a href="../parts/part00.html">第0部分</a><a href="../parts/part01.html">第1部分</a><a href="../parts/part02.html">第2部分</a><a href="../parts/part03.html">第3部分</a><a href="../parts/part04.html" class="on">第4部分</a><a href="../parts/part05.html">第5部分</a><a href="../parts/part06.html">第6部分</a><a href="../parts/part07.html">第7部分</a><a href="../practice/index.html">练习场</a></div></div></nav>
+<header class="hero" id="cover"><div class="wrap"><figure class="cover has-art gimg"><img class="art" src="../assets/img/cover_part04.webp" alt="像素画：墙上四块空白瓷砖中，把相似的两块拼在一起，用大放大镜照着；小一用卷尺量圆盘周长，西娅掷骰子，算盘宝推着圆盘小车。" width="1600" height="900" fetchpriority="high"><div class="ov" aria-hidden="true"><i style="left:40.3%;top:22.2%;--fs:5">ν</i><i style="left:50.3%;top:22.2%;--fs:5">ξ</i><i style="left:58.6%;top:22.2%;--fs:5">ο</i><i style="left:67.8%;top:22.2%;--fs:5">π</i></div></figure><div class="hero-grid"><div><div class="eyebrow">AHNBOAT LAB · 算盘宝的希腊字母特训</div><h1>第4部分 · ν ξ ο π<small>纽·克赛·欧米克戎·派 —— 长得像英文字母、容易混淆的字符</small></h1><p class="lead">学习第十三到第十六个字母。ν 与英文 v 相似，ξ 形状弯曲，ο 与英文 o 难以区分，还有大家似懂非懂的 π。本部分的核心是：&#x27;形状相似时，如何区分它们？&#x27;</p><div class="btns"><a class="bt primary" href="#nu">▶ 从第 1 步开始</a><a class="bt" href="../index.html">返回目录</a><a class="bt" href="#exam">✎ 随堂测验</a></div></div><div class="log" aria-label="研究室对话"><div class="lab">[LOG] 特训教室 · 下午2点</div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟！第4部分。ν ξ ο π。今天来的都是和英文字母相似的字符！</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_cheer.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>ξ 是插曲中的“大蚯蚓”，克赛！今天我负责长相，好好表现一下。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_smile.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>t 检验结果里的 ν（自由度）我一直很好奇。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_smile.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>我是 π。我听说除了 3.14 还有别的意思。</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_front.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>相似的字符光看形状分不清。今天也要结合单位和上下文一起看。</p></div></div></div></div></div></header><section id="first"><div class="wrap"><h2>给初次来的你——用三句话概括本页</h2>
+<div class="first3"><div class="box"><h3>学什么</h3><p>学习希腊字母第十三到第十六个字母 ν ξ ο π 的名字、形状和常见含义。</p></div><div class="box"><h3>为什么重要</h3><p>ν 与 v、ο 与 o 在印刷品中几乎一样。读错的话，会把频率当成速度，把自由度当成变量。</p></div><div class="box"><h3>在工作中</h3><p>看到 “t(ν = 9)”、“π = 2%”、“O(n²)” 这样的记号，能立刻判断它的含义和是哪个字符。</p></div></div>
+<p>不懂公式或代码也没关系。每个字母都按<b>情境 → 用语言讲解的原理 → 字形 → 含义 → 小数字示例</b>的顺序进行。卡住时可以停下来。第一次看符号时，大家都会盯很久。</p>
+<div class="box" style="margin:14px 0;background:#fff"><h3 style="margin:0 0 6px;font-size:17px">30 秒复习 —— 前面要用到的两件事</h3><div class="tblwrap"><table class="mini"><tr><td><b>平均 μ</b></td><td>把数据全部加起来再除以个数（第3部分）。ν 那一步的自由度从这里开始。</td></tr><tr><td><b>ι 对 n 求和</b></td><td>从 1 加到 n（第3部分）。在 ξ 那一步的骰子计算中会再次出现。</td></tr><tr><td><b>按单位和领域区分</b></td><td>同一符号的含义要按单位和文档领域来选（第3部分 λ）。今天用同样的方法区分“相似的字符”。</td></tr></table></div><p style="margin:8px 0 0;font-size:15px">如果还没看第3部分，可以先看 <a href="part03.html">第3部分 ι κ λ μ</a>。</p></div>
+<details><summary>本页出现的英文名词解释</summary><div class="in"><dl class="abbr"><dt>nu · xi · omicron · pi</dt><dd>纽 · 克赛 · 欧米克戎 · 派 的英文名称</dd><dt>degrees of freedom</dt><dd>自由度。在给定条件下可以任意取值的数的个数。</dd><dt>random variable</dt><dd>随机变量。结果由偶然决定的值（例如骰子点数）。</dd><dt>expected value</dt><dd>期望。同一件事做很多很多次时的平均。</dd><dt>Big O</dt><dd>大O表示法。数据增加时计算时间增长得有多快的记号。</dd><dt>inflation</dt><dd>通胀率。经济学中常用 π 表示。</dd></dl></div></details></div></section><section id="cast"><div class="wrap"><h2>登场人物</h2><p class="sub">一位讲师、三位学员、两位旁观者。</p><div class="cast"><div class="c"><img src="../assets/chars/192/robo_smile.webp" alt="" width="72" height="72"><div><b>算盘宝</b><span>今天的讲师。讲解快速而自信，但有时会太急。</span></div></div><div class="c"><img src="../assets/chars/192/asst_smile.webp" alt="" width="72" height="72"><div><b>助手 Haru</b><span>询问工程、物理含义的角色。公式框中的问题也由 Haru 提出。</span></div></div><div class="c"><img src="../assets/chars/192/sia_smile.webp" alt="" width="72" height="72"><div><b>实习生西娅</b><span>询问统计、经济含义的角色。整理得很好。</span></div></div><div class="c"><img src="../assets/chars/192/moa_smile.webp" alt="" width="72" height="72"><div><b>实习生茉雅</b><span>负责指出容易混淆的形状。插曲之后，已经对找出相似字符很有信心了。</span></div></div><div class="c"><img src="../assets/chars/192/doc_front.webp" alt="" width="72" height="72"><div><b>博士</b><span>在后面旁听的观察员。讲解太快时会叫停，并抛出确认结果的问题。</span></div></div><div class="c"><img src="../assets/chars/192/fly_clip.webp" alt="" width="72" height="72"><div><b>果蝇研究员</b><span>质疑担当。口头禅是“那真的吗？”</span></div></div></div></div></section><section id="map"><div class="wrap"><h2>全局图——现在位于哪里</h2><p class="mapline">前一部分：<b>第3部分</b> → 现在：<b>第4部分 · ν ξ ο π</b> → 下一部分：<b>第5部分 · ρ σ τ υ</b></p><ol class="route-list"><li class="rp"><a href="part00.html">第0部 · 导学</a><small>为什么用一个字母表示，24字母全表</small></li><li class="rp"><a href="part01.html">第1部 · α β γ δ</a><small>大小写两种形式都会用到的情况</small></li><li class="rp"><a href="part02.html">第2部 · ε ζ η θ</a><small>误差项、效率、参数</small></li><li class="rp"><a href="part03.html">第3部 · ι κ λ μ</a><small>同一个 λ 分化为多种含义的例子</small></li><li class="rp on"><a href="part04.html">第4部 · ν ξ ο π</a><small>与英文字母相似而容易混淆的字母</small></li><li class="rp"><a href="part05.html">第5部 · ρ σ τ υ</a><small>σ 与 Σ，标准差与求和符号</small></li><li class="rp"><a href="part06.html">第6部 · φ χ ψ ω</a><small>χ² 分布，ω 与 Ω</small></li><li class="rp"><a href="part07.html">第7部 · 结业特训</a><small>出声读出 σ² = Σ(x − μ)² / N，并进行结业测验</small></li><li class="rp"><a href="../practice/index.html">最后一章 · 实战练习室</a><small>用学过的符号亲手操作数字的四个场景</small></li></ol></div></section><main id="parts"><div class="wrap"><article class="card level" id="nu">
+<div class="ch"><span class="bigg">Ν <i>ν</i></span><div><h3>纽 <small>nu</small></h3><span class="cmd">日常：t 检验结果表</span></div><span class="cnum">步骤1/4</span></div><div class="cbody">
+<p class="sayline">读法：<b>纽</b> · 英文 <code>nu</code> · 英语发音 “纽”</p>
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>统计结果表上写着 “t = 2.3, ν = 9”。数据是 10 个，为什么是 9？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>先把平均值定下来，那么数据中最后一个值就会自动确定。所以“可以任意取值的个数”比数据个数少一。这个个数叫自由度，记作 ν。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ν</b><figcaption>大写</figcaption></figure><figure><b>ν</b><figcaption>小写</figcaption></figure></div><div><h4>③ 形状——缪来指出</h4><p>大写 Ν 与英文 N 长得一模一样，所以几乎不用作符号。</p><p>小写 ν 与英文 v 几乎一样。根据字体不同，左边的笔画会略微弯曲，或者下端稍圆。</p><p class="cf">容易混淆的一对</p><ul><li><b class="gg">v</b> 英文 v —— 用来表示速度（velocity）的字母。印刷品中只能靠斜度和笔画末端区分</li><li><b class="gg">υ</b> 字母 Upsilon —— 下部像圆润的 u（第5部分）</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 各领域的含义 —— 同一符号，不同含义 <span class="fh">（3种 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>提问者</th><th>领域</th><th>含义</th><th>例</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>统计</td><td>自由度（可以任意取值的个数）</td><td class="ex">ν = n − 1 = 9</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>物理</td><td>频率（也写作 f）</td><td class="ex">ν = 500 Hz</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>流体</td><td>运动粘度（流动时的黏稠程度）</td><td class="ex">水 ν ≈ 1 mm²/s</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>10 个数据求平均之后，就多了一个要保持平均值的条件。</li><li>如果还直接用 10，就会把“实际自由移动的值的个数”算多了。</li><li>每多一个条件就减 1，单独写出真正自由的个数 ν = n − 1。</li></ol><p class="easy">简单说，ν 就是“满足条件的同时，还能任意选的值的个数”。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>平均值一定下来，最后一个值就自动确定了？真的吗？</p></div></div><p><b>从学校数学看：</b>平均数与一元一次方程（初中）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">n</td><td>n</td><td>数据个数</td></tr><tr><td class="gg">ν</td><td>纽</td><td>自由度 = n − 1</td></tr><tr><td class="gg">μ</td><td>缪</td><td>事先定好的平均值</td></tr></table><p><b>用数字试一试</b></p><div class="calc">3 个值，平均值定为 4，那么总和为 4 × 3 = 12<br>第一个值取 2，第二个值取 4，都是随便选的<br>第三个值 = 12 − 2 − 4 = 6（不能任意选）<br>能任意选的个数 = 2 = 3 − 1 → ν = 2</div><p>数据有 10 个时，同样的理由得 ν = 9。如果又加了条件（比如先定好直线的 α、β），那么还要再减去相应的个数。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>原来平均这个约定把一个值绑住了。所以要减 1！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="뉴"><span class="sym">ν</span><span class="rd">纽</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="엔"><span class="sym">n</span><span class="rd">恩</span></button><button type="button" class="rt" data-r="빼기"><span class="sym">−</span><span class="rd">减</span></button><button type="button" class="rt" data-r="일"><span class="sym">1</span><span class="rd">一</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="뉴 는 엔 빼기 일">🔊 语音播放</button><span class="rb-full" hidden>“纽 等于 恩 减 一”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>数据有 10 个，结果表却是 ν = 9，是不是丢了一个数据？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟！数据少了一个！赶紧重新收集！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_magnify.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>真的吗？用了平均值，本来就少了 1。不是丢了，而是没算。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>对。确定平均值用掉了一个自由，所以 ν = 10 − 1 = 9。数据还是 10 个。</p></div></div></div></details>
+<div class="workline">解释：“ν = 9” 的意思是“10 个数据中，确定平均值用掉了一个，剩下 9 个可以自由变动”。自由度与数据个数相差 1～2 是正常的。</div>
+<p class="tip">这里只考虑了确定一个平均值的简单情形。</p>
+<div class="quiz"><div class="q"><p>随堂测验 · 用 25 个数据求平均做 t 检验。自由度 ν 是多少？</p><div class="opts"><button type="button" data-ok="0">25</button><button type="button" data-ok="1">24</button><button type="button" data-ok="0">26</button></div><div class="why">ν = n − 1 = 25 − 1 = 24。确定平均值用掉了一个自由。</div></div></div>
+</div></article><article class="card level" id="xi">
+<div class="ch"><span class="bigg">Ξ <i>ξ</i></span><div><h3>克赛 <small>xi</small></h3><span class="cmd">日常：骰子 · 偶然冲击</span></div><span class="cnum">第 2/4 步</span></div><div class="cbody">
+<p class="sayline">读法：<b>克赛</b> · 英文 <code>xi</code> · 英语发音 “克赛 / 赛”</p>
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>经济模型文档中写着 “ξ 是均值为 0 的随机冲击”。为什么要给随机决定的值单独起个名字？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>像骰子点数那样，每次都会因偶然而不同的值。它不是“一个数字”，而是“可能出现的值与其概率的集合”。为了计算这个集合，就用 ξ 之类的字母来命名。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ξ</b><figcaption>大写</figcaption></figure><figure><b>ξ</b><figcaption>小写</figcaption></figure></div><div><h4>③ 形状——缪来指出</h4><p>大写 Ξ 是三条横线。中间那条稍短。</p><p>小写 ξ 弯了两次，弯弯曲曲，尾巴向下卷。就是插曲里的“大蚯蚓”。</p><p class="cf">容易混淆的一对</p><ul><li><b class="gg">ζ</b> 泽塔 —— 只弯一次（第2部分，“小蚯蚓”）</li><li><b class="gg">ε</b> 艾普西隆 —— 上下各一个圆肚，没有尾巴（第2部分）</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 各领域的含义 —— 同一符号，不同含义 <span class="fh">（3种 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>提问者</th><th>领域</th><th>含义</th><th>例</th></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>统计·经济</td><td>随机变量，模型中的随机冲击</td><td class="ex">ξ ~ 均值为 0</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>工学</td><td>阻尼比（有的教材用 ξ 代替 ζ）</td><td class="ex">ξ = 0.7</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>物理</td><td>相关长度、坐标变量</td><td class="ex">ξ = 2 nm</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>想把每次都不同的骰子点数放进式子里。</li><li>如果只用“大概是 3”这样一个数字，偶然的波动就消失了。</li><li>把值叫做 ξ，同时处理可能取的值和概率。这样就能计算平均（期望）了。</li></ol><p class="easy">简单说，ξ 就是“还没掷的骰子”。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>骰子 ξ 的“平均”？掷一次只会出 1～6 中的一个啊？</p></div></div><p><b>从学校数学看：</b>期望值（高中概率与统计）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">ξ</td><td>克赛</td><td>骰子点数 (1～6)</td></tr><tr><td class="gg">1/6</td><td>六分之一</td><td>每个点数出现的概率</td></tr><tr><td class="gg">期望值</td><td></td><td>掷很多很多次时的平均</td></tr></table><p><b>用数字试一试</b></p><div class="calc">点数之和 = 1 + 2 + 3 + 4 + 5 + 6 = 21（与第3部分 ι 的 6 项求和相同）<br>期望 = 21 × 1/6 = 3.5</div><p>3.5 一次也出不来，但掷几千次后，平均会聚集在 3.5 附近。期望是“长期进行时的平均”，而不是“某一次的结果”。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>一次都出不来的 3.5 竟然是平均！因为它是看整体的数值啊。</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="크사이"><span class="sym">ξ</span><span class="rd">克赛</span></button><button type="button" class="rt" data-r="의 기댓값"><span class="sym">的期望</span><span class="rd">的期望</span></button><button type="button" class="rt" data-r="은"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="삼점오"><span class="sym">3.5</span><span class="rd">三点五</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="크사이 의 기댓값 은 삼점오">🔊 语音播放</button><span class="rb-full" hidden>“克赛 的期望 等于 三点五”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>两本控制工程书中，阻尼比一本写作 ζ，一本写作 ξ。其中一本是错的吗？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>嘟！第2部分学的是 ζ，ξ 肯定是打错的！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_point.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>真的吗？符号是惯例，书不同可能就不同。</p></div></div><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_report.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>查看书前的符号说明，两本都写着阻尼比。不是错字，而是两本书选用了不同的字母。</p></div></div></div></details>
+<div class="workline">解释：“ξ 是均值为 0 的冲击”意思是“每次都上下波动，但长期来看不会偏向某一侧的偶然”。</div>
+<p class="tip">这里只考虑了像骰子那样取值只有几个的简单情形。</p>
+<div class="quiz"><div class="q"><p>随堂测验 · 1、2、3、4 出现概率相同的转盘，期望是多少？</p><div class="opts"><button type="button" data-ok="0">10</button><button type="button" data-ok="0">4</button><button type="button" data-ok="1">2.5</button></div><div class="why">和 1 + 2 + 3 + 4 = 10，期望 = 10 × 1/4 = 2.5。</div></div></div>
+</div></article><article class="card level" id="omicron">
+<div class="ch"><span class="bigg">Ο <i>ο</i></span><div><h3>欧米克戎 <small>omicron</small></h3><span class="cmd">日常：程序速度比较</span></div><span class="cnum">第 3/4 步</span></div><div class="cbody">
+<p class="sayline">读法：<b>欧米克戎</b> · 英文 <code>omicron</code> · 英语发音 “欧米克伦”</p>
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>开发文档中写着 “这个方法是 O(n)，那个方法是 O(n²)”。这里的 O 是欧米克戎吗？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>ο 无论大写小写都和英文 o 长得一模一样，所以几乎不作为希腊字母单独使用。表示计算速度的 O(n) 通常按英文 O 看，读作“大 O”。这一步的核心是知道“为什么不用”。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Ο</b><figcaption>大写</figcaption></figure><figure><b>ο</b><figcaption>小写</figcaption></figure></div><div><h4>③ 形状——缪来指出</h4><p>大写 Ο 与英文 O、数字 0 几乎无法区分。</p><p>小写 ο 也和英文 o 一模一样。因此在公式中被视为不用的字符。</p><p class="cf">容易混淆的一对</p><ul><li><b class="gg">o · O</b> 英文 o —— 从形状上无法区分</li><li><b class="gg">0</b> 数字 0 —— 很多字体中略微更细长</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 按领域的含义——同一符号，不同含义 <span class="fh">（2种 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>提问者</th><th>领域</th><th>含义</th><th>例</th></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">茉雅</td><td>希腊字母</td><td>几乎不作符号使用</td><td class="ex">—</td></tr><tr><td><img src="../assets/chars/asst_smile.webp" alt="" class="mini-who">Haru</td><td>计算机科学</td><td>大O表示法 O(n) —— 一般按英文 O 读</td><td class="ex">O(n²)</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>公式中出现圆形字符时，无法仅凭形状判断是 o、ο 还是 0。</li><li>同一个形状赋予不同的含义，读者每次都会混淆。</li><li>因此在数学和科学中，ο 很少作为符号使用。看到圆形时按英文 O 读最安全。</li></ol><p class="easy">简单说，ο 就是“因为太像而被闲置的字母”。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>O(n) 和 O(n²) 差多少？不过是多了一个平方啊？</p></div></div><p><b>用中学数学来看：</b>一次函数与二次函数的增长（初中）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">n</td><td>n</td><td>要处理的数据个数</td></tr><tr><td class="gg">O(n)</td><td>大 O 恩</td><td>数据翻倍，时间也约翻倍</td></tr><tr><td class="gg">O(n²)</td><td>大 O 恩的平方</td><td>数据翻倍，时间约变为 4 倍</td></tr></table><p><b>用数字试一试</b></p><div class="calc">n = 10 → n = 10，n² = 100<br>n = 1,000 → n = 1,000，n² = 1,000,000<br>数据增加 100 倍时：O(n) 变为 100 倍，O(n²) 变为 10,000 倍</div><p>数据少时差别看起来不大，但数据多起来，平方那一边增长得快得多。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>多了一个平方，差别竟然这么大！</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="빅 오 엔 제곱"><span class="sym">O(n²)</span><span class="rd">大O 的 n 平方</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="빅 오 엔 제곱">🔊 语音播放</button><span class="rb-full" hidden>“大O 的 n 平方”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>可以把 O(n) 读成“欧米克戎 恩”吗？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！希腊字母特辑，就读欧米克戎 恩！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>在开发会议上这样说，大家会一头雾水。通常读作“大O”。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>已确认。这种标记写作拉丁大写字母 O，一般读作“大O”。</p></div></div></div></details>
+<div class="workline">解读：遇到圆形字母，先按拉丁字母 O 或数字 0 来读。希腊字母 ο 的可能性非常低。</div>
+<p class="tip">这里只把大O记号简单理解为“计算会随数据变慢多少”。</p>
+<div class="quiz"><div class="q"><p>小测验 · 若 O(n²) 算法的数据量变为 3 倍，时间大约变为几倍？</p><div class="opts"><button type="button" data-ok="1">9倍</button><button type="button" data-ok="0">3倍</button><button type="button" data-ok="0">6倍</button></div><div class="why">n² 时，3² = 9 倍。若是 O(n)，则为 3 倍。</div></div></div>
+</div></article><article class="card level" id="pi">
+<div class="ch"><span class="bigg">Π <i>π</i></span><div><h3>派 <small>pi</small></h3><span class="cmd">日常：圆周长 · 经济新闻</span></div><span class="cnum">第 4/4 步</span></div><div class="cbody">
+<p class="sayline">读法：<b>派</b> · 英文 <code>pi</code> · 英语发音 “派”</p>
+<div class="rhythm"><div class="box sit"><h4>① 情境</h4><p>数学书里的 π 是 3.14，经济新闻里却有“π = 2%”，统计书里还有大大的“Π”。同一个字母吗？</p></div><div class="box pri"><h4>② 用语言讲解的原理</h4><p>小写 π 在数学中是“圆周长 ÷ 直径”这个不变的值。经济学则用 π 表示通货膨胀率（inflation）或利润（profit），大写 Π 则是“连乘”符号。同一字母，因大小写和领域不同而含义不同。</p></div></div>
+<div class="shapebox"><div class="glyph-pair"><figure><b>Π</b><figcaption>大写</figcaption></figure><figure><b>π</b><figcaption>小写</figcaption></figure></div><div><h4>③ 形状——缪来指出</h4><p>大写 Π 形如两根柱子顶着一根横梁的门。因为没有对应的拉丁字母，所以用作“连乘”符号。</p><p>小写 π 形如小门，右腿略微弯曲。</p><p class="cf">容易混淆的一对</p><ul><li><b class="gg">n</b> 拉丁 n — 上方没有横线</li><li><b class="gg">φ</b> 斐 — 中文名称相似但形状完全不同（第6部分）</li></ul></div></div>
+<details class="fold" open><summary class="h4">④ 各领域的含义 —— 同一符号，不同含义 <span class="fh">（3 类 · 点击展开）</span></summary><div class="tblwrap"><table class="mini mean"><tr><th>提问者</th><th>领域</th><th>含义</th><th>例</th></tr><tr><td><img src="../assets/chars/moa_smile.webp" alt="" class="mini-who">茉雅</td><td>数学</td><td>圆周率 ≈ 3.14159</td><td class="ex">圆周长 = π × 直径</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>经济</td><td>通货膨胀率、利润</td><td class="ex">π = 2%</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>统计·数学</td><td>Π：连乘</td><td class="ex">Π(1, 2, 3, 4) = 24</td></tr><tr><td><img src="../assets/chars/sia_smile.webp" alt="" class="mini-who">西娅</td><td>统计</td><td>总体比例（总体率）</td><td class="ex">π = 0.3</td></tr></table></div></details>
+<div class="two">
+<div class="why"><h4>为什么要用这些符号</h4><ol><li>圆周长 ÷ 直径对任何圆都相同，而且小数位无穷无尽。</li><li>每次都写 3.14159…… 既长，又因截断位置不同而值不同。</li><li>所以用 π 这一个字母代指这个值。其他领域借用同一字母表示不同含义。</li></ol><p class="easy">简单说，数学中的 π 就是“只要是圆，比例都一样”。</p></div>
+<div class="mathbox"><h4>不太擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_shock.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>能否一次计算圆周率 π 和通货膨胀 π？</p></div></div><p><b>学校数学的对应内容：</b>圆周长（小学），百分数（小学、初中）</p><table><tr><th>符号·部件</th><th>读法</th><th>含义</th></tr><tr><td class="gg">π</td><td>派</td><td>圆周率 ≈ 3.14 / 经济新闻中为通货膨胀率</td></tr><tr><td class="gg">Π</td><td>大写派</td><td>连乘</td></tr></table><p><b>用数字试一试</b></p><div class="calc">圆周率：直径 10 cm 的圆周长 = π × 10 ≈ 31.4 cm<br>物价：若 π = 2%，一万元一年后约为 10,000 × 1.02 = 10,200 元<br>连乘符号：Π(1, 2, 3, 4) = 1 × 2 × 3 × 4 = 24</div><p>数字只是练习用的示例值。三者看起来都像“π”，但通过是否是 3.14、是否带 %、大写且带多个数值，可以立刻区分。</p><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_spark.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>3.14 是圆，带 % 是物价，大写是连乘！只看数字形状就能分辨啦。</p></div></div></div>
+</div>
+<div class="readbox"><div class="rb-h">朗读一行公式 <span>——逐个点击符号，或按 ▶ 播放</span></div><div class="rtoks"><button type="button" class="rt" data-r="대문자 파이"><span class="sym">Π</span><span class="rd">大写派</span></button><button type="button" class="rt" data-r="일, 이, 삼, 사"><span class="sym">(1, 2, 3, 4)</span><span class="rd">一，二，三，四</span></button><button type="button" class="rt" data-r="는"><span class="sym">=</span><span class="rd">等于</span></button><button type="button" class="rt" data-r="이십사"><span class="sym">24</span><span class="rd">二十四</span></button></div><div class="rb-c"><button type="button" class="bt primary rb-play">▶ 逐个朗读</button><button type="button" class="bt rb-say" data-full="대문자 파이 일, 이, 삼, 사 는 이십사">🔊 语音播放</button><span class="rb-full" hidden>“大写派 一，二，三，四 等于 二十四”</span></div></div>
+<details class="fold" open><summary class="h4">分步对话 <span class="fh">——算盘宝催促，大家一起核对的场景（点击展开）</span></summary><div class="talk"><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>统计公式里有一个大大的 Π。是不是圆周率写得很大？</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！大的 π 就是大的圆周率！把 3.14 写大！</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_arms.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>圆周率哪有大小之分。下标和上标标着编号的，就是“连乘”。</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_explain.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>对。如果 Σ 是“求和”，那么 Π 就是“连乘”。第5部分学 Σ 时，成对记忆会更容易。</p></div></div></div></details>
+<div class="workline">解读：π 后面有 % 是通货膨胀率，接近 3.14 是圆周率，大写 Π 带有编号则是连乘。</div>
+<div class="quiz"><div class="q"><p>小测验 · 经济新闻中的“π = 3%”最可能是什么？</p><div class="opts"><button type="button" data-ok="0">圆周率</button><button type="button" data-ok="0">连乘符号</button><button type="button" data-ok="1">通货膨胀率</button></div><div class="why">经济文件中带 % 的 π 通常是通货膨胀率。圆周率约为 3.14，不带 %。</div></div></div>
+</div></article><section class="ai-sec" id="ai"><div class="ai"><h3>🔍 AI 判断角——这个答案真的可以直接相信吗？</h3><p class="aiq">问题：“实验笔记写着‘物体速度 v = 3 m/s’。v 是什么意思？”</p><p class="aia">AI 的回答：“v 是希腊字母 ν（纽），表示频率为 3 Hz。”</p><div class="talk"><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！今天学的 ν！连 AI 都认识希腊字母！</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_think.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>看单位。是 Hz 吗？</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_report.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>单位是 m/s。表示每秒走多少米，也就是速度。是拉丁字母 v（velocity），不是希腊字母 ν。</p></div></div><div class="say" data-who="fly"><img class="who" src="../assets/chars/fly_coffee.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><div class="name">果蝇研究员</div><p>形似的字母不能只看形状，单位才是真正的证据。</p></div></div></div><p><b>三个确认问题</b></p><ol><li>数字后面的单位是什么？（m/s 为速度，Hz 为频率）</li><li>原始文档的符号说明中写的是 v 还是 ν？</li><li>AI 是不是随意把形似字母读错了？</li></ol></div></section><section class="exam" id="exam" data-pass="4"><div class="eh"><img src="../assets/chars/192/robo_calc.webp" alt="主判宝" class="exam-who"><div><h3>主板熊的第4部分小测验</h3><p>哔！五道题。形似字母要靠单位和语境区分！</p></div></div>
+<div class="q" data-a="1"><p>1. 按顺序正确读出 “ν ξ ο π” 的是？</p><div class="opts"><label><input type="radio" name="q0" value="0">维 · 泽塔 · 欧 · 恩</label><label><input type="radio" name="q0" value="1">纽 · 泽塔 · 欧米克戎 · 派</label><label><input type="radio" name="q0" value="2">纽 · 克西 · 欧米克戎 · 派</label></div><div class="ex">第十三至第十六个字母分别是 Nu、Xi、Omicron 和 Pi。</div></div><div class="q" data-a="0"><p>2. 用 16 个数据求平均时，自由度 ν 为？</p><div class="opts"><label><input type="radio" name="q1" value="0">15</label><label><input type="radio" name="q1" value="1">16</label><label><input type="radio" name="q1" value="2">17</label></div><div class="ex">ν = 16 − 1 = 15.</div></div><div class="q" data-a="0"><p>3. 等概率出现 1~8 的骰子的期望值是？</p><div class="opts"><label><input type="radio" name="q2" value="0">4.5</label><label><input type="radio" name="q2" value="1">4</label><label><input type="radio" name="q2" value="2">36</label></div><div class="ex">和 = 8 × 9 ÷ 2 = 36，期望值 = 36 ÷ 8 = 4.5。</div></div><div class="q" data-a="2"><p>4. O(n) 算法中，数据量变为 5 倍时，时间大约？</p><div class="opts"><label><input type="radio" name="q3" value="0">25倍</label><label><input type="radio" name="q3" value="1">不变</label><label><input type="radio" name="q3" value="2">5倍</label></div><div class="ex">O(n) 与数据成正比，所以 5 倍。O(n²) 则为 25 倍。</div></div><div class="q" data-a="1"><p>5. Π(2, 3, 5) 的值为？</p><div class="opts"><label><input type="radio" name="q4" value="0">10</label><label><input type="radio" name="q4" value="1">30</label><label><input type="radio" name="q4" value="2">3.14</label></div><div class="ex">Π 是连乘：2 × 3 × 5 = 30。如果是求和，则为 10。</div></div><div class="btns"><button type="button" class="bt primary ex-grade">评分</button><button type="button" class="bt ex-reset">重新作答</button></div>
+<div class="score" aria-live="polite"></div>
+<div class="verdict v-pass" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_happy.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔！通过。遇到形似字母先看单位，你们都很专业！</p></div></div></div><div class="verdict v-fail" hidden><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_sigh.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔……没关系。形似字母一开始都容易混淆。看解析后再来一次！</p></div></div></div>
+<p class="tip">分数只在这个界面显示，不会保存。想做几次都可以。</p></section></div></main><section id="outro"><div class="wrap"><h2>总结——今天学到的内容</h2><div class="talk"><div class="say" data-who="moa"><img class="who" src="../assets/chars/moa_sparkle.webp" alt="实习生茉雅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生茉雅</div><p>ξ 是大蚯蚓克西！ν 与 v 形似，但用单位区分；ο 就是个休息的字母！</p></div></div><div class="say" data-who="sia"><img class="who" src="../assets/chars/sia_proud.webp" alt="实习生西娅" width="96" height="96" loading="lazy"><div class="bub"><div class="name">实习生西娅</div><p>总结：ν 为自由度（n − 1），ξ 为随机变量，π 为 3.14、物价或总体比例，Π 为连乘。</p></div></div><div class="say" data-who="asst"><img class="who" src="../assets/chars/asst_proud.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div class="bub"><div class="name">助手 Haru</div><p>我差点把 v = 3 m/s 读成 ν 的 AI 故事，写实验笔记时我会记住的。</p></div></div><div class="say" data-who="doc"><img class="who" src="../assets/chars/doc_magic.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><div class="name">博士</div><p>今天的两句话：“形似字母用单位区分”，“太像的字母干脆不用”。</p></div></div><div class="say" data-who="robo"><img class="who" src="../assets/chars/robo_blush.webp" alt="主判宝" width="96" height="96" loading="lazy"><div class="bub"><div class="name">主判宝</div><p>哔……下一部分是 ρ σ τ υ。终于要见 σ 和 Σ 了！统计的主角登场。</p></div></div></div><div class="workline"><a href="part03.html">← 第3部分</a> · 下一部分：<a href="part05.html">第5部分 · ρ σ τ υ</a> — σ 与 Σ，标准差与求和符号</div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">把本页出现的符号、术语、方法汇总在一处。可以搜索，点击条目查看相邻关系，并用“前往查看讲解”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">可连同出处一起下载知识索引文件。适用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及多页合并（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "parts/part04.html", "nodes": [{"id": "lab:symbol/nu", "type": "Concept", "label": {"ko": "ν 뉴", "en": "Nu", "zh": "ν 纽"}, "page": "parts/part04.html", "anchor": "#nu", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열셋째 글자. 통계의 자유도, 물리의 진동수, 유체의 동점성으로 쓴다. 영문 v와 닮았다.", "zh": "希腊字母第十三个字母。在统计中表示自由度，在物理中表示频率，在流体中表示运动粘度。与英文字母 v 相似。"}}, {"id": "lab:symbol/xi", "type": "Concept", "label": {"ko": "ξ·Ξ 크사이", "en": "Xi", "zh": "ξ·Ξ 克西"}, "page": "parts/part04.html", "anchor": "#xi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열넷째 글자. 확률변수·무작위 충격, 일부 교재의 감쇠비로 쓴다.", "zh": "希腊字母第十四个字母。用于表示随机变量与随机冲击，部分教材中表示阻尼比。"}}, {"id": "lab:symbol/omicron", "type": "Concept", "label": {"ko": "ο 오미크론", "en": "Omicron", "zh": "ο 欧米克戎"}, "page": "parts/part04.html", "anchor": "#omicron", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열다섯째 글자. 영문 o와 구별이 안 되어 기호로 거의 쓰지 않는다.", "zh": "希腊字母第十五个字母。与英文字母 o 难以区分，因此几乎不作符号使用。"}}, {"id": "lab:symbol/pi", "type": "Concept", "label": {"ko": "π·Π 파이", "en": "Pi", "zh": "π·Π 派"}, "page": "parts/part04.html", "anchor": "#pi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "그리스 문자 열여섯째 글자. 원주율, 경제의 물가상승률·이윤, 대문자 Π는 곱 기호.", "zh": "希腊字母第十六个字母。表示圆周率，在经济学中表示通胀率或利润，大写 Π 表示连乘号。"}}, {"id": "lab:term/degrees-of-freedom", "type": "Term", "label": {"ko": "자유도", "en": "Degrees of freedom", "zh": "自由度"}, "page": "parts/part04.html", "anchor": "#nu", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "조건 아래에서 마음대로 정할 수 있는 값의 개수. 평균 하나를 정하면 n − 1.", "zh": "在条件限定下可自由取值的数的个数。确定一个平均值后，为 n − 1。"}}, {"id": "lab:term/expected-value", "type": "Term", "label": {"ko": "기댓값", "en": "Expected value", "zh": "期望值"}, "page": "parts/part04.html", "anchor": "#xi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "아주 많이 했을 때의 평균. 주사위는 3.5.", "zh": "重复极多次后的平均值。骰子为 3.5。"}}, {"id": "lab:term/big-o", "type": "Term", "label": {"ko": "빅 오 표기", "en": "Big O notation", "zh": "大O记号"}, "page": "parts/part04.html", "anchor": "#omicron", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "자료가 늘 때 계산 시간이 느는 정도. 영문 O로 읽는다.", "zh": "数据增加时计算时间增长的程度。读作拉丁大写 O。"}}, {"id": "lab:term/product-symbol", "type": "Term", "label": {"ko": "곱 기호 Π", "en": "Product symbol", "zh": "连乘符号 Π"}, "page": "parts/part04.html", "anchor": "#pi", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "여러 값을 모두 곱하라는 기호.", "zh": "表示将多个值全部相乘的符号。"}}, {"id": "lab:method/unit-tells-letter", "type": "Method", "label": {"ko": "닮은 글자는 단위로 가르기", "en": "Tell look-alike letters apart by unit", "zh": "形似字母用单位区分"}, "page": "parts/part04.html", "anchor": "#ai", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "engineering"], "match": [], "definition": {"ko": "v와 ν처럼 닮은 글자는 숫자 뒤의 단위와 문서의 기호 설명으로 구별한다.", "zh": "像 v 与 ν 这样形似的字母，通过数字后面的单位和文档的符号说明加以区分。"}}, {"id": "lab:topic/mathematical-notation", "type": "Topic", "label": {"ko": "수학 기호", "en": "Mathematical notation", "zh": "数学符号"}, "page": "parts/part04.html", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium"}], "edges": [{"s": "lab:term/degrees-of-freedom", "p": "lab:broader", "o": "lab:symbol/nu", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/expected-value", "p": "lab:broader", "o": "lab:symbol/xi", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/big-o", "p": "lab:relatedTo", "o": "lab:symbol/omicron", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/product-symbol", "p": "lab:broader", "o": "lab:symbol/pi", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/unit-tells-letter", "p": "lab:relatedTo", "o": "lab:symbol/nu", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:symbol/nu", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#nu", "confidence": "medium"}, {"s": "lab:symbol/xi", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#xi", "confidence": "medium"}, {"s": "lab:symbol/omicron", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#omicron", "confidence": "medium"}, {"s": "lab:symbol/pi", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#pi", "confidence": "medium"}, {"s": "lab:term/big-o", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#omicron", "confidence": "medium"}, {"s": "lab:method/unit-tells-letter", "p": "lab:broader", "o": "lab:topic/mathematical-notation", "anchor": "#ai", "confidence": "medium"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "eeanimation-greek-stem", "type": "graphic", "title": "Greek Letters in STEM — Common symbols and their meanings", "author": [{"literal": "@eeanimation"}], "note": "SNS 인포그래픽(게시일 미확인)", "lab": {"verified": {"title": true, "author": true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "第4部分 · ν ξ ο π — 纽·克西·欧米克戎·派", "number": "04", "series": "算盘宝的希腊字母特训", "date": "2026-12-18", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:symbol/nu", "lab:symbol/xi", "lab:symbol/omicron", "lab:symbol/pi", "lab:term/degrees-of-freedom"], "basedOn": [], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026). 第4部分 · ν ξ ο π — 纽·克西·欧米克戎·派. 主板熊的希腊字母特辑。", "title_ko": "4부 · ν ξ ο π — 뉴·크사이·오미크론·파이", "series_ko": "주판봇의 그리스 문자 특강", "suggestedCitation_ko": "안상선 (2026). 4부 · ν ξ ο π — 뉴·크사이·오미크론·파이. 주판봇의 그리스 문자 특강.", "language": ["zh"], "translationOf": "part04.html"}</script>
+<footer>
+  <div class="wrap">
+    <p>文 · 安尚善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo 公司 CEO</p>
+    <p>出发点是 @eeanimation 的信息图「Greek Letters in STEM」，讲解、示例和练习题均为重新制作。图中的含义是各领域的惯例，同一符号在不同文档中可能有所不同。</p>
+    <p>角色名称、设定、插图 © 安尚善。广告费、销售额、零件数字均为练习用示例值。算盘宝的台词是角色演出，不构成投资或经营建议。</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 휴대폰에서는 분야별 뜻·단계 대화를 접어서 시작 (눌러서 펼침) */
+if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+  $$("details.fold").forEach(function(d){d.open=false});
+}
+/* 확인 퀴즈 */
+$$(".quiz .q").forEach(function(q){
+  $$(".opts button",q).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(q.classList.contains("answered"))return;
+      q.classList.add("answered");
+      $$(".opts button",q).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+      if(b.dataset.ok!=="1")b.classList.add("no");
+    });
+  });
+});
+/* 감별 연습 */
+$$(".sorter").forEach(function(so){
+  var its=$$(".so-it",so),sc=so.querySelector(".so-score");
+  its.forEach(function(it){
+    $$(".so-b button",it).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(it.classList.contains("done"))return;
+        it.classList.add("done");
+        $$(".so-b button",it).forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        if(b.dataset.ok!=="1")b.classList.add("no");else it.classList.add("right");
+        var d=$$(".so-it.done",so).length,r=$$(".so-it.right",so).length;
+        sc.textContent=its.length+"篇中 "+d+"道题已完成 · 答对的句子 "+r+"个";
+      });
+    });
+  });
+});
+/* 수식 한 줄 읽기 */
+function speak(t){
+  try{
+    if(!window.speechSynthesis)return false;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;window.speechSynthesis.speak(u);return true;
+  }catch(err){return false}
+}
+$$(".readbox").forEach(function(box){
+  var toks=$$(".rt",box),full=box.querySelector(".rb-full");
+  toks.forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("on");if(t.classList.contains("on"))speak(t.dataset.r)})});
+  box.querySelector(".rb-play").addEventListener("click",function(){
+    toks.forEach(function(t){t.classList.remove("on")});full.hidden=true;
+    var i=0;
+    function step(){
+      if(i>=toks.length){full.hidden=false;return}
+      toks[i].classList.add("on");i++;
+      if(reduce)step();else setTimeout(step,550);
+    }
+    step();
+  });
+  var sb=box.querySelector(".rb-say");
+  sb.addEventListener("click",function(){
+    full.hidden=false;
+    if(!speak(sb.dataset.full)){sb.textContent="此浏览器不支持语音朗读";sb.disabled=true}
+  });
+});
+/* 24자 표 */
+$$(".gl-table").forEach(function(tb){
+  var info=tb.querySelector(".gl-info"),pre=tb.dataset.pre||"";
+  $$(".gl-cell",tb).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".gl-cell",tb).forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+      var d=c.dataset,p=+d.part;
+      var pub=(tb.dataset.pub||"").split(",");var link=(pub.indexOf(String(p))>=0)?' <a href="'+pre+'parts/part'+("0"+p).slice(-2)+'.html">'+p+'部详细讲解</a>':' ('+p+'部中讲解）';
+      var lat=d.latin?' · 大写与英文大写字形相同 '+d.latin+'相同的形状':'';
+      info.innerHTML='<b class="big">'+d.up+' '+d.lo+'</b><b>'+d.ko+'</b> · 英文 <code>'+d.en+'</code> · 英语读音 “'+d.say+'”<br>代表含义：'+d.rep+lat+'.'+link;
+      speak(d.ko);
+    });
+  });
+});
+/* 대문자 14 */
+$$(".flow [data-lt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.closest(".viewer");
+    $$(".flow button",v).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    v.querySelector(".lt-grid").setAttribute("data-mode",b.dataset.lt);
+  });
+});
+/* 쪽지시험 */
+$$("section.exam").forEach(function(ex){
+  var qs=$$(".q",ex),score=ex.querySelector(".score"),need=+ex.dataset.pass;
+  ex.querySelector(".ex-grade").addEventListener("click",function(){
+    var ok=0,blank=0;
+    qs.forEach(function(q){
+      var a=q.dataset.a,sel=q.querySelector("input:checked");
+      $$("label",q).forEach(function(l){l.classList.remove("ok","no")});
+      $$("input",q).forEach(function(i){if(i.value===a)i.parentNode.classList.add("ok")});
+      if(!sel){blank++;return}
+      if(sel.value===a)ok++;else sel.parentNode.classList.add("no");
+    });
+    ex.classList.add("graded");ex.classList.toggle("pass",ok>=need);ex.classList.toggle("fail",ok<need);
+    score.textContent=qs.length+"道题 "+ok+"个正确"+(blank?" (未解答题 "+blank+"个)":"")+(ok>=need?" — 合格！":" — 请看解析后再挑战");
+  });
+  ex.querySelector(".ex-reset").addEventListener("click",function(){
+    $$("input",ex).forEach(function(i){i.checked=false});
+    $$("label",ex).forEach(function(l){l.classList.remove("ok","no")});
+    ex.classList.remove("graded","pass","fail");score.textContent="";
+  });
+});
+})();
+
+</script>
+<script src="../kg/kgx.zh.js"></script>
+</body>
+</html>
